@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:onfeed/src/theme/glass_theme.dart';
 import 'package:onfeed/src/theme/reelish_icons.dart';
 import 'package:onfeed/src/models/stream_source.dart';
 import 'package:onfeed/src/widgets/reelish_slider.dart';
@@ -281,6 +282,131 @@ void main() {
     controlsVisible.value = true;
     await tester.pump();
     expect(opacity(), 0);
+  });
+
+  testWidgets('long buffering says why, unless paused', (tester) async {
+    final controller = _controller();
+    addTearDown(controller.dispose);
+    final controlsVisible = ValueNotifier(false);
+    addTearDown(controlsVisible.dispose);
+    await tester.pumpWidget(
+      _app(
+        PlayerBufferingIndicator(
+          controller: controller,
+          controlsVisible: controlsVisible,
+          slowMessage: 'Waiting',
+        ),
+      ),
+    );
+    final ring = find.byType(CircularProgressIndicator);
+    controller.value = controller.value.copyWith(
+      isPlaying: true,
+      isBuffering: true,
+    );
+    await tester.pump(const Duration(seconds: 7));
+    expect(find.text('Waiting'), findsNothing);
+    final before = tester.getCenter(ring);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Waiting'), findsOneWidget);
+    expect(tester.getCenter(ring), before, reason: 'the ring stays put');
+
+    controller.value = controller.value.copyWith(isPlaying: false);
+    await tester.pump();
+    expect(find.text('Waiting'), findsNothing);
+    await tester.pump(const Duration(seconds: 20));
+    expect(find.text('Waiting'), findsNothing);
+
+    // Each wait counts from its own start.
+    controller.value = controller.value.copyWith(
+      isPlaying: true,
+      isBuffering: false,
+    );
+    controller.value = controller.value.copyWith(isBuffering: true);
+    await tester.pump(const Duration(seconds: 7));
+    expect(find.text('Waiting'), findsNothing);
+  });
+
+  testWidgets('the loading view announces its status and fits small screens '
+      'with large text', (tester) async {
+    final semantics = tester.ensureSemantics();
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    for (final size in const [
+      Size(320, 568),
+      Size(568, 320),
+      Size(1280, 720),
+    ]) {
+      tester.view.physicalSize = size;
+      await tester.pumpWidget(
+        _app(
+          PlayerStatusView(
+            onBack: () {},
+            status: 'Still loading. This torrent is slow.',
+            onTryAnother: () {},
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull, reason: '$size');
+      expect(
+        tester.getSemantics(
+          find.bySemanticsLabel('Still loading. This torrent is slow.'),
+        ),
+        matchesSemantics(
+          label: 'Still loading. This torrent is slow.',
+          isLiveRegion: true,
+        ),
+      );
+      await tester.ensureVisible(find.text('Try another source'));
+      expect(
+        tester.getSize(find.byType(OutlinedButton)).height,
+        greaterThanOrEqualTo(48),
+      );
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('a focused Try another source shows the focus ring', (
+    tester,
+  ) async {
+    for (final tv in [true, false]) {
+      final focus = FocusNode();
+      addTearDown(focus.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(tv),
+          theme: GlassTheme.player(tv: tv),
+          home: Scaffold(
+            body: PlayerStatusView(
+              onBack: () {},
+              onTryAnother: () {},
+              tryAnotherFocusNode: focus,
+            ),
+          ),
+        ),
+      );
+      double ring() {
+        final material = tester.widget<Material>(
+          find
+              .descendant(
+                of: find.byType(OutlinedButton),
+                matching: find.byType(Material),
+              )
+              .first,
+        );
+        return (material.shape! as OutlinedBorder).side.width;
+      }
+
+      focus.requestFocus();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(ring(), greaterThanOrEqualTo(2), reason: 'tv: $tv');
+    }
+    FocusManager.instance.highlightStrategy = FocusHighlightStrategy.automatic;
   });
 
   testWidgets('single taps are immediate when double-tap seek is off', (

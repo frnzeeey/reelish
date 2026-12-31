@@ -393,6 +393,123 @@ void main() {
     });
   });
 
+  group('a source that is slow to open', () {
+    tearDown(() => TorrentSourcePreparer.debugPrepare = null);
+    final another = find.text('Try another source');
+
+    _testSession('a torrent names its stage, then says it is slow and offers '
+        'another source', (tester) async {
+      final prepared = Completer<StreamSource>();
+      TorrentSourcePreparer.debugPrepare = (_) => prepared.future;
+      engine.onCreate = (player) {
+        if (player.uri == _second.url) player.initialize();
+      };
+      // Two others: torrents themselves are not offered on this platform.
+      await openPlayer(tester, sources: const [_torrent, _first, _second]);
+      await advance(tester);
+      expect(find.text('Finding peers…'), findsOneWidget);
+
+      prepared.complete(_torrentStream);
+      await advance(tester);
+      expect(find.text('Loading video…'), findsOneWidget);
+      await advance(tester, const Duration(seconds: 10));
+      expect(another, findsNothing);
+
+      await advance(tester, const Duration(seconds: 5));
+      expect(find.text('Still loading. This torrent is slow.'), findsOneWidget);
+
+      await tester.tap(another);
+      await advance(tester);
+      await tester.tap(find.textContaining('B · Second').last);
+      await advance(tester);
+      expect(engine.players.first.disposed, isTrue);
+      expect(engine.players.last.uri, _second.url);
+      expect(showsVideo(), isTrue);
+      expect(another, findsNothing);
+      await closePlayer(tester);
+      // A torrent's open is given up after 60 s.
+      await advance(tester, const Duration(seconds: 60));
+    });
+
+    _testSession('other sources keep their status, and a lone source offers '
+        'nothing to switch to', (tester) async {
+      await openPlayer(tester);
+      await advance(tester, const Duration(seconds: 16));
+      expect(find.text('Starting playback…'), findsOneWidget);
+      expect(another, findsOneWidget);
+
+      // Choosing the source that is opening leaves it alone.
+      await tester.tap(another);
+      await advance(tester);
+      await tester.tap(find.textContaining('A · First').last);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(engine.players, hasLength(1));
+      expect(engine.players.single.disposed, isFalse);
+      await closePlayer(tester);
+
+      await openPlayer(tester, sources: const [_first]);
+      await advance(tester, const Duration(seconds: 16));
+      expect(find.text('Starting playback…'), findsOneWidget);
+      expect(another, findsNothing);
+      await closePlayer(tester);
+    });
+
+    _testSession('on TV the button takes focus only when the remote asks, '
+        'and gives it back when playback starts', (tester) async {
+      DeviceCapabilities.debugOverride = const DeviceCapabilities(
+        isTelevision: true,
+        supportsPictureInPicture: false,
+      );
+      bool focused() => Focus.of(tester.element(another)).hasFocus;
+      // Short waits: the source itself is given up after 20 s.
+      Future<void> press(LogicalKeyboardKey key) async {
+        await tester.sendKeyEvent(key);
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+
+      await openPlayer(tester);
+      await advance(tester, const Duration(seconds: 16));
+      expect(focused(), isFalse);
+
+      await press(LogicalKeyboardKey.arrowDown);
+      expect(focused(), isTrue);
+
+      // Back is still reachable from it, and it from Back.
+      await press(LogicalKeyboardKey.arrowUp);
+      expect(focused(), isFalse);
+      await press(LogicalKeyboardKey.arrowDown);
+      expect(focused(), isTrue);
+
+      engine.players.single.initialize();
+      await advance(tester);
+      expect(another, findsNothing);
+      expect(showsVideo(), isTrue);
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'Player');
+      await closePlayer(tester);
+    });
+
+    _testSession('hiding the loading text hides these messages too', (
+      tester,
+    ) async {
+      TorrentSourcePreparer.debugPrepare = (_) async => _torrentStream;
+      final settings = PlaybackSettingsController(storage: storage);
+      unawaited(
+        settings.update(settings.value.copyWith(showLoadingStatus: false)),
+      );
+      await openPlayer(
+        tester,
+        sources: const [_torrent, _first, _second],
+        playbackSettings: settings,
+      );
+      await advance(tester, const Duration(seconds: 16));
+      expect(find.textContaining('torrent is slow'), findsNothing);
+      expect(another, findsOneWidget);
+      await closePlayer(tester);
+      // A torrent's open is given up after 60 s.
+      await advance(tester, const Duration(seconds: 60));
+    });
+  });
+
   // Starts that never played (playback audit of 27 November 2026,
   // docs/playback-audit/RELIABILITY_OPTIMIZATION_REPORT.md): accepting play
   // is not playing, and known sources are not held back or dropped.

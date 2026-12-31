@@ -1097,17 +1097,22 @@ class _PlayerSeekFeedbackState extends State<PlayerSeekFeedback> {
 /// A small ring shown while playback stalls. It waits [delay] before
 /// appearing so brief buffering does not flicker, and stays out of the way
 /// while the controls (whose play button shows its own ring) are visible.
+/// After [slowDelay] it says why, when there is a [slowMessage].
 class PlayerBufferingIndicator extends StatefulWidget {
   const PlayerBufferingIndicator({
     super.key,
     required this.controller,
     required this.controlsVisible,
     this.delay = const Duration(milliseconds: 450),
+    this.slowMessage,
+    this.slowDelay = const Duration(seconds: 8),
   });
 
   final VideoPlayerController controller;
   final ValueListenable<bool> controlsVisible;
   final Duration delay;
+  final String? slowMessage;
+  final Duration slowDelay;
 
   @override
   State<PlayerBufferingIndicator> createState() =>
@@ -1115,8 +1120,8 @@ class PlayerBufferingIndicator extends StatefulWidget {
 }
 
 class _PlayerBufferingIndicatorState extends State<PlayerBufferingIndicator> {
-  Timer? _delay;
-  bool _show = false;
+  Timer? _delay, _slowDelay;
+  bool _show = false, _slow = false;
 
   @override
   void initState() {
@@ -1129,11 +1134,24 @@ class _PlayerBufferingIndicatorState extends State<PlayerBufferingIndicator> {
   void dispose() {
     widget.controller.removeListener(_changed);
     _delay?.cancel();
+    _slowDelay?.cancel();
     super.dispose();
   }
 
   void _changed() {
-    final buffering = widget.controller.value.isBuffering;
+    final value = widget.controller.value;
+    final buffering = value.isBuffering;
+    // Someone who paused is not waiting for the video.
+    if (!buffering || !value.isPlaying) {
+      _slowDelay?.cancel();
+      _slowDelay = null;
+      if (_slow) setState(() => _slow = false);
+    } else if (!_slow) {
+      _slowDelay ??= Timer(widget.slowDelay, () {
+        _slowDelay = null;
+        if (mounted) setState(() => _slow = true);
+      });
+    }
     if (!buffering) {
       _delay?.cancel();
       _delay = null;
@@ -1155,8 +1173,8 @@ class _PlayerBufferingIndicatorState extends State<PlayerBufferingIndicator> {
       builder: (context, controlsVisible, _) => AnimatedOpacity(
         opacity: _show && !controlsVisible ? 1 : 0,
         duration: playerFade,
-        child: Center(
-          child: SizedBox.square(
+        child: _BelowCenter(
+          center: SizedBox.square(
             dimension: 44,
             child: CircularProgressIndicator(
               strokeWidth: 2.6,
@@ -1164,14 +1182,70 @@ class _PlayerBufferingIndicatorState extends State<PlayerBufferingIndicator> {
               backgroundColor: const Color(0x26FFFFFF),
             ),
           ),
+          below: [
+            if (_slow && widget.slowMessage != null)
+              // Over the picture, so on a surface of its own.
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: GlassTheme.playerSurfaces.background.withValues(
+                    alpha: .8,
+                  ),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      widget.slowMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     ),
   );
 }
 
+/// [center] in the middle and [below] under it, so [center] stays put when
+/// something appears below. Scrolls when large text needs more height.
+class _BelowCenter extends StatelessWidget {
+  const _BelowCenter({required this.center, required this.below});
+
+  final Widget? center;
+  final List<Widget> below;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      const Spacer(),
+      ?center,
+      Expanded(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 18, 24, 12),
+          child: Center(
+            child: Column(mainAxisSize: MainAxisSize.min, children: below),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
 /// Shown while no video frame is available yet: a back button plus either a
-/// quiet progress state or a recoverable error.
+/// quiet progress state or a recoverable error. A source that is slow to
+/// open can be swapped from here with [onTryAnother].
 class PlayerStatusView extends StatelessWidget {
   const PlayerStatusView({
     super.key,
@@ -1179,9 +1253,18 @@ class PlayerStatusView extends StatelessWidget {
     this.status,
     this.showSpinner = true,
     this.error,
+    this.onTryAnother,
+    this.tryAnotherFocusNode,
   });
 
   final VoidCallback onBack;
+
+  /// Shows Try another source under the progress; null hides it.
+  final VoidCallback? onTryAnother;
+
+  /// Focus of that button, where a remote starts once it shows. It never
+  /// takes focus by itself.
+  final FocusNode? tryAnotherFocusNode;
 
   /// Progress text such as `Starting playback…`; null hides it.
   final String? status;
@@ -1192,28 +1275,34 @@ class PlayerStatusView extends StatelessWidget {
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      Center(
-        child:
-            error ??
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (showSpinner)
-                  SizedBox.square(
-                    dimension: 44,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.6,
-                      color: GlassTheme.playerPrimary,
-                      backgroundColor: const Color(0x1FFFFFFF),
-                    ),
+      if (error != null)
+        Center(child: error)
+      else
+        _BelowCenter(
+          center: showSpinner
+              ? SizedBox.square(
+                  dimension: 44,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.6,
+                    color: GlassTheme.playerPrimary,
+                    backgroundColor: const Color(0x1FFFFFFF),
                   ),
-                if (status != null) ...[
-                  const SizedBox(height: 18),
-                  AnimatedSwitcher(
+                )
+              : null,
+          below: [
+            if (status != null)
+              // One live label: the switcher holds two texts while it fades.
+              Semantics(
+                container: true,
+                liveRegion: true,
+                label: status,
+                child: ExcludeSemantics(
+                  child: AnimatedSwitcher(
                     duration: playerFade,
                     child: Text(
                       status!,
                       key: ValueKey(status),
+                      textAlign: TextAlign.center,
                       style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 13,
@@ -1221,10 +1310,20 @@ class PlayerStatusView extends StatelessWidget {
                       ),
                     ),
                   ),
-                ],
-              ],
-            ),
-      ),
+                ),
+              ),
+            if (onTryAnother != null) ...[
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                focusNode: tryAnotherFocusNode,
+                onPressed: onTryAnother,
+                icon: const Icon(ReelishIcons.library, size: 18),
+                label: const Text('Try another source'),
+                style: PlayerErrorPanel._buttonStyle(filled: false),
+              ),
+            ],
+          ],
+        ),
       SafeArea(
         child: Align(
           alignment: Alignment.topLeft,
@@ -1355,7 +1454,7 @@ class PlayerErrorPanel extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         shape: const StadiumBorder(),
         foregroundColor: filled ? null : Colors.white,
-        side: filled ? null : const BorderSide(color: Color(0x4DFFFFFF)),
+        // No side of its own: it would replace the theme's focus ring.
         textStyle: const TextStyle(
           fontFamily: GlassTheme.fontFamily,
           fontWeight: FontWeight.w700,

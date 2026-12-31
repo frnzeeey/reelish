@@ -41,6 +41,9 @@ stateDiagram-v2
    (`SourcePreparer`), wait for the engine gate, create the controller,
    `initialize()` within the startup timeout (20 s; 7 s for a reused cached
    link; 60 s for a torrent), cancellable.
+   A torrent names its stage (`Finding peers…`, `Loading video…`). After
+   15 s on one source (`_watchSlowOpen`) the loading view says a torrent is
+   slow and, for any source, offers **Try another source**.
 5. **Tracks.** Video and audio tracks are queried together, waited for at
    most 2 s; the preferred video height (`selectPreferredVideoHeight` in
    [`video_quality_selector.dart`](../../lib/src/services/video_quality_selector.dart)),
@@ -80,6 +83,9 @@ stateDiagram-v2
   off. A source that stalls before it ever moved is a failed start, not a
   dropped stream: no reconnect or link refresh, straight to the other
   engine or the next source.
+- **Explains long waits:** a torrent that buffers for 8 s says it is waiting
+  for that part of the video (`PlayerBufferingIndicator`). The loading status
+  setting hides this and the opening messages.
 - **Gives up on a start that never moves:** an engine that accepted play
   but whose position has not moved after the same 25 s (60 s for a
   torrent), without saying it is buffering, fails as an engine problem

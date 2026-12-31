@@ -236,6 +236,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
   final FocusNode _playButtonFocus = FocusNode(debugLabel: 'Play');
   final FocusNode _pausePlayFocus = FocusNode(debugLabel: 'Resume');
   final FocusNode _errorActionFocus = FocusNode(debugLabel: 'Error action');
+  final FocusNode _slowOpenFocus = FocusNode(debugLabel: 'Slow open action');
   final FocusNode _subtitlePositionFocus = FocusNode(
     debugLabel: 'Subtitle position',
   );
@@ -274,6 +275,12 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
   /// What the viewer sees while no frame is available yet.
   String _status = 'Starting playback…';
   String? _nextStatus;
+
+  /// How long one source may take to open before the loading view says so
+  /// and offers another source.
+  static const _slowOpenDelay = Duration(seconds: 15);
+  Timer? _slowOpenTimer;
+  bool _slowOpen = false;
   final ValueNotifier<SeekFlash?> _seekFlash = ValueNotifier(null);
   DateTime _lastSeekFlashAt = DateTime.fromMillisecondsSinceEpoch(0);
   int _seekFlashId = 0;
@@ -716,9 +723,13 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       _ready = false;
       _error = false;
       _errorMessage = null;
-      _status = _nextStatus ?? 'Starting playback…';
+      _status =
+          _nextStatus ??
+          (source.isTorrent ? 'Finding peers…' : 'Starting playback…');
       _nextStatus = null;
+      _slowOpen = false;
     });
+    _watchSlowOpen(source, generation);
     _pauseOverlay.value = false;
     _controlsVisible.value = true;
     _pauseOverlayTimer?.cancel();
@@ -755,7 +766,12 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       // Read before the torrent becomes a plain loopback stream below.
       final isTorrent = source.isTorrent;
       final stallLimit = isTorrent ? _torrentStallLimit : _stallLimit;
-      if (isTorrent) source = await _prepareTorrent(source, generation);
+      if (isTorrent) {
+        source = await _prepareTorrent(source, generation);
+        if (mounted && generation == _initializationGeneration && !_slowOpen) {
+          setState(() => _status = 'Loading video…');
+        }
+      }
       // MediaKit/libmpv performs native media requests, so source preparation
       // preflights public hosts before the URL crosses into the native engine.
       // The only bypass is the loopback URL created by Reelish's torrent
@@ -919,7 +935,11 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
         // (_awaitFirstFrame), not on accepting play: some sources fail a
         // moment later, when the codec opens.
         if (engineFallback) _enginePreference.fallbackStarted(attemptEngine);
-        setState(() => _ready = true);
+        _slowOpenTimer?.cancel();
+        setState(() {
+          _ready = true;
+          _slowOpen = false;
+        });
         // Nothing else reports readiness to a player that is waiting.
         _party?.playerChanged();
         // Pause artwork downloads once, after startup has had the network,
@@ -1794,6 +1814,27 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     LogicalKeyboardKey.gameButtonA,
   };
 
+  /// Tells the viewer when [source] is taking long to open. Each attempt
+  /// starts over: moving to another source is progress of its own.
+  void _watchSlowOpen(StreamSource source, int generation) {
+    _slowOpenTimer?.cancel();
+    _slowOpenTimer = Timer(_slowOpenDelay, () {
+      if (!mounted ||
+          generation != _initializationGeneration ||
+          _ready ||
+          _error) {
+        return;
+      }
+      setState(() {
+        _slowOpen = true;
+        // Recovery after a failure has its own status.
+        if (source.isTorrent && !_handlingFailure) {
+          _status = 'Still loading. This torrent is slow.';
+        }
+      });
+    });
+  }
+
   /// The remote, on TV. Keys reach this while the player or one of its
   /// controls has focus; a sheet or dialog over the player takes its own.
   ///
@@ -1922,15 +1963,15 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
   }
 
   /// Where the D-pad starts when there is no playback to drive: the subtitle
-  /// position slider, the error view's first action, or else the one control
-  /// the loading view has (Back).
+  /// position slider, the error view's first action, the loading view's
+  /// Try another source once it shows, or else Back.
   void _focusViewControl() {
     final target = _adjustingSubtitles
         ? _subtitlePositionFocus
         : _error
         ? _errorActionFocus
-        : null;
-    if (target != null && target.context != null && target.canRequestFocus) {
+        : _slowOpenFocus;
+    if (target.context != null && target.canRequestFocus) {
       target.requestFocus();
     } else {
       _playerFocus.traversalDescendants.firstOrNull?.requestFocus();
@@ -2689,8 +2730,8 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     final current = _source!;
     if (picked.identityKey == current.identityKey &&
         picked.providerName == current.providerName &&
-        _ready) {
-      return; // Already playing this source.
+        (_ready || (!_error && !_handlingFailure))) {
+      return; // Already playing or opening this source.
     }
     _source = picked;
     _error = false;
@@ -3593,6 +3634,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     _hide?.cancel();
     _save?.cancel();
     _hint?.cancel();
+    _slowOpenTimer?.cancel();
     _pauseOverlayTimer?.cancel();
     _artworkTimer?.cancel();
     _nextEpisodeTimer?.cancel();
@@ -3612,6 +3654,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     _playButtonFocus.dispose();
     _pausePlayFocus.dispose();
     _errorActionFocus.dispose();
+    _slowOpenFocus.dispose();
     _subtitlePositionFocus.dispose();
     // Invalidate an in-flight subtitle search; its result is then ignored.
     _subtitleSearchGeneration++;
@@ -3993,6 +4036,10 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
               PlayerBufferingIndicator(
                 controller: c,
                 controlsVisible: _controlsShown,
+                slowMessage:
+                    current?.isTorrent == true && _playback.showLoadingStatus
+                    ? 'Waiting for this part of the video'
+                    : null,
               ),
             if (_gestureHint != null)
               Center(
@@ -4226,6 +4273,10 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
                 },
                 status: _playback.showLoadingStatus ? _status : null,
                 showSpinner: _playback.showLoadingOverlay,
+                onTryAnother: _slowOpen && alternatives > 1
+                    ? _pickStream
+                    : null,
+                tryAnotherFocusNode: _slowOpenFocus,
                 error: _error
                     ? PlayerErrorPanel(
                         canTryAnother: alternatives > 1,
