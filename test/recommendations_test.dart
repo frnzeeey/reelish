@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -14,7 +15,9 @@ import 'package:onfeed/src/screens/social/friends_screen.dart';
 import 'package:onfeed/src/social/friends_controller.dart';
 import 'package:onfeed/src/social/recommendations_controller.dart';
 import 'package:onfeed/src/social/social_controller.dart';
+import 'package:onfeed/src/screens/social/together_sections.dart';
 import 'package:onfeed/src/widgets/social/share_dialog.dart';
+import 'package:onfeed/src/widgets/tv/tv_focus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _poster = 'https://image.tmdb.org/t/p/w500/abc_DEF-1.jpg';
@@ -455,6 +458,46 @@ void main() {
       await tester.pumpAndSettle();
       expect(opened, ['438631']);
       expect(find.text('SHARED DISCOVERIES · 1 NEW'), findsOneWidget);
+    });
+
+    testWidgets('TV: Down from See all goes to the newest, not the poster '
+        'under it', (tester) async {
+      _tall(tester);
+      tester.view.physicalSize = const Size(960, 1600);
+      tester.view.devicePixelRatio = 1;
+      DeviceCapabilities.debugOverride = const DeviceCapabilities(
+        isTelevision: true,
+        hasTouchscreen: false,
+      );
+      addTearDown(
+        () => DeviceCapabilities.debugOverride = const DeviceCapabilities(),
+      );
+      final c = await _controllers(server);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FriendsScreen(
+              social: c.social,
+              friends: c.friends,
+              recommendations: c.recommendations,
+              onBack: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      Focus.of(tester.element(find.text('See all'))).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+      final posters = find.descendant(
+        of: find.byType(DiscoveriesRow),
+        matching: find.byType(TvFocusable),
+      );
+      expect(posters, findsNWidgets(3));
+      final focused = FocusManager.instance.primaryFocus!;
+      expect(focused.debugLabel, 'Newest discovery');
+      expect(focused.rect.left, tester.getTopLeft(posters.first).dx);
     });
 
     testWidgets('the full inbox marks everything read and can remove', (

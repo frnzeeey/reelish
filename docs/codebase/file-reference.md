@@ -131,11 +131,11 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/screens/social/conversation_options_screen.dart`](#libsrcscreenssocialconversation_options_screendart) | Shared | 326 | One conversation's options for the signed-in account: a nickname for the friend, mute, and deleting the conversation. |
 | [`lib/src/screens/social/friend_collection_screen.dart`](#libsrcscreenssocialfriend_collection_screendart) | Shared | 323 | A friend's shared collection, read-only: its titles as poster cards that open the title's details. |
 | [`lib/src/screens/social/friends_privacy_screen.dart`](#libsrcscreenssocialfriends_privacy_screendart) | Shared | 643 | Friends & privacy: turning Friends on or off, the handle and friend code, what friends see and who can find the account. |
-| [`lib/src/screens/social/friends_screen.dart`](#libsrcscreenssocialfriends_screendart) | Shared | 1349 | Friends, the body of Together: your people as faces and a list, requests waiting both ways, messages, what friends sent, a friend's page and the people blocked (docs/features/together.md). |
+| [`lib/src/screens/social/friends_screen.dart`](#libsrcscreenssocialfriends_screendart) | Shared | 1355 | Friends, the body of Together: your people as faces and a list, requests waiting both ways, messages, what friends sent, a friend's page and the people blocked (docs/features/together.md). |
 | [`lib/src/screens/social/messages_screen.dart`](#libsrcscreenssocialmessages_screendart) | Shared | 1189 | Private messages with friends: the conversation list and a conversation. |
 | [`lib/src/screens/social/messages_split_view.dart`](#libsrcscreenssocialmessages_split_viewdart) | Shared | 152 | Messages on Windows with room for both: the conversation list on the left and the open conversation beside it, instead of one replacing the other. |
 | [`lib/src/screens/social/together_screen.dart`](#libsrcscreenssocialtogether_screendart) | Shared | 110 | Together: the social home of Reelish, a place in the navigation on phone, Android TV and Windows. |
-| [`lib/src/screens/social/together_sections.dart`](#libsrcscreenssocialtogether_sectionsdart) | Shared | 828 | The parts of Together about people and moments rather than lists: the welcome for someone new, the friends strip, the shortcuts, Movie night and Shared discoveries. |
+| [`lib/src/screens/social/together_sections.dart`](#libsrcscreenssocialtogether_sectionsdart) | Shared | 864 | The parts of Together about people and moments rather than lists: the welcome for someone new, the friends strip, the shortcuts, Movie night and Shared discoveries. |
 | [`lib/src/screens/splash_screen.dart`](#libsrcscreenssplash_screendart) | Shared | 441 | The launch splash and `SplashGate`, which runs startup work before the first screen. |
 | [`lib/src/screens/spotlight_experience_screen.dart`](#libsrcscreensspotlight_experience_screendart) | Shared | 240 | Settings › Appearance › Spotlight Experience: choose how the Home Spotlight moves. |
 | [`lib/src/screens/stremio_addons_screen.dart`](#libsrcscreensstremio_addons_screendart) | Shared | 328 | Installs and manages the Stremio add-ons searched for streams, on every interface. |
@@ -2255,7 +2255,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/social/friends_screen.dart
 
-**Source:** [`lib/src/screens/social/friends_screen.dart`](../../lib/src/screens/social/friends_screen.dart) · **Platform:** Shared · **Lines:** 1349 · **Branches on:** isTv, isDesktop, usesTvLayout
+**Source:** [`lib/src/screens/social/friends_screen.dart`](../../lib/src/screens/social/friends_screen.dart) · **Platform:** Shared · **Lines:** 1355 · **Branches on:** isTv, isDesktop, usesTvLayout
 
 **Purpose:** Friends, the body of Together: your people as faces and a list, requests waiting both ways, messages, what friends sent, a friend's page and the people blocked (docs/features/together.md).
 
@@ -2323,7 +2323,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/social/together_sections.dart
 
-**Source:** [`lib/src/screens/social/together_sections.dart`](../../lib/src/screens/social/together_sections.dart) · **Platform:** Shared · **Lines:** 828 · **Branches on:** isTv
+**Source:** [`lib/src/screens/social/together_sections.dart`](../../lib/src/screens/social/together_sections.dart) · **Platform:** Shared · **Lines:** 864 · **Branches on:** isTv
 
 **Purpose:** The parts of Together about people and moments rather than lists: the welcome for someone new, the friends strip, the shortcuts, Movie night and Shared discoveries.
 
@@ -2337,7 +2337,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Imported by:** `src/screens/social/friends_screen.dart`, `src/screens/social/together_screen.dart`
 
-**Tests importing it:** `integration_test/together_layout_test.dart`, `test/friends_test.dart`, `test/together_screen_test.dart`, `test/watching_now_test.dart`
+**Tests importing it:** `integration_test/together_layout_test.dart`, `test/friends_test.dart`, `test/recommendations_test.dart`, `test/together_screen_test.dart`, `test/watching_now_test.dart`
 
 ## lib/src/screens/splash_screen.dart
 
@@ -5047,7 +5047,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Imported by:** `main.dart`, `src/connect/connect_screen.dart`, `src/screens/account_settings_screen.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/home_screen.dart`, `src/screens/legal_information_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/plugin_collection_screen.dart`, `src/screens/plugin_library_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/search/search_cards.dart`, `src/screens/search/universal_search_view.dart`, `src/screens/social/conversation_options_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/together_sections.dart`, `src/screens/stremio_addons_screen.dart`, `src/screens/subtitle_addons_screen.dart`, `src/screens/tv/tv_browse.dart`, `src/screens/tv/tv_collections.dart`, `src/screens/tv/tv_details_screen.dart`, `src/screens/tv/tv_home_shell.dart`, `src/screens/tv/tv_pages.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/widgets/player/subtitle_position_panel.dart`, `src/widgets/provider_installer_modal.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/social/social_widgets.dart`, `src/widgets/supporter_theme_picker.dart`, `src/widgets/tv/tv_poster_card.dart`, `src/widgets/watch_party/party_chat_panel.dart`
 
-**Tests importing it:** `test/details_screens_test.dart`, `test/messages_screen_test.dart`, `test/plugin_library_test.dart`, `test/profile_customization_test.dart`, `test/stremio_addons_screen_test.dart`, `test/tv_layout_test.dart`, `test/tv_support_test.dart`, `test/ux_journeys_test.dart`, `test/watch_party_test.dart`
+**Tests importing it:** `test/details_screens_test.dart`, `test/messages_screen_test.dart`, `test/plugin_library_test.dart`, `test/profile_customization_test.dart`, `test/recommendations_test.dart`, `test/stremio_addons_screen_test.dart`, `test/tv_layout_test.dart`, `test/tv_support_test.dart`, `test/ux_journeys_test.dart`, `test/watch_party_test.dart`
 
 ## lib/src/widgets/tv/tv_poster_card.dart
 

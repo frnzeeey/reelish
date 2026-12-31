@@ -245,6 +245,9 @@ class _FriendsScreenState extends State<FriendsScreen> {
   late final MessagesController _messages =
       widget.messages ?? MessagesController.instance;
 
+  /// The newest discovery, where Down from See all goes on TV.
+  final _newestDiscovery = FocusNode(debugLabel: 'Newest discovery');
+
   /// Reads again on return to the app after a while away.
   late final AppLifecycleListener _lifecycle;
   DateTime _loadedAt = DateTime.now();
@@ -287,6 +290,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
   void dispose() {
     _watchingTimer?.cancel();
     _lifecycle.dispose();
+    _newestDiscovery.dispose();
     super.dispose();
   }
 
@@ -655,6 +659,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
                 : 'SHARED DISCOVERIES',
             actionLabel: 'See all',
             onAction: _openRecommendations,
+            below: _newestDiscovery,
           ),
           if (recommended.isEmpty)
             Padding(
@@ -672,6 +677,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
           else
             DiscoveriesRow(
               items: recommended.take(12).toList(),
+              firstFocus: _newestDiscovery,
               onOpen: (item) => openRecommendation(_recommendations, item),
             ),
         ],

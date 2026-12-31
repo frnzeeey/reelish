@@ -325,7 +325,7 @@ The files imported by the most other `lib/` files. A change to one of these reac
 | [`lib/src/models/media_item.dart`](../../lib/src/models/media_item.dart) | 61 | 64 |
 | [`lib/src/widgets/settings/settings_components.dart`](../../lib/src/widgets/settings/settings_components.dart) | 33 | 3 |
 | [`lib/src/account/account_controller.dart`](../../lib/src/account/account_controller.dart) | 31 | 38 |
-| [`lib/src/widgets/tv/tv_focus.dart`](../../lib/src/widgets/tv/tv_focus.dart) | 31 | 9 |
+| [`lib/src/widgets/tv/tv_focus.dart`](../../lib/src/widgets/tv/tv_focus.dart) | 31 | 10 |
 | [`lib/src/services/storage_service.dart`](../../lib/src/services/storage_service.dart) | 30 | 45 |
 | [`lib/src/account/account_api.dart`](../../lib/src/account/account_api.dart) | 23 | 36 |
 | [`lib/src/models/stream_source.dart`](../../lib/src/models/stream_source.dart) | 23 | 33 |

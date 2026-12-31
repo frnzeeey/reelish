@@ -33,6 +33,14 @@ const _clip =
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized().framePolicy =
       LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  // Flutter drops keyboard focus while the window is not the active one, so
+  // the keys sent here would go nowhere if another window came forward.
+  SystemChannels.lifecycle.setMessageHandler((_) async => null);
+  setUp(
+    () => TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(
+      AppLifecycleState.resumed,
+    ),
+  );
 
   testWidgets(
     'desktop player: keyboard, mouse and fullscreen',

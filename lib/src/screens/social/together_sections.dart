@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../platform/device_capabilities.dart';
 import '../../social/friends_controller.dart';
@@ -34,11 +35,29 @@ class TogetherHeading extends StatelessWidget {
     required this.label,
     this.actionLabel,
     this.onAction,
+    this.below,
   });
 
   final String label;
   final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// TV: where Down from the action goes. By position alone it would go to
+  /// whatever lies under the action, at the far end of the row.
+  final FocusNode? below;
+
+  KeyEventResult _onActionKey(FocusNode node, KeyEvent event) {
+    final below = this.below;
+    if (!DeviceCapabilities.isTv ||
+        event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.arrowDown ||
+        // Scrolled out of the row, so not built.
+        below?.parent == null) {
+      return KeyEventResult.ignored;
+    }
+    below!.requestFocus();
+    return KeyEventResult.handled;
+  }
 
   @override
   Widget build(BuildContext context) => Stack(
@@ -52,7 +71,12 @@ class TogetherHeading extends StatelessWidget {
         Positioned(
           right: 0,
           top: -12,
-          child: TextButton(onPressed: onAction, child: Text(action)),
+          child: Focus(
+            canRequestFocus: false,
+            skipTraversal: true,
+            onKeyEvent: _onActionKey,
+            child: TextButton(onPressed: onAction, child: Text(action)),
+          ),
         ),
     ],
   );
@@ -672,9 +696,17 @@ class _CodePanelState extends State<_CodePanel> {
 
 /// Titles friends sent, as posters: the newest first, new ones marked.
 class DiscoveriesRow extends StatelessWidget {
-  const DiscoveriesRow({super.key, required this.items, required this.onOpen});
+  const DiscoveriesRow({
+    super.key,
+    required this.items,
+    required this.onOpen,
+    this.firstFocus,
+  });
 
   final List<Recommendation> items;
+
+  /// The first poster's focus.
+  final FocusNode? firstFocus;
   final ValueChanged<Recommendation> onOpen;
 
   @override
@@ -698,11 +730,12 @@ class DiscoveriesRow extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           clipBehavior: Clip.none,
           children: [
-            for (final item in items)
+            for (final (index, item) in items.indexed)
               Padding(
                 padding: const EdgeInsets.only(right: AppSpace.sm),
                 child: _DiscoveryPoster(
                   item: item,
+                  focusNode: index == 0 ? firstFocus : null,
                   width: width,
                   onTap: () => onOpen(item),
                 ),
@@ -719,11 +752,13 @@ class _DiscoveryPoster extends StatelessWidget {
     required this.item,
     required this.width,
     required this.onTap,
+    this.focusNode,
   });
 
   final Recommendation item;
   final double width;
   final VoidCallback onTap;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -731,6 +766,7 @@ class _DiscoveryPoster extends StatelessWidget {
     final ratio = MediaQuery.devicePixelRatioOf(context);
     final from = item.from;
     return TvFocusable(
+      focusNode: focusNode,
       onSelect: onTap,
       borderRadius: AppRadius.md,
       semanticLabel: [

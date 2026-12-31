@@ -353,6 +353,7 @@ void main() {
       expect(await press(down), 'Messages');
       expect(await press(down), 'Join with a code');
       expect(await press(down), 'Pick a title to host');
+      expect(await press(down), 'See all');
       expect(await press(down), 'NEW', reason: 'the first poster');
       // Along the posters.
       expect(await press(right), 'NEW');
