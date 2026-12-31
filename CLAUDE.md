@@ -66,6 +66,28 @@ the interface once per launch:
   theme on phone and TV; on Windows it is Classic. Classic is Reelish black with an accent, green (`GlassTheme.defaultAccent`) until one is picked. See
   `docs/REELISH_UX_REDESIGN_PLAN.md` for the redesign in progress.
 
+## How the app fits together
+
+- **State** is plain `ChangeNotifier`s, with no state-management package.
+  `HomeScreen` owns `AppServices` (`lib/src/app/app_services.dart`: TMDB,
+  storage, providers, playback settings; tests pass their own `tmdb` and
+  `storage`); all three interfaces share the ViewModels. Account-wide
+  controllers are singletons (`AccountController.instance`,
+  `SocialController.instance`).
+- `lib/src/screens/home_screen.dart` is the hub, not just the phone Home: it
+  picks `_buildDesktop`, `_buildTv` or the phone tabs, and `_openItem` starts
+  playback for every platform. Edit it surgically.
+- **Browse:** `HomeViewModel` → one `PagedFeedController` per row →
+  `TmdbService` (request limiter, disk cache) → the Reelish API's gateway.
+- **Play:** `_openItem` → `ProviderPluginService.discoverStreams` (provider
+  scripts in QuickJS on isolates, via `ProviderRunner`) → source selection
+  → `PlayerScreen` / `CustomVideoPlayer` → `PlaybackCoordinator` →
+  `PlayerEngineFactory`: Media3 with a libmpv fallback on Android, libmpv
+  only on Windows. Torrents need 64-bit Android.
+- **Library data is local first:** `StorageService` (SharedPreferences) and
+  the collection store hold it; the `*_sync.dart` files in `lib/src/account/`
+  sync it through the Reelish API.
+
 ## Accounts, the Reelish API and Watch Party
 
 - **Reelish API** (`backend/`, TypeScript Cloudflare Worker, all routes under
@@ -78,6 +100,11 @@ the interface once per launch:
   cannot safely rotate a refresh token; a lost Trakt grant answers 409, not
   401, so the app is not signed out. Docs: `docs/backend/README.md`
   (routes, Watch Party protocol) and `docs/backend/operations.md`.
+- **Friends and messages:** `backend/src/social/` with `lib/src/social/`, and
+  `backend/src/messaging/` with `lib/src/messaging/`. Each account has a
+  `Mailbox` Durable Object that keeps a message only until every device has
+  saved it (14 days at most), so history lives on the device. Docs:
+  `docs/friends-activity/`, `docs/messaging/README.md`.
 - **Badges** (`backend/src/badges.ts`, `docs/backend/badges.md`) are identity:
   nothing checks a badge before allowing an action. Founder comes from the
   `FOUNDER_TRAKT_UUID` Worker secret, never a name or client data.
@@ -164,9 +191,10 @@ release. Docs: `docs/features/analytics.md`, `docs/features/crash-reporting.md`.
    approval, or Authenticode checks to make something work.
 5. **Secrets.** The TMDB credential lives only in the Reelish API's Worker
    secrets (`backend/`, `docs/backend/operations.md`); the app has none and
-   must never get one back. Docs that mention `lib/tmdb_config.local.dart`
-   or `ONFEED_TMDB_API_KEY` (CONTRIBUTING, getting-started, configuration
-   reference, releasing) describe the old setup; no code or CI reads them. Never print, copy, commit or log secrets,
+   must never get one back. Dated audits that mention
+   `lib/tmdb_config.local.dart` or `ONFEED_TMDB_API_KEY` describe the old
+   setup; no code or CI reads them. A leftover local copy may hold a real
+   key: don't open it or search its contents. Never print, copy, commit or log secrets,
    session or Trakt tokens, keystore or signing material. Don't log full
    stream URLs or auth headers.
 6. **Persisted data stays readable.** SharedPreferences keys and JSON shapes
@@ -217,9 +245,11 @@ version tag (`docs/releasing.md`).
 CI (`.github/workflows/`): `backend.yml` runs typecheck, tests and a
 `wrangler deploy --dry-run` on pushes and PRs that touch `backend/`, and
 migrates and deploys only when started by hand for a chosen environment.
-`release.yml` (Android) and `release-windows.yml` run on `v*.*.*` tags:
-analyze, `flutter test`, build, then the obfuscation check. No workflow
-runs the Flutter checks on an ordinary push or PR, so run them locally.
+`release.yml` (Android) and `release-windows.yml` run on `v*.*.*` tags and
+include the obfuscation check. Only `release.yml` analyzes and runs the
+whole test suite, on Linux; the Windows one runs a short list of test files.
+No workflow runs the Flutter checks on an ordinary push or PR, so run them
+locally.
 
 ## Validation expectations
 

@@ -80,8 +80,8 @@ integration tests one file at a time on a device or Windows. See the
 [testing guide](testing-guide.md).
 
 **12. How do I build the application?** `flutter build apk` or
-`flutter build windows` after creating the TMDB key file; releases are
-built by CI from a tag. See [getting started](getting-started.md) and
+`flutter build windows`, with `--dart-define=REELISH_API_URL=...` for a
+build you will run; releases are built by CI from a tag. See [getting started](getting-started.md) and
 [`docs/releasing.md`](../releasing.md).
 
 **13. Which files should I not modify without understanding their

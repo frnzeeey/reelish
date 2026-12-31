@@ -64,7 +64,7 @@ Things that do change, and must not be relied on in app logic:
 Anyone with the APK can still see:
 
 - All string literals in `libapp.so`: URLs, user-facing text, JSON keys,
-  channel names, error messages, and the **TMDB API key**.
+  channel names, error messages, and the Reelish API's address.
 - Assets (`cheerio_bundle.js`, `plugins.json`, fonts, images) and resources.
 - The Android manifest, permissions and component names.
 - Class names R8 must keep (entry points, `ReelishActivity` (the `.MainActivity` launcher alias targets it), Media3 factories
@@ -72,9 +72,9 @@ Anyone with the APK can still see:
 - The app's behavior: network traffic can be observed with a proxy, and the
   AOT code can still be disassembled.
 
-**The TMDB API key** is a client key and can't be hidden in any mobile app.
-TMDB keys are free and rate-limited per key. If abuse becomes a problem, the
-fix is a small proxy that holds the key server-side, not more obfuscation.
+**The TMDB API key** is not in the app: the Reelish API holds it and reaches
+TMDB for signed-in accounts ([`docs/backend/README.md`](backend/README.md)).
+Builds older than that gateway still contain the old key until it is revoked.
 
 ## Deliberately not added
 

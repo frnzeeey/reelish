@@ -27,7 +27,7 @@ If any step fails, no release is created.
 
 ## Windows
 
-The same tag also runs `.github/workflows/release-windows.yml`, which builds `Reelish-Windows-x64.zip` (portable) and `Reelish-Setup-x64.exe` (the per-user installer the Windows in-app updater installs from) on a Windows runner, test-installs the installer, and attaches both, with their `.sha256` files, to the release once `release.yml` has published it. Installed Windows copies are offered a release only once its installer is attached. It never creates or edits the release or the APK, and a failed Windows build leaves the Android release untouched; re-run that workflow to attach the ZIP later. It needs the `ONFEED_TMDB_API_KEY` and `ONFEED_SYMBOLS_PASSPHRASE` secrets and no signing key. See [windows.md](windows.md).
+The same tag also runs `.github/workflows/release-windows.yml`, which builds `Reelish-Windows-x64.zip` (portable) and `Reelish-Setup-x64.exe` (the per-user installer the Windows in-app updater installs from) on a Windows runner, test-installs the installer, and attaches both, with their `.sha256` files, to the release once `release.yml` has published it. Installed Windows copies are offered a release only once its installer is attached. It never creates or edits the release or the APK, and a failed Windows build leaves the Android release untouched; re-run that workflow to attach the ZIP later. It needs the `REELISH_API_URL` variable and the `ONFEED_SYMBOLS_PASSPHRASE` secret, and no signing key. See [windows.md](windows.md).
 
 ## Version
 
@@ -121,7 +121,6 @@ Under **Settings > Secrets and variables > Actions**:
 | `ONFEED_RELEASE_STORE_PASSWORD`  | Keystore password |
 | `ONFEED_RELEASE_KEY_ALIAS`       | Key alias inside the keystore |
 | `ONFEED_RELEASE_KEY_PASSWORD`    | Key password |
-| `ONFEED_TMDB_API_KEY`            | TMDB API key, written to `lib/tmdb_config.local.dart` |
 | `ONFEED_SYMBOLS_PASSPHRASE`      | Passphrase that encrypts each release's debug symbols (see below). Long and random; keep a copy in your password manager, since symbols can't be decrypted without it |
 
 ```bash
@@ -130,10 +129,14 @@ base64 -w0 /path/to/onfeed-upload.jks | gh secret set ONFEED_RELEASE_KEYSTORE_BA
 gh secret set ONFEED_RELEASE_STORE_PASSWORD
 gh secret set ONFEED_RELEASE_KEY_ALIAS
 gh secret set ONFEED_RELEASE_KEY_PASSWORD
-gh secret set ONFEED_TMDB_API_KEY
 # A random passphrase for the debug symbols; store it in your password manager too.
 openssl rand -base64 48 | gh secret set ONFEED_SYMBOLS_PASSPHRASE
 ```
+
+On the **Variables** tab, `REELISH_API_URL` is required: the production API's
+HTTPS address, compiled into the app
+([API operations](backend/operations.md)). The `REELISH_FIREBASE_*` variables
+are optional ([usage statistics](features/analytics.md)).
 
 Always sign with the same key. Android won't update an installed app from an
 APK signed with a different key.

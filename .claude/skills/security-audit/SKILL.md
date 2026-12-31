@@ -30,9 +30,10 @@ boundary, and tests for them.
     (`ProviderPluginService.pendingScriptUpdates`).
   - Updates: SHA-256 per asset (`github_update_service.dart`); Windows
     installer Authenticode check (`windows/runner/app_update_channel.cpp`).
-  - Secrets: `lib/tmdb_config.local.dart` is gitignored; `TmdbService`
-    redacts the key from errors (`_redactedClientException`); CI writes the
-    key and signing material from secrets.
+  - Secrets: the TMDB credential is a Worker secret behind the allowlisted
+    gateway (`backend/src/tmdb/`); the app holds no API key, only session
+    tokens (`lib/src/account/session_store.dart`). CI restores signing
+    material from secrets.
   - Code protection: `docs/code_protection.md` (obfuscation, split debug
     info, encrypted symbols).
 - History: `docs/security/` and `docs/production_*` record past findings.
@@ -52,8 +53,8 @@ boundary, and tests for them.
 
 ## Safety constraints
 - Never weaken a control to make a provider, stream or update work.
-- Never print, copy or commit `lib/tmdb_config.local.dart`, keystores,
-  passphrases or tokens; redact them in reports.
+- Never print, copy or commit API keys, keystores, passphrases or tokens;
+  redact them in reports.
 - Don't test against third-party services beyond normal use.
 
 ## Platform considerations

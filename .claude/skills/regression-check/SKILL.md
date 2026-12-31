@@ -53,8 +53,7 @@ of what could not be verified.
 - Don't "fix" an unrelated failing test by weakening it; report it.
 - Don't skip hooks, signing or CI checks.
 - Worktrees on Windows need short paths (deep paths break the C++ build
-  with include errors). A worktree lacks the gitignored
-  `lib/tmdb_config.local.dart`; copy it in for the run and delete it after.
+  with include errors).
 - Never publish or commit as part of a check.
 
 ## Platform considerations

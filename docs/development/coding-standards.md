@@ -61,8 +61,9 @@ expands on them.
   files and remote responses are untrusted. Never weaken
   `NetworkDestinationValidator`, the QuickJS limits, script-change approval
   or the update verification to make something work.
-- **Secrets.** Never print, copy, commit or log `lib/tmdb_config.local.dart`,
-  keystores or signing material. Never log full stream URLs, headers or
+- **Secrets.** Never print, copy, commit or log API keys, session or
+  Trakt tokens, keystores or signing material. The TMDB credential is a
+  Worker secret and never goes into the app. Never log full stream URLs, headers or
   cookies; use `PlaybackLog.describe`.
 - **Persisted data stays readable.** SharedPreferences keys and JSON shapes
   are viewers' data: add fields with defaults, keep old keys loadable, and

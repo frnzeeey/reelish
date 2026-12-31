@@ -8,13 +8,17 @@ the repository or its documentation.
 
 | File | Purpose | In git? |
 |---|---|---|
-| `lib/tmdb_config.local.dart` | `const tmdbApiKey = 'YOUR_TMDB_API_KEY';`, read by `TmdbService`. CI writes it from a secret and deletes it after the build. | No (ignored) |
 | Release keystore | Android release signing. Gradle reads `ONFEED_RELEASE_STORE_FILE`, `ONFEED_RELEASE_STORE_PASSWORD`, `ONFEED_RELEASE_KEY_ALIAS` and `ONFEED_RELEASE_KEY_PASSWORD` from Gradle properties or environment variables ([`build.gradle.kts`](../../android/app/build.gradle.kts)); CI restores the keystore from a secret. | No |
 
 ## Build-time defines
 
 | Define | Default | Read by | Purpose |
 |---|---|---|---|
+| `REELISH_API_URL` | empty | `BackendConfig.apiUrl` | The Reelish API's HTTPS address, not a secret. Without it the app cannot sign in or load the catalog; CI sets it from a repository variable |
+| `REELISH_SHARE_URL` | the Reelish website | `BackendConfig.shareUrl` | Where shared links and QR codes point |
+| `REELISH_SUPPORT_EMAIL` | the official address | `SupportConfig.contactEmail` | Support address; empty hides the email row |
+| `REELISH_DONATION_URL` | the Buy Me a Coffee page | `SupportConfig.donationUrl` | Donation page |
+| `REELISH_CRASH_TEST` | `false` | `CrashReporter.testTriggers` | Adds test crashes; never set it in a release |
 | `REELISH_FORCE_TV` | `false` | `DeviceCapabilities.forceTv` | Show the TV interface on any device |
 | `REELISH_GIT_SHA` | `unknown` | `AppMetadata.gitSha` | Commit shown in About; set by CI |
 | `REELISH_BUILD_TAG` | `local` | `AppMetadata.buildTag` | Release tag shown in About; set by CI |
@@ -28,16 +32,22 @@ with `BUILD = MAJOR*1000000 + MINOR*1000 + PATCH`. It is the single
 version source for Android (`versionCode`) and Windows; tags are
 `vMAJOR.MINOR.PATCH`. See [`docs/releasing.md`](../releasing.md#version).
 
-## CI secrets (GitHub Actions)
+## CI secrets and variables (GitHub Actions)
 
-Names only; set them in the repository's settings.
+Names only; set them in the repository's settings. These are for the app's
+release workflows; the backend's are in
+[API operations](../backend/operations.md).
 
 | Secret | Used for |
 |---|---|
-| `ONFEED_TMDB_API_KEY` | Writes `lib/tmdb_config.local.dart` for the build |
 | `ONFEED_RELEASE_KEYSTORE_BASE64` | The Android release keystore |
 | `ONFEED_RELEASE_STORE_PASSWORD`, `ONFEED_RELEASE_KEY_ALIAS`, `ONFEED_RELEASE_KEY_PASSWORD` | Android signing |
 | `ONFEED_SYMBOLS_PASSPHRASE` | Encrypts the uploaded debug symbols |
+
+| Variable | Used for |
+|---|---|
+| `REELISH_API_URL` | The production API address compiled into the app; the release fails without a valid one |
+| `REELISH_FIREBASE_APP_ID`, `REELISH_FIREBASE_API_KEY`, `REELISH_FIREBASE_PROJECT_ID`, `REELISH_FIREBASE_SENDER_ID` | Opt-in usage statistics and crash reports on Android; unset leaves both out |
 
 Release builds use `--obfuscate --split-debug-info`; see
 [`docs/code_protection.md`](../code_protection.md).

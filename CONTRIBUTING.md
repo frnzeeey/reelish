@@ -9,8 +9,8 @@ than one platform.
 1. Read [onboarding](docs/development/onboarding.md) and the
    [architecture overview](docs/architecture/architecture-overview.md).
 2. Set up the project: [getting started](docs/development/getting-started.md).
-   You need your own TMDB API key in `lib/tmdb_config.local.dart`; never
-   commit it.
+   You need a Trakt account and the address of a deployed Reelish API; the
+   app itself holds no API key.
 3. Find the code for your change in the
    [feature index](docs/features/feature-index.md) or the
    [codebase index](docs/codebase/codebase-index.md).
