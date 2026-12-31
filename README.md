@@ -39,6 +39,10 @@ Open **Plugins** and choose **Browse the library** to find a provider repository
 
 Providers are third-party code and services. Install repositories only from publishers you trust. Reelish does not supply or host streams. Provider availability and compatibility depend on each provider and its sources.
 
+### Stremio add-ons
+
+Reelish can also search Stremio add-ons for movie and series streams. Open **Plugins → Stremio add-ons** and paste an add-on's HTTPS manifest link or `stremio://` install link. Only the `stream` resource is used: add-on catalogs, HTTP and IPFS add-ons, and add-ons on your own network are not supported. Add-ons are third-party services that receive the ID of the title you play and your IP address. See [Stremio add-ons](docs/playback/stremio-addons.md).
+
 ### Plugin library
 
 The library lists repositories from a community-maintained catalog curated by wolf knight. Listings are not verified or endorsed by Reelish; repository names, descriptions, and manifests belong to their authors.

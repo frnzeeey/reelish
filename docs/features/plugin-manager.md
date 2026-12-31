@@ -13,6 +13,7 @@ them. It is built on the existing provider system, which it did not replace.
 | Installed | `PluginsScreen` (phone, TV), `DesktopPluginsPage` (Windows) |
 | Collection details | `PluginCollectionScreen`, opened with **Manage collection** on each collection card |
 | Provider details | `InstalledProviderScreen`, opened from a provider row on the collection page |
+| Stremio add-ons | `StremioAddonsScreen`, a separate kind of source ([Stremio add-ons](../playback/stremio-addons.md)) |
 | Sources and trust | The Source section of both details pages (`PluginSourceCard`) |
 
 The two new pages are shared by all three interfaces. They are pushed as

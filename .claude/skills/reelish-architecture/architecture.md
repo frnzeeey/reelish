@@ -58,8 +58,9 @@ favorites, provider repositories and settings. `LibraryViewModel` and
 `HomeViewModel` read it; Home reloads on tab/page return.
 
 **Play.** `HomeScreen._openItem` →
-`ProviderPluginService.discoverStreams` (one `StreamDiscovery` per request,
-providers run through `ProviderRunner` on background isolates with QuickJS)
+`SourceLookupService.discoverStreams` (one `StreamDiscovery` per request;
+Stremio add-ons through `StremioAddonService` beside `ProviderPluginService`,
+whose providers run through `ProviderRunner` on background isolates with QuickJS)
 → sources shown or auto-selected (`StreamSelectorSheet`,
 `playback_source_policy.dart`) → `PlayerScreen` / `CustomVideoPlayer` →
 `PlaybackCoordinator.prepareAndOpen` (`SourcePreparer`, `StreamValidator`,

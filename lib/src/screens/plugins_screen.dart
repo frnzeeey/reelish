@@ -4,9 +4,11 @@ import '../theme/reelish_icons.dart';
 import '../models/provider_plugin.dart';
 import '../services/plugin_library_repository.dart';
 import '../services/provider_plugin_service.dart';
+import '../services/stremio_addon_service.dart';
 import '../theme/design_tokens.dart';
 import '../theme/glass_theme.dart';
 import '../widgets/plugin_manager/plugin_transparency.dart';
+import '../widgets/plugin_manager/stremio_addons_entry.dart';
 import '../widgets/provider_installer_modal.dart';
 import 'plugin_collection_screen.dart';
 import 'plugin_library_screen.dart';
@@ -16,10 +18,12 @@ class PluginsScreen extends StatelessWidget {
     super.key,
     required this.pluginService,
     required this.pluginLibrary,
+    required this.stremioAddons,
   });
 
   final ProviderPluginService pluginService;
   final PluginLibraryRepository pluginLibrary;
+  final StremioAddonService stremioAddons;
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
@@ -84,6 +88,8 @@ class PluginsScreen extends StatelessWidget {
                   ),
                 ),
             ],
+            const SizedBox(height: 14),
+            StremioAddonsEntry(service: stremioAddons),
             if (pluginService.errors.isNotEmpty ||
                 pluginService.pendingScriptUpdates.isNotEmpty) ...[
               const SizedBox(height: 14),

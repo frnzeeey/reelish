@@ -43,6 +43,7 @@ import '../services/paged_feed_controller.dart';
 import '../analytics/analytics_events.dart';
 import '../analytics/analytics_service.dart';
 import '../services/perf_timeline.dart';
+import '../services/source_lookup_service.dart';
 import '../services/storage_service.dart';
 import '../services/stream_discovery.dart';
 import '../services/torrent_source_preparer.dart';
@@ -150,6 +151,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Built once for Home's lifetime; see [AppServices].
   late final AppServices _services;
   ProviderPluginService get _providerPlugins => _services.providerPlugins;
+  SourceLookupService get _sources => _services.sources;
   PluginLibraryRepository get _pluginLibrary => _services.pluginLibrary;
   StorageService get _storage => _services.storage;
   PlaybackSettingsController get _playbackSettings =>
@@ -326,7 +328,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       feed.addListener(_onCatalogFeedChanged);
     }
     WidgetsBinding.instance.addObserver(this);
-    _providerPlugins.addListener(_onPluginChange);
+    _sources.changes.addListener(_onPluginChange);
     PartyPlayerLauncher.open = _openPartyTitle;
     SocialTitles.open = _showDetails;
     TogetherActions.findTitle = _findTitleToHost;
@@ -424,6 +426,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // Before any torrent can start: deletes torrent data when a clear is
     // pending or it has grown too large.
     unawaited(_storage.cleanTorrentDataAtStartup());
+    // Loads them, and reads manifests older than a day again.
+    unawaited(
+      _services.stremioAddons
+          .refresh(onlyStale: true)
+          .then<void>((_) {}, onError: (Object _) {}),
+    );
     await _providerPlugins.load();
   }
 
@@ -1148,11 +1156,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         sourceFromCache = source != null;
       }
       if (source == null) {
-        discovery = _providerPlugins.discoverStreams(
+        discovery = _sources.discoverStreams(
           pluginItem,
           season: season,
           episode: episode,
-          allowedPluginIds: playback.allowedProviderIds,
+          allowedProviderIds: playback.allowedProviderIds,
           allowTorrents: allowTorrents,
         );
         // Read while the providers search; it takes milliseconds.
@@ -1257,7 +1265,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           if (!DeviceCapabilities.usesTvLayout) _openPluginsPage(context);
         }
 
-        final noPlugins = _providerPlugins.repositories.isEmpty;
+        final noPlugins = !_sources.hasSources;
         // A first Play with nothing installed explains itself, and a remote
         // cannot count on reaching a passing notice's action.
         if (noPlugins || DeviceCapabilities.isTv) {
@@ -1331,11 +1339,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             // preferences while the player is open. Read the controller
             // here instead of capturing the initial discovery snapshot.
             final current = _playbackSettings.value;
-            return _providerPlugins.discoverStreams(
+            return _sources.discoverStreams(
               pluginItem,
               season: season,
               episode: episode,
-              allowedPluginIds: current.allowedProviderIds,
+              allowedProviderIds: current.allowedProviderIds,
               allowTorrents: current.p2pStreaming && TorrentSupport.available,
               // A refresh needs new links, not the lookup still running.
               fresh: true,
@@ -1520,9 +1528,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _playbackAvailability ??= PlaybackAvailability(
         lookup: (item, {required isCancelled, required onSource}) {
           final playback = _playbackSettings.value;
-          return _providerPlugins.streams(
+          return _sources.streams(
             item,
-            allowedPluginIds: playback.allowedProviderIds,
+            allowedProviderIds: playback.allowedProviderIds,
             allowTorrents: playback.p2pStreaming && TorrentSupport.available,
             isCancelled: isCancelled,
             onSource: onSource,
@@ -1652,7 +1660,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _spotlightPageValue.dispose();
     _universalSearchController?.dispose();
     _playbackAvailability?.dispose();
-    _providerPlugins.removeListener(_onPluginChange);
+    _sources.changes.removeListener(_onPluginChange);
     if (PartyPlayerLauncher.open == _openPartyTitle) {
       PartyPlayerLauncher.open = null;
     }
@@ -2207,7 +2215,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   : const SizedBox.shrink(),
             ),
           ),
-          if (_providerPlugins.repositories.isEmpty)
+          if (!_sources.hasSources)
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
@@ -2900,6 +2908,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
           body: PluginsScreen(
             pluginService: _providerPlugins,
+            stremioAddons: _services.stremioAddons,
             pluginLibrary: _pluginLibrary,
           ),
         ),
@@ -2984,7 +2993,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       catalogSettled: _catalogSettled,
       resumeFraction: (item) => _resumeSummary(item).fraction,
       favoriteKeys: _favoriteKeys,
-      hasSources: _providerPlugins.repositories.isNotEmpty,
+      hasSources: _sources.hasSources,
       catalogError: _tvCatalogError,
       discovery: _discovery,
       showGenrePrompt: _showGenrePrompt,
@@ -3038,6 +3047,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               maxWidth: 900,
               child: PluginsScreen(
                 pluginService: _providerPlugins,
+                stremioAddons: _services.stremioAddons,
                 pluginLibrary: _pluginLibrary,
               ),
             ),
@@ -3100,7 +3110,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       catalogSettled: _catalogSettled,
       resumeFraction: (item) => _resumeSummary(item).fraction,
       favoriteKeys: _favoriteKeys,
-      hasSources: _providerPlugins.repositories.isNotEmpty,
+      hasSources: _sources.hasSources,
       catalogError: _tvCatalogError,
       discovery: _discovery,
       showGenrePrompt: _showGenrePrompt,
@@ -3171,6 +3181,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
             TvDestination.plugins => DesktopPluginsPage(
               pluginService: _providerPlugins,
+              stremioAddons: _services.stremioAddons,
               pluginLibrary: _pluginLibrary,
             ),
             TvDestination.settings => DesktopSettingsPage(
@@ -3272,6 +3283,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             name: plugin.name,
             repository: repository.name,
           ),
+      for (final addon in _services.stremioAddons.addons)
+        (
+          id: addon.sourceId,
+          name: addon.displayName,
+          repository: 'Stremio add-on',
+        ),
     ];
     if (DeviceCapabilities.isDesktop) return _buildDesktop(availablePlugins);
     if (DeviceCapabilities.isTv) return _buildTv(availablePlugins);

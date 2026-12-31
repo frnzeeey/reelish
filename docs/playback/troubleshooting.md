@@ -19,7 +19,8 @@ providers.
 **Relevant source files:** [`provider_plugin_service.dart`](../../lib/src/services/provider_plugin_service.dart) (`streams`), [`stream_discovery.dart`](../../lib/src/services/stream_discovery.dart).
 
 **Execution path:** `HomeScreen._resolveAndOpenPlayer` →
-`ProviderPluginService.discoverStreams` → `streams` → `StreamDiscovery.complete`
+`SourceLookupService.discoverStreams` → `ProviderPluginService.streams` and
+[`StremioAddonService.streams`](stremio-addons.md) → `StreamDiscovery.complete`
 with `message` set.
 
 **Potential failure points:** no repositories installed or none loaded

@@ -94,12 +94,12 @@ class _StreamSelectorSheetState extends State<StreamSelectorSheet> {
   }
 
   static bool _same(StreamSource a, StreamSource b) =>
-      identical(a, b) ||
-      (a.url == b.url && a.providerId == b.providerId && a.name == b.name);
+      identical(a, b) || a.identityKey == b.identityKey;
 
   bool _isCurrent(StreamSource source) =>
       identical(source, widget.selected) ||
-      (source.url == widget.selected.url &&
+      // Not the URL alone: torrents given by info hash have none.
+      (source.identityKey == widget.selected.identityKey &&
           source.providerName == widget.selected.providerName);
 
   String? get _subtitle {

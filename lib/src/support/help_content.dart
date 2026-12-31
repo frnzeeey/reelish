@@ -136,6 +136,14 @@ const faqEntries = <FaqEntry>[
   ),
   FaqEntry(
     FaqCategory.sources,
+    'Can I use Stremio add-ons?',
+    'Yes, for streams. Open Plugins › Stremio add-ons and paste the add-on\'s '
+        'manifest link. It must start with https:// or stremio://. Reelish '
+        'uses only an add-on\'s movie and series streams, not its catalogs. '
+        'If an add-on needs setup, finish that on its website first.',
+  ),
+  FaqEntry(
+    FaqCategory.sources,
     'Does Reelish make the providers?',
     'No. Provider collections are third-party code that runs in a sandbox. '
         'Install only collections you trust.',

@@ -47,6 +47,12 @@ and checks certificates against the original hostname while connecting to the
 pinned address. This covers provider fetches and plugin metadata, TMDB,
 OpenSubtitles, and subtitle downloads.
 
+Stremio add-ons ([`docs/playback/stremio-addons.md`](playback/stremio-addons.md))
+are JSON services: none of their code runs. Their manifests, answers and
+redirects use the same validator, HTTPS only, and their streams go through the
+same `SourcePreparer` as provider results. Their links can hold tokens and are
+kept in secure storage.
+
 Images are outside that validator. TMDB artwork is loaded only from
 `https://image.tmdb.org` and kept in a disk cache (`ArtworkCache`,
 `lib/src/widgets/artwork_image.dart`); its downloader (`ArtworkFileService`)

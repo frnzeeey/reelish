@@ -24,6 +24,9 @@ compatible fix, and evidence from a real provider run.
   repositories, enabled overrides, script hashes; changed scripts wait in
   `pendingScriptUpdates` until the user allows them. `discoverStreams`
   returns one shared `StreamDiscovery` per request key.
+- Home asks through `SourceLookupService`, which adds Stremio add-ons
+  (`StremioAddonService`, plain HTTPS JSON; `docs/playback/stremio-addons.md`).
+  A source whose provider id starts with `stremio:` never touched QuickJS.
 - `ProviderRunner` (`provider_runner.dart`): each run on `Isolate.run` with
   its own QuickJS runtime (`memoryLimit` 64 MiB, interrupt after 40 s,
   `getStreamsTimeout` 30 s, `hardTimeout` 45 s).

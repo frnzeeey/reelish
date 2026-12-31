@@ -8,9 +8,11 @@ import '../screens/plugin_collection_screen.dart';
 import '../screens/plugin_library_screen.dart';
 import '../services/plugin_library_repository.dart';
 import '../services/provider_plugin_service.dart';
+import '../services/stremio_addon_service.dart';
 import '../theme/design_tokens.dart';
 import '../theme/glass_theme.dart';
 import '../widgets/plugin_manager/plugin_transparency.dart';
+import '../widgets/plugin_manager/stremio_addons_entry.dart';
 import '../widgets/provider_installer_modal.dart';
 import 'desktop_widgets.dart';
 
@@ -24,10 +26,12 @@ class DesktopPluginsPage extends StatefulWidget {
     super.key,
     required this.pluginService,
     required this.pluginLibrary,
+    required this.stremioAddons,
   });
 
   final ProviderPluginService pluginService;
   final PluginLibraryRepository pluginLibrary;
+  final StremioAddonService stremioAddons;
 
   static const _warning = GlassTheme.warning;
 
@@ -279,6 +283,11 @@ class _DesktopPluginsPageState extends State<DesktopPluginsPage> {
                       ),
                     ),
                 ],
+                const _Heading(
+                  title: 'Stremio add-ons',
+                  detail: 'Online services searched for streams',
+                ),
+                StremioAddonsEntry(service: widget.stremioAddons),
               ],
             ),
           ),

@@ -973,7 +973,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
             ),
             _choiceRow(
               'Allowed plugins',
-              'Choose which installed providers can return streams.',
+              'Choose which installed providers and Stremio add-ons can return streams.',
               _providerSummary(settings.allowedProviderIds),
               () => _chooseProviders(context, settings),
             ),
@@ -1589,7 +1589,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
             content: SizedBox(
               width: 420,
               child: plugins.isEmpty
-                  ? const Text('Install a provider plugin first.')
+                  ? const Text('Install a provider or an add-on first.')
                   : ListView(
                       shrinkWrap: true,
                       children: [

@@ -28,6 +28,11 @@ Debugging a provider: the `provider-debugging` skill in
 
 ## Resolution flow
 
+The app asks through `SourceLookupService`, which runs this lookup
+(`ProviderPluginService.streams`) beside the
+[Stremio add-ons](stremio-addons.md) into one `StreamDiscovery`. The provider
+side is unchanged by that.
+
 ```mermaid
 sequenceDiagram
   participant H as HomeScreen

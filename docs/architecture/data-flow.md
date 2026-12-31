@@ -119,7 +119,7 @@ All three interfaces use Universal Search
 it debounces typing, asks `TmdbService` for titles, people and collections,
 ranks, filters and pages them, and drops a stale answer for an older query.
 Provider sources for the best match come separately from
-`PlaybackAvailability`, through `ProviderPluginService.streams`. See
+`PlaybackAvailability`, through `SourceLookupService.streams`. See
 [Universal Search](../features/universal-search.md).
 
 ## Providers and the plugin library

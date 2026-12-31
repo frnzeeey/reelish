@@ -37,6 +37,14 @@ class PlaybackSettingsController extends ChangeNotifier {
     await _storage.saveSetting(_key, jsonEncode(value.toJson()));
   }
 
+  /// Adds [sourceId] to the allowed plugins when the viewer limited them;
+  /// with no limit everything is allowed already.
+  Future<void> allowSource(String sourceId) async {
+    final allowed = _value.allowedProviderIds;
+    if (allowed == null || allowed.contains(sourceId)) return;
+    await update(_value.copyWith(allowedProviderIds: {...allowed, sourceId}));
+  }
+
   /// True when the cache was cleared now, false when it is cleared at the
   /// next launch (a torrent played this session).
   Future<bool> clearTorrentCache() => _storage.clearTorrentCache();

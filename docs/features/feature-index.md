@@ -19,7 +19,8 @@ state and data live, and which tests cover it. Tests are in
 | [Player controls](#player-controls) | `PlayerControlsOverlay` | `PlayerProgressBar`, `ReelishPausedOverlay`, `PlayerLockOverlay`, `GestureTouchLayer` |
 | [Plugin Library](#plugin-library) | `PluginLibraryScreen`, `PluginLibraryRepository` | `PluginLibraryService`, `PluginLibraryQuery`, `lib/src/widgets/plugin_library/` |
 | [Provider repositories](#provider-repositories) | `ProviderPluginService` | `PluginsScreen`, `DesktopPluginsPage`, `ProviderInstallerModal` |
-| [Search](#search) | `UniversalSearchController`, `PlaybackAvailability` | `UniversalSearchView`, `TmdbService`, `ProviderPluginService.streams` |
+| [Stremio add-ons](#stremio-add-ons) | `StremioAddonService` | `StremioAddonsScreen`, `SourceLookupService` |
+| [Search](#search) | `UniversalSearchController`, `PlaybackAvailability` | `UniversalSearchView`, `TmdbService`, `SourceLookupService.streams` |
 | [Settings](#settings) | `SettingsScreen`, `DesktopSettingsPage` | `PlaybackSettingsController`, `AccentSettingsController`, `SubtitleAddonsScreen` |
 | [Source selection](#source-selection) | `StreamDiscovery`, `StreamSelectorSheet` | `PlaybackSettings` (automatic selection, reuse last link), `isPlaybackSourceAllowed` |
 | [Spotlight](#spotlight) | `DesktopHero` (Windows), `HomeScreen._featured` (phone), `TvBrowseFrame` (TV) | `TmdbService.spotlight`, `MediaDiscoveryRanking` |
@@ -226,6 +227,16 @@ see [provider integration](../playback/provider-integration.md).
 `onfeed.plugin.scriptVersions.v1`, cached manifests file.
 **Tests:** `plugin_manager_test`, `provider_repository_state_test`,
 `desktop_settings_plugins_test`.
+
+## Stremio add-ons
+
+HTTPS add-ons searched for movie and episode streams beside the providers
+([Stremio add-ons](../playback/stremio-addons.md)).
+**Logic:** [`stremio_addon_service.dart`](../../lib/src/services/stremio_addon_service.dart),
+[`source_lookup_service.dart`](../../lib/src/services/source_lookup_service.dart).
+**UI:** [`stremio_addons_screen.dart`](../../lib/src/screens/stremio_addons_screen.dart).
+**Data:** `reelish.stremioAddons.v1` (secure storage).
+**Tests:** `stremio_addons_test`, `stremio_addons_screen_test`.
 
 ## Search
 

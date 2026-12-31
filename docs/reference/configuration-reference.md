@@ -60,6 +60,7 @@ Release builds use `--obfuscate --split-debug-info`; see
 | TMDB cache lifetimes | `TmdbCacheTtl` in [`tmdb_response_cache.dart`](../../lib/src/services/tmdb_response_cache.dart) | 20 min catalog, 3 min search, 24 h metadata, 7 days identifiers |
 | TMDB concurrency | `TmdbService.maxConcurrentRequests` | 4 |
 | Provider limits | `ProviderRunRequest`, `ProviderRunner`, `ProviderExecutionScheduler`, `ProviderFetchBridge` | 64 MiB heap; interrupt 40 s; `getStreams` 30 s; hard timeout 45 s; 4 workers, 2 runtimes; 2 MiB bodies; 5 redirects |
+| Stremio add-on limits | `StremioAddonService`, `StremioStreamParser` | 8 at once; 20 s each; 2 MiB answers; 5 redirects; 200 streams |
 | Provider script cache | `ProviderScriptCache` | 30 min; stale copy up to 24 h |
 | Playback attempts | `PlaybackCoordinator.maxAutomaticAttempts` | 5 distinct sources |
 | Player startup | `CustomVideoPlayer._initialize` | 20 s (7 s for a reused cached link); `play()` 10 s |
@@ -90,6 +91,9 @@ give a key a new name if its meaning changes.
 | `reelish.desktop.sidebarPinned` | `DesktopShell` | Windows sidebar kept open |
 | `reelish.desktop.sidebarExpanded` | — | Old sidebar preference, no longer read |
 | `reelish.legal.documentsAccepted.v1` | `FirstRunConsentScreen` | Privacy policy and terms accepted |
+
+`reelish.stremioAddons.v1` is in the platform's secure storage instead
+(`StremioAddonStore`): installed Stremio add-ons, whose links can hold tokens.
 
 Files in the app's files folder (`path_provider`):
 

@@ -79,7 +79,9 @@ the interface once per launch:
   playback for every platform. Edit it surgically.
 - **Browse:** `HomeViewModel` → one `PagedFeedController` per row →
   `TmdbService` (request limiter, disk cache) → the Reelish API's gateway.
-- **Play:** `_openItem` → `ProviderPluginService.discoverStreams` (provider
+- **Play:** `_openItem` → `SourceLookupService.discoverStreams`, which runs
+  Stremio add-ons (`StremioAddonService`, HTTPS JSON, no code run;
+  `docs/playback/stremio-addons.md`) beside `ProviderPluginService` (provider
   scripts in QuickJS on isolates, via `ProviderRunner`) → source selection
   → `PlayerScreen` / `CustomVideoPlayer` → `PlaybackCoordinator` →
   `PlayerEngineFactory`: Media3 with a libmpv fallback on Android, libmpv

@@ -54,7 +54,7 @@ graph TD
 | Layer | Where | What it holds |
 |---|---|---|
 | Entry | [`lib/main.dart`](../../lib/main.dart) | `main`, `ReelishApp`, the startup gate |
-| Services container | [`lib/src/app/app_services.dart`](../../lib/src/app/app_services.dart) | `AppServices`: `TmdbService`, `StorageService`, `ProviderPluginService`, `PluginLibraryRepository`, `PlaybackSettingsController` |
+| Services container | [`lib/src/app/app_services.dart`](../../lib/src/app/app_services.dart) | `AppServices`: `TmdbService`, `StorageService`, `ProviderPluginService`, `StremioAddonService`, `SourceLookupService`, `PluginLibraryRepository`, `PlaybackSettingsController` |
 | Orchestration | [`lib/src/screens/home_screen.dart`](../../lib/src/screens/home_screen.dart) | `HomeScreen`: builds the phone tabs or the TV/Windows shell, owns the play flow and details navigation |
 | View models | [`lib/src/viewmodels/`](../../lib/src/viewmodels) | `HomeViewModel`, `DetailsViewModel`, `LibraryViewModel`; `TvCatalog` hands Home's data to TV and Windows pages |
 | Services | [`lib/src/services/`](../../lib/src/services) | TMDB, storage, providers, playback pipeline, subtitles, updates, settings |

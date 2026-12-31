@@ -32,6 +32,7 @@ Terms used in the code and these docs, A–Z.
 | **SEC-01** | Native engines make their own requests; how their destinations are checked, and what is not: see [`docs/streaming_security.md`](../streaming_security.md). |
 | **Source** | A `StreamSource`: one playable stream a provider returned, with headers, quality and subtitles. |
 | **Spotlight** | The featured titles at the top of Home. |
+| **Stremio add-on** | A third-party HTTPS service asked for streams (`StremioAddonService`), or for subtitles (`SubtitleAddonService`). Not a plugin: none of its code runs in Reelish. |
 | **Top 10** | Recommendations from the best movie and series on page 1, ranked; a fixed-size row. |
 | **TTF / TTR** | Time to first candidate / first valid source in a discovery (debug logs). |
 | **`usesTvLayout`** | True on TV and Windows: they share the rail-based layouts. |

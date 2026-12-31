@@ -594,7 +594,7 @@ class ProviderPluginService extends ChangeNotifier {
         entries = [decoded];
       } else if (decoded.containsKey('resources')) {
         throw Exception(
-          'That link is an add-on manifest, not a provider manifest. Check the manifest URL from the provider repository.',
+          'That link is a Stremio add-on, not a provider collection. Add it in Plugins, under Stremio add-ons.',
         );
       } else {
         throw Exception(

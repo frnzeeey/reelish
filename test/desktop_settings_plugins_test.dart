@@ -12,6 +12,8 @@ import 'package:onfeed/src/services/accent_settings_controller.dart';
 import 'package:onfeed/src/services/playback_settings_controller.dart';
 import 'package:onfeed/src/services/plugin_library_repository.dart';
 import 'package:onfeed/src/services/provider_plugin_service.dart';
+import 'package:onfeed/src/services/stremio_addon_service.dart';
+import 'package:onfeed/src/services/stremio_addon_store.dart';
 import 'package:onfeed/src/theme/glass_theme.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -201,6 +203,10 @@ void main() {
     Widget page() => DesktopPluginsPage(
       pluginService: plugins,
       pluginLibrary: PluginLibraryRepository(),
+      stremioAddons: StremioAddonService(
+        resolveImdbId: (_) async => '',
+        store: MemoryStremioAddonStore(),
+      ),
     );
 
     testWidgets('shows the counts and a lone repository with its providers', (

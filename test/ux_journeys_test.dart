@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onfeed/src/screens/search/search_cards.dart';
 import 'package:http/http.dart' as http;
@@ -12,6 +13,7 @@ import 'package:onfeed/src/analytics/analytics_service.dart';
 import 'package:onfeed/src/models/app_update.dart';
 import 'package:onfeed/src/models/media_details.dart';
 import 'package:onfeed/src/models/media_item.dart';
+import 'package:onfeed/src/models/stremio_addon.dart';
 import 'package:onfeed/src/platform/device_capabilities.dart';
 import 'package:onfeed/src/screens/app_information_screens.dart';
 import 'package:onfeed/src/screens/credits_screen.dart';
@@ -498,6 +500,33 @@ void main() {
         tester.widget<SoftGlassDock>(find.byType(SoftGlassDock)).selectedIndex,
         0,
       );
+      await disposeHome(tester);
+    });
+
+    testWidgets('a Stremio add-on counts as a source, and is asked', (
+      tester,
+    ) async {
+      // A loopback address: refused before any connection, so the message
+      // shows Play reached the add-on.
+      final addon = StremioAddon.fromManifest(
+        'https://127.0.0.1/manifest.json',
+        {
+          'id': 'local',
+          'name': 'Local',
+          'version': '1',
+          'types': ['movie', 'series'],
+          'idPrefixes': ['tmdb:'],
+          'resources': ['stream'],
+        },
+      );
+      FlutterSecureStorage.setMockInitialValues({
+        'reelish.stremioAddons.v1': jsonEncode([addon.toJson()]),
+      });
+      addTearDown(() => FlutterSecureStorage.setMockInitialValues({}));
+      await pumpHome(tester);
+      await playFirstTitle(tester);
+      expect(find.text('Add a source to watch'), findsNothing);
+      expect(find.textContaining('Local was blocked'), findsOneWidget);
       await disposeHome(tester);
     });
 

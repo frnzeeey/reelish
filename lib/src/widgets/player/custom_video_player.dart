@@ -2698,7 +2698,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     );
     if (picked == null || !mounted) return;
     final current = _source!;
-    if (picked.url == current.url &&
+    if (picked.identityKey == current.identityKey &&
         picked.providerName == current.providerName &&
         _ready) {
       return; // Already playing this source.

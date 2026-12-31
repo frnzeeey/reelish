@@ -42,6 +42,7 @@ search the generated references below: every file, class and function in
 | [Reelish Connect](features/reelish-connect.md) | Sharing: one link and QR engine for invitations, friend codes, titles and parties; link pages, referrals, QR safety, security, cost, deployment, status |
 | [Watch Party](features/watch-party.md) | Reliability audit, how actions reach the room, presence and reconnection, reactions, chat, invitation links, cost |
 | [Plugin Manager](features/plugin-manager.md) | Provider audit, collection and provider pages, compatibility, source trust, update check, security |
+| [Stremio add-ons](playback/stremio-addons.md) | Installing add-ons for streams, what is supported, lookups, link storage, limits |
 | [Reelish Wrapped](features/wrapped.md) | The yearly recap: data sources, counting rules, personality rules, coverage, story, share cards and export, privacy, cost |
 | [Notifications](features/notifications.md) | New episodes, My list updates, people and collections followed, reminders, quiet hours and summaries: how checks run, deduplication, privacy, cost |
 | [Usage statistics](features/analytics.md) | Opt-in Firebase Analytics on Android: events, privacy, setup, DebugView, cost |

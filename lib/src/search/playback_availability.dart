@@ -1,6 +1,6 @@
 // Playback discovery for Universal Search: whether the viewer's enabled
-// providers report sources for a movie, through the same provider lookup
-// Play uses (ProviderPluginService.streams, by TMDB id, never by title).
+// providers and Stremio add-ons report sources for a movie, through the same
+// lookup Play uses (SourceLookupService.streams, by id, never by title).
 // It is kept apart from metadata search: search never waits for it, one
 // check runs at a time, a newer one cancels the older, and nothing here
 // starts playback. A source found is a source a provider listed, not one
@@ -74,10 +74,8 @@ class TitleAvailability {
 
   void _add(StreamSource source) {
     // The lookup removes duplicates at its end; sources reported as they
-    // arrive are deduplicated here the same way (address and headers).
-    final headers = source.headers.entries.toList()
-      ..sort((a, b) => a.key.compareTo(b.key));
-    if (!_seen.add('${source.url}|$headers')) return;
+    // arrive are deduplicated here the same way.
+    if (!_seen.add(source.identityKey)) return;
     final name = source.providerName.trim().isEmpty
         ? 'Provider'
         : source.providerName.trim();
