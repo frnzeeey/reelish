@@ -54,3 +54,6 @@ android/key.properties
 # Icon tooling (tool/icons)
 tool/icons/node_modules/
 tool/icons/contact_sheet.png
+
+# Rebuilt by the poster export scripts
+/docs/marketing/**/exports/**/*.pdf

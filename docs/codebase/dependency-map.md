@@ -315,20 +315,20 @@ The files imported by the most other `lib/` files. A change to one of these reac
 
 | File | Imported by (lib files) | Imported by (tests) |
 |---|---|---|
-| [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) | 131 | 55 |
+| [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) | 131 | 56 |
 | [`lib/src/theme/reelish_icons.dart`](../../lib/src/theme/reelish_icons.dart) | 112 | 11 |
 | [`lib/src/theme/design_tokens.dart`](../../lib/src/theme/design_tokens.dart) | 84 | 2 |
-| [`lib/src/platform/device_capabilities.dart`](../../lib/src/platform/device_capabilities.dart) | 64 | 33 |
-| [`lib/src/models/media_item.dart`](../../lib/src/models/media_item.dart) | 59 | 60 |
-| [`lib/src/account/account_controller.dart`](../../lib/src/account/account_controller.dart) | 31 | 37 |
+| [`lib/src/platform/device_capabilities.dart`](../../lib/src/platform/device_capabilities.dart) | 64 | 34 |
+| [`lib/src/models/media_item.dart`](../../lib/src/models/media_item.dart) | 59 | 61 |
+| [`lib/src/account/account_controller.dart`](../../lib/src/account/account_controller.dart) | 31 | 38 |
 | [`lib/src/widgets/settings/settings_components.dart`](../../lib/src/widgets/settings/settings_components.dart) | 31 | 3 |
-| [`lib/src/services/storage_service.dart`](../../lib/src/services/storage_service.dart) | 30 | 42 |
+| [`lib/src/services/storage_service.dart`](../../lib/src/services/storage_service.dart) | 30 | 43 |
 | [`lib/src/widgets/tv/tv_focus.dart`](../../lib/src/widgets/tv/tv_focus.dart) | 29 | 8 |
-| [`lib/src/account/account_api.dart`](../../lib/src/account/account_api.dart) | 23 | 35 |
+| [`lib/src/account/account_api.dart`](../../lib/src/account/account_api.dart) | 23 | 36 |
 | [`lib/src/navigation/app_transitions.dart`](../../lib/src/navigation/app_transitions.dart) | 21 | 1 |
 | [`lib/src/account/backend_config.dart`](../../lib/src/account/backend_config.dart) | 20 | 2 |
-| [`lib/src/models/stream_source.dart`](../../lib/src/models/stream_source.dart) | 20 | 27 |
-| [`lib/src/widgets/artwork_image.dart`](../../lib/src/widgets/artwork_image.dart) | 20 | 5 |
+| [`lib/src/models/stream_source.dart`](../../lib/src/models/stream_source.dart) | 20 | 28 |
+| [`lib/src/widgets/artwork_image.dart`](../../lib/src/widgets/artwork_image.dart) | 20 | 6 |
 | [`lib/src/watch_party/party_models.dart`](../../lib/src/watch_party/party_models.dart) | 17 | 6 |
 | [`lib/src/account/profile_controller.dart`](../../lib/src/account/profile_controller.dart) | 15 | 12 |
 | [`lib/src/analytics/analytics_service.dart`](../../lib/src/analytics/analytics_service.dart) | 13 | 5 |

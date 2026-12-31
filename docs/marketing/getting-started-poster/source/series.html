@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Get started with Reelish — poster series</title>
+<!--
+  Editable source of the Getting Started series: six 4:5 posters
+  (1080 x 1350 CSS px each), one per step.
+  - Open the file to see all six; add #p1 ... #p6 to see one.
+  - export-series.ps1 renders each as PNG (2x) and PDF, plus one PDF of all.
+  Every screen is a real Reelish render from
+  integration_test/onboarding_shots_test.dart (see ../README.md).
+  Ring positions are in the screenshot's own pixels.
+-->
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 400; src: url("assets/fonts/Montserrat-Regular.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 500; src: url("assets/fonts/Montserrat-Medium.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("assets/fonts/Montserrat-SemiBold.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/Montserrat-Bold.ttf"); }
+
+  :root {
+    /* Brand palette (Brand Guidelines §05, #D17B5B family). */
+    --base: #14110E;
+    --surface: #1F1A16;
+    --raised: #29221D;
+    --espresso: #39302B;
+    --cream: #F4E9D8;
+    --text-2: #B4AA9C;
+    --terracotta: #D17B5B;
+    --apricot: #E8B98A;
+    --sage: #829078;
+    --line: rgba(244, 233, 216, .10);
+  }
+
+  @page { size: 1080px 1350px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--base); }
+  body {
+    font-family: "Montserrat", sans-serif; color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  body.solo .poster:not(:target) { display: none; }
+  body.solo { overflow: hidden; }
+
+  .poster {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    padding: 46px 48px 0; break-after: page;
+    background:
+      radial-gradient(860px 520px at 82% 6%, rgba(209, 123, 91, .15), transparent 62%),
+      radial-gradient(640px 420px at 0% 96%, rgba(130, 144, 120, .07), transparent 70%),
+      var(--base);
+  }
+
+  /* ---------- Shared: top bar ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; height: 46px; }
+  .wordmark { height: 40px; margin-left: -4px; }
+  .progress { display: flex; align-items: center; gap: 14px; }
+  .progress .label { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text-2); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 26px; height: 6px; border-radius: 3px; background: rgba(244, 233, 216, .14); }
+  .dots i.on { background: var(--terracotta); }
+  .dots i.done { background: rgba(209, 123, 91, .45); }
+
+  /* ---------- Shared: type ---------- */
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--terracotta); }
+  h1 { margin-top: 14px; font-size: 58px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+  h1 em { font-style: normal; color: var(--apricot); }
+  .lede { margin-top: 18px; font-size: 18px; line-height: 1.5; font-weight: 500; color: var(--text-2); }
+  .lede b { color: var(--cream); font-weight: 600; }
+
+  .do { list-style: none; margin-top: 30px; display: grid; gap: 18px; }
+  .do li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; font-size: 18px; line-height: 1.42; font-weight: 500; color: var(--text-2); }
+  .do li b { color: var(--cream); font-weight: 600; }
+  .do li .path { color: var(--apricot); font-weight: 600; }
+  .badge {
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--apricot); color: var(--base); font-size: 15px; font-weight: 700;
+    box-shadow: 0 0 0 4px rgba(232, 185, 138, .16);
+  }
+  .do li .badge { margin-top: -1px; }
+
+  .note {
+    margin-top: 28px; padding: 18px 20px; border-radius: 18px;
+    background: rgba(31, 26, 22, .8); border: 1px solid var(--line);
+    font-size: 15px; line-height: 1.5; color: var(--text-2); font-weight: 500;
+  }
+  .note h4 { display: flex; align-items: center; gap: 9px; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; }
+  .note b { color: var(--cream); font-weight: 600; }
+  .note + .note { margin-top: 12px; }
+  .icon { display: inline-block; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; flex: none; }
+
+  /* ---------- Shared: devices ---------- */
+  .phone {
+    position: relative; padding: 8px; border-radius: 44px; width: calc(var(--sw) * 1px + 16px);
+    background: linear-gradient(160deg, #2c2622, #0c0a09 55%);
+    box-shadow: 0 0 0 1px rgba(244, 233, 216, .11), 0 34px 80px rgba(0, 0, 0, .55), 0 0 110px rgba(209, 123, 91, .10);
+  }
+  .phone.land { border-radius: 40px; }
+  .screen { --s: calc(var(--sw) / var(--iw)); position: relative; width: calc(var(--sw) * 1px); border-radius: 36px; overflow: hidden; }
+  .phone.land .screen { border-radius: 32px; }
+  .screen img { display: block; width: 100%; }
+  .ring {
+    position: absolute;
+    left: calc(var(--x) * var(--s) * 1px - 5px);
+    top: calc(var(--y) * var(--s) * 1px - 5px);
+    width: calc(var(--w) * var(--s) * 1px + 10px);
+    height: calc(var(--h) * var(--s) * 1px + 10px);
+    border: 3px solid var(--apricot); border-radius: 999px;
+    box-shadow: 0 0 0 5px rgba(232, 185, 138, .18), 0 0 24px rgba(232, 185, 138, .5);
+  }
+  .ring.sq { border-radius: 14px; }
+  .ring .badge { position: absolute; right: -15px; top: -15px; width: 28px; height: 28px; font-size: 14px; }
+  .ring .badge.left { right: auto; left: -15px; }
+  .ring .badge.below { top: auto; bottom: -15px; }
+  #p2 h1 { font-size: 70px; }
+  #p2 .lede { font-size: 19.5px; }
+  #p2 .do li { font-size: 19.5px; }
+  .next { margin-top: 12px; display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 18px; background: rgba(209, 123, 91, .10); border: 1px solid rgba(209, 123, 91, .25); font-size: 15px; font-weight: 500; color: var(--text-2); }
+  .next b { color: var(--cream); font-weight: 700; }
+  .next .badge { flex: none; background: var(--terracotta); box-shadow: none; }
+  /* A screen cut to its top part, as a card (no phone frame). */
+  .crop { margin-top: 28px; width: calc(var(--sw) * 1px + 12px); padding: 6px; border-radius: 30px; background: #0c0a09; box-shadow: 0 0 0 1px rgba(244, 233, 216, .11), 0 24px 60px rgba(0, 0, 0, .5); }
+  .crop .screen { height: calc(var(--ch) * var(--sw) / var(--iw) * 1px); border-radius: 24px; }
+  .crop .screen::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46px; background: linear-gradient(transparent, #14110E); }
+  .caption { margin-top: 14px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); text-align: center; }
+
+  /* ---------- Shared: footer ---------- */
+  .cta {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 74px; padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--espresso);
+  }
+  .cta .go { display: flex; align-items: center; gap: 14px; }
+  .cta .go img { width: 32px; height: 32px; }
+  .cta .url { font-size: 18px; font-weight: 700; }
+  .cta .url span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--apricot); margin-bottom: 2px; }
+  .cta .fine { max-width: 600px; font-size: 10px; line-height: 1.5; color: var(--text-2); text-align: right; font-weight: 500; }
+  .cta .fine b { color: var(--cream); font-weight: 600; }
+
+  /* ---------- Layout A: text left, one phone right ---------- */
+  .split { display: grid; grid-template-columns: 1fr auto; gap: 40px; margin-top: 40px; }
+  .split .phone { margin-top: 6px; }
+  /* The text column runs the phone's height: the note sits at its foot. */
+  .split > div:first-child { display: flex; flex-direction: column; }
+  .split > div:first-child .note { margin-top: auto; }
+
+  /* ---------- Layout B: text on top, devices below ---------- */
+  .stack { margin-top: 40px; }
+  .stack .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: end; }
+  .stack .do { margin-top: 0; }
+  .pair { margin-top: 36px; display: flex; justify-content: center; align-items: flex-start; gap: 30px; }
+  .arrow { align-self: center; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--terracotta); color: var(--base); }
+  .arrow .icon { width: 26px; height: 26px; }
+
+  /* ---------- Poster 1: platforms ---------- */
+  #p1 h1 { font-size: 72px; }
+  #p1 .lede { font-size: 20px; }
+  .platforms { margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .platform { padding: 30px 26px; border-radius: 28px; background: rgba(31, 26, 22, .85); border: 1px solid var(--line); }
+  .platform .pi { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; background: rgba(209, 123, 91, .14); color: var(--terracotta); }
+  .platform .pi .icon { width: 32px; height: 32px; }
+  .platform h3 { margin-top: 20px; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+  .platform .sub { margin-top: 5px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--apricot); }
+  .platform ol { list-style: none; margin-top: 24px; display: grid; gap: 16px; }
+  .platform li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 16.5px; line-height: 1.45; color: var(--text-2); font-weight: 500; }
+  .platform li b, .platform li code { color: var(--cream); font-weight: 600; font-family: inherit; }
+  .platform li .badge { width: 26px; height: 26px; font-size: 13px; box-shadow: none; margin-top: 1px; }
+  .trust { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .trust .note { margin-top: 0; font-size: 16px; }
+  .needs { margin-top: 30px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .needs h4 { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); margin-right: 6px; }
+  .needs span { font-size: 15px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(244, 233, 216, .04); }
+  .needs span em { font-style: normal; color: var(--apricot); }
+
+  /* ---------- Poster 6: the player ---------- */
+  .wide { margin-top: 44px; display: flex; justify-content: center; }
+  .below { margin-top: 48px; display: grid; grid-template-columns: 1fr 470px; gap: 40px; align-items: start; }
+  .below .do { margin-top: 0; gap: 14px; }
+  .extras { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .extra { padding: 16px 18px; border-radius: 18px; background: rgba(31, 26, 22, .85); border: 1px solid var(--line); }
+  .extra h4 { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; }
+  .extra h4 .icon { color: var(--terracotta); }
+  .extra p { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--text-2); font-weight: 500; }
+  .extra p b { color: var(--cream); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ================= 1 · Download & install ================= -->
+<section class="poster" id="p1">
+  <header class="top">
+    <img class="wordmark" src="assets/reelish_wordmark_horizontal.png" alt="Reelish">
+    <div class="progress"><span class="label">Step 1 of 5</span><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+  </header>
+
+  <div style="margin-top:40px">
+    <div class="kicker">Get started with Reelish</div>
+    <h1>Download &amp; <em>install</em></h1>
+    <p class="lede" style="max-width:760px">Reelish isn’t in the Play Store or Microsoft Store. Get it from the official website, then install it on your device. <b>It’s free, with no subscription and no ads.</b></p>
+  </div>
+
+  <div class="platforms">
+    <article class="platform">
+      <div class="pi"><span class="icon" style="--i:url(assets/icons/devices.svg)"></span></div>
+      <h3>Android</h3>
+      <div class="sub">Phones &amp; tablets</div>
+      <ol>
+        <li><span class="badge">1</span><span>On the website, tap <b>Download Reelish</b>.</span></li>
+        <li><span class="badge">2</span><span>Open <code>reelish.apk</code>. If Android asks, <b>allow installs from this source</b>.</span></li>
+        <li><span class="badge">3</span><span>Tap <b>Install</b>, then <b>Open</b>.</span></li>
+      </ol>
+    </article>
+    <article class="platform">
+      <div class="pi"><span class="icon" style="--i:url(assets/icons/tv.svg)"></span></div>
+      <h3>Android TV</h3>
+      <div class="sub">&amp; Google TV · same APK</div>
+      <ol>
+        <li><span class="badge">1</span><span>Get <code>reelish.apk</code> onto the TV: a browser or downloader app, a USB drive or a file-transfer app.</span></li>
+        <li><span class="badge">2</span><span>Allow that app to install apps: <b>Settings › Apps › Security &amp; restrictions › Unknown sources</b>.</span></li>
+        <li><span class="badge">3</span><span>Open the APK, choose <b>Install</b>, then open Reelish from your apps.</span></li>
+      </ol>
+    </article>
+    <article class="platform">
+      <div class="pi"><span class="icon" style="--i:url(assets/icons/install-desktop.svg)"></span></div>
+      <h3>Windows</h3>
+      <div class="sub">10 &amp; 11 · 64-bit</div>
+      <ol>
+        <li><span class="badge">1</span><span>Click <b>Download for Windows</b> to get <code>Reelish-Setup-x64.exe</code>.</span></li>
+        <li><span class="badge">2</span><span>Run it. It installs for your account only, with no administrator rights.</span></li>
+        <li><span class="badge">3</span><span>If SmartScreen asks, choose <b>More info › Run anyway</b>.</span></li>
+      </ol>
+    </article>
+  </div>
+
+  <div class="trust">
+    <div class="note">
+      <h4><span class="icon" style="--i:url(assets/icons/shield-check.svg)"></span>Stay safe</h4>
+      Download Reelish only from <b>reelishofficial.netlify.app</b> or the project’s <b>GitHub Releases</b>. Those are the official sources.
+    </div>
+    <div class="note">
+      <h4><span class="icon" style="--i:url(assets/icons/download.svg)"></span>After that</h4>
+      Reelish <b>updates itself</b>. On some TVs, Unknown sources only appears after you turn on Developer options.
+    </div>
+  </div>
+
+  <div class="needs">
+    <h4>You’ll also need</h4>
+    <span>An internet connection</span>
+    <span>A free Trakt account <em>· step 3</em></span>
+    <span>A plugin collection <em>· step 4</em></span>
+  </div>
+
+  <footer class="cta">
+    <div class="go"><img src="assets/reelish_emblem.png" alt=""><div class="url"><span>Download Reelish</span>reelishofficial.netlify.app</div></div>
+    <p class="fine"><b>Reelish does not host, store or distribute any movies or series.</b><br>Playback comes from third-party plugins you choose to install.</p>
+  </footer>
+</section>
+
+<!-- ================= 2 · Accept the terms ================= -->
+<section class="poster" id="p2">
+  <header class="top">
+    <img class="wordmark" src="assets/reelish_wordmark_horizontal.png" alt="Reelish">
+    <div class="progress"><span class="label">Step 2 of 5</span><div class="dots"><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  </header>
+
+  <div class="split">
+    <div>
+      <div class="kicker">First launch</div>
+      <h1>Accept<br>the <em>terms</em></h1>
+      <p class="lede">The first time you open Reelish, it asks you to read two short documents. They explain what stays on your device and what is shared with the services and plugins you use.</p>
+      <ol class="do">
+        <li><span class="badge">1</span><span>Tap <b>Read</b> on the privacy policy and the terms of use, and read each one to the end.</span></li>
+        <li><span class="badge">2</span><span>Tick both <b>I have read and agree</b> boxes.</span></li>
+        <li><span class="badge">3</span><span>Tap <b>Agree and continue</b>.</span></li>
+      </ol>
+      <div class="note">
+        <h4>Good to know</h4>
+        You only do this once on each device. You can read both again any time in <b>Settings › Help &amp; Support</b>.
+      </div>
+      <div class="next"><span class="badge"><span class="icon" style="--i:url(assets/icons/chevron-right.svg)"></span></span><span><b>Next up: sign in with Trakt.</b> Have your Trakt login ready, or create a free account.</span></div>
+    </div>
+    <div class="phone" style="--sw:470"><div class="screen" style="--iw:1179">
+      <img src="../screenshots/raw/01_before_you_start.png" alt="Before you start">
+      <div class="ring" style="--x:832; --y:1240; --w:156; --h:88"><span class="badge">1</span></div>
+      <div class="ring" style="--x:832; --y:1654; --w:156; --h:88"><span class="badge">1</span></div>
+      <div class="ring sq" style="--x:180; --y:1442; --w:66; --h:66"><span class="badge left">2</span></div>
+      <div class="ring sq" style="--x:180; --y:1856; --w:66; --h:66"><span class="badge left">2</span></div>
+      <div class="ring" style="--x:127; --y:2028; --w:925; --h:138"><span class="badge">3</span></div>
+    </div></div>
+  </div>
+
+  <footer class="cta">
+    <div class="go"><img src="assets/reelish_emblem.png" alt=""><div class="url"><span>Download Reelish</span>reelishofficial.netlify.app</div></div>
+    <p class="fine">Screen: Reelish 1.43.4 on a phone, Living Room theme.</p>
+  </footer>
+</section>
+
+<!-- ================= 3 · Sign in with Trakt ================= -->
+<section class="poster" id="p3">
+  <header class="top">
+    <img class="wordmark" src="assets/reelish_wordmark_horizontal.png" alt="Reelish">
+    <div class="progress"><span class="label">Step 3 of 5</span><div class="dots"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i></div></div>
+  </header>
+
+  <div class="stack">
+    <div class="intro">
+      <div>
+        <div class="kicker">Your account</div>
+        <h1>Sign in with <em>Trakt</em></h1>
+        <p class="lede">Your Trakt account is your Reelish account, and it’s free to create at trakt.tv. <b>You sign in on Trakt, so Reelish never sees your password.</b></p>
+      </div>
+      <ol class="do">
+        <li><span class="badge">1</span><span>Tap <b>Continue with Trakt</b>, sign in on Trakt and approve Reelish.</span></li>
+        <li><span class="badge">2</span><span>No browser handy? <b>Sign in with a code instead</b>. On a TV, approve the code on your phone or computer.</span></li>
+        <li><span class="badge">3</span><span>Pick a few genres you love and tap <b>Continue</b>, or <b>Skip for now</b>.</span></li>
+      </ol>
+    </div>
+    <div class="pair">
+      <div>
+        <div class="phone" style="--sw:346"><div class="screen" style="--iw:1179">
+          <img src="../screenshots/raw/02_sign_in.png" alt="Sign in to Reelish">
+          <div class="ring" style="--x:76; --y:1402; --w:1028; --h:150"><span class="badge">1</span></div>
+          <div class="ring" style="--x:296; --y:1620; --w:588; --h:66"><span class="badge left">2</span></div>
+        </div></div>
+        <div class="caption">Sign in</div>
+      </div>
+      <div class="arrow"><span class="icon" style="--i:url(assets/icons/chevron-right.svg)"></span></div>
+      <div>
+        <div class="phone" style="--sw:346"><div class="screen" style="--iw:1179">
+          <img src="../screenshots/raw/04_genres.png" alt="What do you love watching?">
+          <div class="ring" style="--x:778; --y:2378; --w:340; --h:118"><span class="badge">3</span></div>
+        </div></div>
+        <div class="caption">Optional: your genres</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cta">
+    <div class="go"><img src="assets/reelish_emblem.png" alt=""><div class="url"><span>Download Reelish</span>reelishofficial.netlify.app</div></div>
+    <p class="fine">Screens: Reelish 1.43.4 on a phone, Living Room theme. On a TV the button reads <b>Sign in with Trakt</b> and shows a code.</p>
+  </footer>
+</section>
+
+<!-- ================= 4 · Add a source ================= -->
+<section class="poster" id="p4">
+  <header class="top">
+    <img class="wordmark" src="assets/reelish_wordmark_horizontal.png" alt="Reelish">
+    <div class="progress"><span class="label">Step 4 of 5</span><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i></div></div>
+  </header>
+
+  <div class="stack">
+    <div class="intro">
+      <div>
+        <div class="kicker">Needed to play</div>
+        <h1>Add a <em>source</em></h1>
+        <p class="lede">Reelish has no videos of its own. Plugins find streams for it, and <b>you choose which ones to install</b>.</p>
+      </div>
+      <ol class="do">
+        <li><span class="badge">1</span><span>Open <span class="path">Settings › Plugins</span>. On TV and Windows, Plugins is in the side menu.</span></li>
+        <li><span class="badge">2</span><span>Tap <b>Browse the library</b>, or <b>Add by link</b> if you have one.</span></li>
+        <li><span class="badge">3</span><span>Choose a collection you trust and tap <b>Install</b>.</span></li>
+      </ol>
+    </div>
+    <div class="pair">
+      <div>
+        <div class="phone" style="--sw:346"><div class="screen" style="--iw:1179">
+          <img src="../screenshots/raw/07_settings.png" alt="Settings">
+          <div class="ring sq" style="--x:56; --y:1726; --w:1068; --h:248"><span class="badge">1</span></div>
+        </div></div>
+        <div class="caption">Settings</div>
+      </div>
+      <div class="arrow"><span class="icon" style="--i:url(assets/icons/chevron-right.svg)"></span></div>
+      <div>
+        <div class="phone" style="--sw:346"><div class="screen" style="--iw:1179">
+          <img src="../screenshots/raw/08_plugins_empty.png" alt="Plugins">
+          <div class="ring" style="--x:294; --y:1884; --w:590; --h:118"><span class="badge">2</span></div>
+        </div></div>
+        <div class="caption">Plugins</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cta">
+    <div class="go"><img src="assets/reelish_emblem.png" alt=""><div class="url"><span>Download Reelish</span>reelishofficial.netlify.app</div></div>
+    <p class="fine"><b>Plugins are made by third parties, not Reelish.</b> Install only collections you trust. When a plugin’s code changes, Reelish pauses it until you choose <b>Allow update</b>.</p>
+  </footer>
+</section>
+
+<!-- ================= 5 · Press Play ================= -->
+<section class="poster" id="p5">
+  <header class="top">
+    <img class="wordmark" src="assets/reelish_wordmark_horizontal.png" alt="Reelish">
+    <div class="progress"><span class="label">Step 5 of 5</span><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div></div>
+  </header>
+
+  <div class="split">
+    <div>
+      <div class="kicker">Start watching</div>
+      <h1>Find a title,<br>press <em>Play</em></h1>
+      <p class="lede">Every movie and series has its own page with the synopsis, genres and runtime. Play sits at the bottom.</p>
+      <ol class="do">
+        <li><span class="badge">1</span><span>Browse <b>Home</b>, or tap <b>Search</b> and type a title.</span></li>
+        <li><span class="badge">2</span><span>Open the title. For a series, choose the season and episode.</span></li>
+        <li><span class="badge">3</span><span>Tap <b>Play movie</b>. Reelish asks your plugins for streams and starts one for you.</span></li>
+      </ol>
+      <!-- The top of the Search screen (cropped above its source status). -->
+      <div class="crop" style="--sw:360; --iw:1179; --ch:1250">
+        <div class="screen">
+          <img src="../screenshots/raw/05_search.png" alt="Search results for Big Buck Bunny">
+          <div class="ring" style="--x:195; --y:38; --w:935; --h:165"><span class="badge left below">1</span></div>
+        </div>
+      </div>
+      <div class="note">
+        <h4>Nothing found?</h4>
+        Plugins are made by third parties, and many cover one region or language. <b>Try another title or another plugin.</b>
+      </div>
+    </div>
+    <div class="phone" style="--sw:470"><div class="screen" style="--iw:1179">
+      <img src="../screenshots/raw/10_details.png" alt="Big Buck Bunny's title page">
+      <div class="ring" style="--x:56; --y:2360; --w:1068; --h:156"><span class="badge">3</span></div>
+    </div></div>
+  </div>
+
+  <footer class="cta">
+    <div class="go"><img src="assets/reelish_emblem.png" alt=""><div class="url"><span>Download Reelish</span>reelishofficial.netlify.app</div></div>
+    <p class="fine">Screen: Reelish 1.43.4 on a phone, with a sample title. Big Buck Bunny © Blender Foundation, CC BY 3.0. Available titles depend on the plugins you install.</p>
+  </footer>
+</section>
+
+<!-- ================= 6 · Enjoy the show ================= -->
+<section class="poster" id="p6">
+  <header class="top">
+    <img class="wordmark" src="assets/reelish_wordmark_horizontal.png" alt="Reelish">
+    <div class="progress"><span class="label">You’re set</span><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></div>
+  </header>
+
+  <div style="margin-top:40px">
+    <div class="kicker">Movie night</div>
+    <h1>Enjoy the <em>show</em></h1>
+  </div>
+
+  <div class="wide">
+    <div class="phone land" style="--sw:960"><div class="screen" style="--iw:2556">
+      <img src="../screenshots/raw/13_player_controls.png" alt="The Reelish player">
+      <div class="ring" style="--x:85; --y:1025; --w:260; --h:118"><span class="badge">1</span></div>
+      <div class="ring" style="--x:2230; --y:48; --w:90; --h:90"><span class="badge">2</span></div>
+      <div class="ring" style="--x:2373; --y:48; --w:90; --h:90"><span class="badge">3</span></div>
+    </div></div>
+  </div>
+
+  <div class="below">
+    <ol class="do">
+      <li><span class="badge">1</span><span><b>Source:</b> if a stream stutters, switch to another one.</span></li>
+      <li><span class="badge">2</span><span><b>Subtitles:</b> turn them on and pick one.</span></li>
+      <li><span class="badge">3</span><span><b>Playback settings:</b> speed, quality, subtitle timing and picture.</span></li>
+    </ol>
+    <div>
+      <div class="phone land" style="--sw:454"><div class="screen" style="--iw:2556">
+        <img src="../screenshots/raw/14_player_sources.png" alt="The Playback source list">
+      </div></div>
+      <div class="caption">1 · Playback source</div>
+    </div>
+  </div>
+
+  <div class="extras">
+    <div class="extra">
+      <h4><span class="icon" style="--i:url(assets/icons/people.svg)"></span>Watch together</h4>
+      <p>On a title, tap <b>Watch together</b> for an 8-digit code. Friends join from Together.</p>
+    </div>
+    <div class="extra">
+      <h4><span class="icon" style="--i:url(assets/icons/bookmark.svg)"></span>Sync My list</h4>
+      <p>Follow your Trakt watchlist in <b>Settings › Profile and account</b>.</p>
+    </div>
+    <div class="extra">
+      <h4><span class="icon" style="--i:url(assets/icons/palette.svg)"></span>Make it yours</h4>
+      <p>Themes and accent colours are in <b>Settings › Appearance</b>.</p>
+    </div>
+  </div>
+
+  <footer class="cta">
+    <div class="go"><img src="assets/reelish_emblem.png" alt=""><div class="url"><span>Download Reelish</span>reelishofficial.netlify.app</div></div>
+    <p class="fine"><b>Reelish does not host, store or distribute any movies or series.</b> Screens: Reelish 1.43.4 player on a phone, playing a Big Buck Bunny clip (© Blender Foundation, CC BY 3.0).</p>
+  </footer>
+</section>
+
+<script>
+  // #p1 ... #p6 shows that poster alone (as the exports use).
+  if (/^#p\d$/.test(location.hash)) document.body.classList.add('solo');
+</script>
+</body>
+</html>
