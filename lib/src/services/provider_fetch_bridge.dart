@@ -16,6 +16,10 @@ class ProviderFetchBridge {
   static const _maxRequestBodyBytes = 2 * 1024 * 1024;
   static const _maxResponseBodyBytes = 2 * 1024 * 1024;
 
+  /// Provider sites move often and chain their old domains: MoviesHunt took
+  /// six hops. Browsers follow 20. Every hop is validated.
+  static const _maxRedirects = 10;
+
   ProviderFetchBridge(
     this.runtime, [
     this._testClient,
@@ -137,6 +141,20 @@ class ProviderFetchBridge {
     return retained;
   }
 
+  /// [location] as an absolute address, asked for over HTTPS where a site
+  /// redirects to plain HTTP on the default port. Nothing is ever sent
+  /// unencrypted; a host without HTTPS still fails. Addresses and other ports
+  /// are left as they are, for the validator to refuse.
+  static String httpsRedirect(Uri current, String location) {
+    final target = current.resolve(location);
+    if (target.scheme != 'http' ||
+        target.port != 80 ||
+        InternetAddress.tryParse(target.host) != null) {
+      return location;
+    }
+    return target.replace(scheme: 'https', port: 443).toString();
+  }
+
   void _onCancel(dynamic raw) {
     if (raw is Map) {
       final id = int.tryParse('${raw['id']}');
@@ -249,8 +267,8 @@ class ProviderFetchBridge {
       final maxRedirects = manualRedirects
           ? 0
           : (data['maxRedirects'] is num
-                ? (data['maxRedirects'] as num).toInt().clamp(0, 5)
-                : 5);
+                ? (data['maxRedirects'] as num).toInt().clamp(0, _maxRedirects)
+                : _maxRedirects);
       var current = uri;
       late http.Response response;
       late (List<int>, Map<String, String>) decodedResponse;
@@ -295,7 +313,7 @@ class ProviderFetchBridge {
           }
           final next = await _validator.validateRedirect(
             current,
-            location,
+            httpsRedirect(current, location),
             allowedSchemes: const {'https'},
           );
           final changesToGet =
@@ -637,6 +655,11 @@ class ProviderFetchBridge {
       globalThis.Headers.prototype.entries = function() {
         return Object.entries(this._values)[Symbol.iterator]();
       };
+      globalThis.Headers.prototype.getSetCookie = function() {
+        // Several Set-Cookie headers arrive joined.
+        const joined = this.get('set-cookie');
+        return joined ? joined.split(/,(?=\s*[^;,=\s]+=)/).map(part => part.trim()) : [];
+      };
       globalThis.Headers.prototype.keys = function() {
         return Object.keys(this._values)[Symbol.iterator]();
       };
@@ -701,6 +724,19 @@ class ProviderFetchBridge {
         globalThis.URLSearchParams.prototype.entries = function() {
           return this._pairs[Symbol.iterator]();
         };
+        globalThis.URLSearchParams.prototype.keys = function() {
+          return this._pairs.map(pair => pair[0])[Symbol.iterator]();
+        };
+        globalThis.URLSearchParams.prototype.values = function() {
+          return this._pairs.map(pair => pair[1])[Symbol.iterator]();
+        };
+        globalThis.URLSearchParams.prototype.sort = function() {
+          this._pairs.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+          if (this._onChange) this._onChange(this.toString());
+        };
+        Object.defineProperty(globalThis.URLSearchParams.prototype, 'size', {
+          get: function() { return this._pairs.length; }
+        });
         globalThis.URLSearchParams.prototype[Symbol.iterator] = globalThis.URLSearchParams.prototype.entries;
       }
       if (typeof globalThis.URL === 'undefined') {
@@ -749,22 +785,93 @@ class ProviderFetchBridge {
         globalThis.URL.prototype.toString = function() { return this.href; };
         globalThis.URL.prototype.toJSON = function() { return this.href; };
       }
+      function abortError(name, message) {
+        const error = new Error(message);
+        error.name = name;
+        return error;
+      }
       if (typeof globalThis.AbortController === 'undefined') {
+        // `_arm` runs when a first listener is added and `_disarm` when the
+        // last one is removed, so a timeout signal holds a timer only while
+        // something waits on it: a run may have 64 timers at most.
+        globalThis.AbortSignal = function() {
+          this._listeners = [];
+          this._aborted = false;
+          this.reason = undefined;
+          this.onabort = null;
+        };
+        const signalPrototype = globalThis.AbortSignal.prototype;
+        Object.defineProperty(signalPrototype, 'aborted', {
+          get: function() {
+            if (!this._aborted && this._check) this._check();
+            return this._aborted;
+          }
+        });
+        signalPrototype.addEventListener = function(name, callback) {
+          if (name !== 'abort' || this._aborted || this._listeners.indexOf(callback) >= 0) return;
+          this._listeners.push(callback);
+          if (this._listeners.length === 1 && this._arm) this._arm();
+        };
+        signalPrototype.removeEventListener = function(name, callback) {
+          const index = this._listeners.indexOf(callback);
+          if (name !== 'abort' || index < 0) return;
+          this._listeners.splice(index, 1);
+          if (this._listeners.length === 0 && this._disarm) this._disarm();
+        };
+        signalPrototype.throwIfAborted = function() {
+          if (this.aborted) throw this.reason;
+        };
+        signalPrototype._abort = function(reason) {
+          if (this._aborted) return;
+          this._aborted = true;
+          this.reason = reason === undefined
+            ? abortError('AbortError', 'The operation was aborted.') : reason;
+          const listeners = this._listeners;
+          this._listeners = [];
+          if (this._disarm) this._disarm();
+          const event = { type: 'abort', target: this };
+          if (typeof this.onabort === 'function') this.onabort(event);
+          listeners.forEach(callback => {
+            if (typeof callback === 'function') callback.call(this, event);
+            else if (callback && callback.handleEvent) callback.handleEvent(event);
+          });
+        };
+        globalThis.AbortSignal.abort = reason => {
+          const signal = new globalThis.AbortSignal();
+          signal._abort(reason);
+          return signal;
+        };
+        globalThis.AbortSignal.timeout = delay => {
+          const signal = new globalThis.AbortSignal();
+          const deadline = Date.now() + (Number(delay) || 0);
+          let timer = null;
+          const expire = () => signal._abort(
+            abortError('TimeoutError', 'The operation was aborted due to timeout.'));
+          signal._check = () => { if (Date.now() >= deadline) expire(); };
+          signal._arm = () => {
+            timer = scheduleProviderTimer(expire, Math.max(0, deadline - Date.now()), false, []);
+          };
+          signal._disarm = () => {
+            if (timer !== null) clearProviderTimer(timer);
+            timer = null;
+          };
+          return signal;
+        };
+        globalThis.AbortSignal.any = signals => {
+          const sources = Array.from(signals);
+          const signal = new globalThis.AbortSignal();
+          const check = () => {
+            const source = sources.find(entry => entry.aborted);
+            if (source) signal._abort(source.reason);
+          };
+          signal._check = check;
+          signal._arm = () => sources.forEach(entry => entry.addEventListener('abort', check));
+          signal._disarm = () => sources.forEach(entry => entry.removeEventListener('abort', check));
+          return signal;
+        };
         globalThis.AbortController = function() {
-          const listeners = [];
-          this.signal = {
-            aborted: false,
-            addEventListener: (name, callback) => { if (name === 'abort') listeners.push(callback); },
-            removeEventListener: (name, callback) => {
-              const index = listeners.indexOf(callback);
-              if (index >= 0) listeners.splice(index, 1);
-            }
-          };
-          this.abort = () => {
-            if (this.signal.aborted) return;
-            this.signal.aborted = true;
-            listeners.forEach(callback => callback());
-          };
+          this.signal = new globalThis.AbortSignal();
+          this.abort = reason => this.signal._abort(reason);
         };
       }
       if (typeof globalThis.TextEncoder === 'undefined') {
@@ -904,20 +1011,25 @@ class ProviderFetchBridge {
         const id = ++nextFetchId;
         const signal = init.signal || request.signal;
         return new Promise((resolve, reject) => {
-          pendingFetches[id] = { resolve, reject };
-          if (signal) {
-            if (signal.aborted) {
-              delete pendingFetches[id];
-              reject(new Error('The operation was aborted.'));
-              return;
-            }
-            signal.addEventListener('abort', () => {
-              if (!pendingFetches[id]) return;
-              delete pendingFetches[id];
-              sendMessage('OnfeedCancel', JSON.stringify({ id }));
-              reject(new Error('The operation was aborted.'));
-            });
+          const onAbort = () => {
+            if (!pendingFetches[id]) return;
+            delete pendingFetches[id];
+            sendMessage('OnfeedCancel', JSON.stringify({ id }));
+            reject(abortReason());
+          };
+          const abortReason = () => signal.reason instanceof Error
+            ? signal.reason : abortError('AbortError', 'The operation was aborted.');
+          if (signal && signal.aborted) {
+            reject(abortReason());
+            return;
           }
+          // Settling lets go of the signal, and so of a timeout's timer.
+          const release = settle => value => {
+            if (signal) signal.removeEventListener('abort', onAbort);
+            settle(value);
+          };
+          pendingFetches[id] = { resolve: release(resolve), reject: release(reject) };
+          if (signal) signal.addEventListener('abort', onAbort);
           sendMessage('OnfeedFetch', JSON.stringify({
             id,
             url: request.url,

@@ -290,11 +290,16 @@ abstract final class ProviderRunner {
           if (globalThis.__providerLogs.length >= 20) globalThis.__providerLogs.shift();
           globalThis.__providerLogs.push(args.map(String).join(' ').slice(0, 400));
         };
-        globalThis.console = {
-          log: __captureProviderLog,
-          warn: __captureProviderLog,
-          error: __captureProviderLog
-        };
+        globalThis.console = {};
+        for (const name of ['log', 'info', 'debug', 'warn', 'error', 'trace', 'dir', 'table', 'group', 'groupCollapsed']) {
+          globalThis.console[name] = __captureProviderLog;
+        }
+        for (const name of ['assert', 'count', 'groupEnd', 'time', 'timeEnd', 'timeLog']) {
+          globalThis.console[name] = () => {};
+        }
+        // Scripts written for Nuvio use these without requiring them.
+        if (globalThis.__onfeedCheerio) globalThis.cheerio = globalThis.__onfeedCheerio;
+        if (globalThis.__onfeedCryptoJs) globalThis.CryptoJS = globalThis.__onfeedCryptoJs;
       ''');
       if (setup.isError) throw ProviderRunException(setup.stringResult);
       // axios, process and crypto.getRandomValues, built on the fetch

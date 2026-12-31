@@ -20,7 +20,7 @@ Debugging a provider: the `provider-debugging` skill in
 | `ProviderScriptCache` | [`provider_script_cache.dart`](../../lib/src/services/provider_script_cache.dart) | Session cache of scripts: 30 min lifetime, a copy up to 24 h old if a refresh fails, one download per URL at a time |
 | `ProviderExecutionScheduler` | [`provider_execution_scheduler.dart`](../../lib/src/services/provider_execution_scheduler.dart) | 4 workers per lookup, at most 2 live QuickJS runtimes |
 | `ProviderRunner` | [`provider_runner.dart`](../../lib/src/services/provider_runner.dart) | One isolate and one QuickJS runtime per run; 64 MiB heap, interrupt after 40 s, `getStreams` 30 s, hard timeout 45 s |
-| `ProviderFetchBridge` | [`provider_fetch_bridge.dart`](../../lib/src/services/provider_fetch_bridge.dart) | `fetch` and `XMLHttpRequest` for scripts on Dart HTTP: cookie jar, redirects (at most 5), 2 MiB request and response limits, 4 requests at once |
+| `ProviderFetchBridge` | [`provider_fetch_bridge.dart`](../../lib/src/services/provider_fetch_bridge.dart) | `fetch` and `XMLHttpRequest` for scripts on Dart HTTP: cookie jar, redirects (at most 10), 2 MiB request and response limits, 4 requests at once |
 | `NetworkDestinationValidator` | [`network_target_policy.dart`](../../lib/src/services/network_target_policy.dart) | Public addresses only, every redirect re-validated, connections pinned to the validated address (no DNS rebinding), header checks |
 | `StreamNormalizer`, `StreamValidator` | [`stream_normalizer.dart`](../../lib/src/services/stream_normalizer.dart), [`stream_validator.dart`](../../lib/src/services/stream_validator.dart) | Provider JSON → `StreamSource`; cheap rejection of unusable sources |
 | QuickJS (vendored `flutter_js`) | [`third_party/flutter_js/`](../../third_party/flutter_js) | The JS engine; Reelish's patch adds the memory limit and interrupt (see its `REELISH_PATCH.md`) |
@@ -97,7 +97,13 @@ fetch bridge and timers:
 - **Network:** only `fetch`/XHR through `ProviderFetchBridge`. Every request
   and redirect goes through `NetworkDestinationValidator`; `Cookie` and
   `Authorization` are not sent to another origin; responses over 2 MiB are
-  refused.
+  refused. HTTPS only: a redirect to a plain `http://` site is asked for over
+  HTTPS instead.
+- **Globals:** `cheerio` and `CryptoJS` are globals as well as modules, as
+  in Nuvio, when the script mentions them. Node's `crypto` is not provided;
+  scripts fall back to `CryptoJS`.
+- **Engine limits:** QuickJS 2021-03-27 has no `BigInt`, and refuses a few
+  valid scripts with `stack underflow`. Those providers cannot run.
 - **Nothing else:** no file system, no Dart `eval` of script output, no
   secrets in the environment.
 

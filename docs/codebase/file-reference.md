@@ -176,10 +176,10 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/services/plugin_library_service.dart`](#libsrcservicesplugin_library_servicedart) | Shared | 161 | Reads the catalog from the network, the on-device cache and the app bundle. |
 | [`lib/src/services/plugin_trust.dart`](#libsrcservicesplugin_trustdart) | Shared | 113 | Where an installed provider repository comes from and how much Reelish knows about it. |
 | [`lib/src/services/provider_execution_scheduler.dart`](#libsrcservicesprovider_execution_schedulerdart) | Shared | 47 | Bounds parallel provider work separately from native QuickJS heap use. |
-| [`lib/src/services/provider_fetch_bridge.dart`](#libsrcservicesprovider_fetch_bridgedart) | Shared | 1205 | Supplies provider scripts with fetch and XMLHttpRequest backed by Dart's HTTP client. |
+| [`lib/src/services/provider_fetch_bridge.dart`](#libsrcservicesprovider_fetch_bridgedart) | Shared | 1317 | Supplies provider scripts with fetch and XMLHttpRequest backed by Dart's HTTP client. |
 | [`lib/src/services/provider_node_compat.dart`](#libsrcservicesprovider_node_compatdart) | Shared | 222 | Node-style globals and modules that community provider scripts expect, written in JavaScript on top of the sandbox's own fetch bridge. |
 | [`lib/src/services/provider_plugin_service.dart`](#libsrcservicesprovider_plugin_servicedart) | Shared | 1174 | Provider repositories and plugins: install, update, enable, script caching and approval, and stream discovery for a title. |
-| [`lib/src/services/provider_runner.dart`](#libsrcservicesprovider_runnerdart) | Shared | 410 | Runs provider scripts on a background isolate. |
+| [`lib/src/services/provider_runner.dart`](#libsrcservicesprovider_runnerdart) | Shared | 415 | Runs provider scripts on a background isolate. |
 | [`lib/src/services/provider_script_cache.dart`](#libsrcservicesprovider_script_cachedart) | Shared | 61 | In-memory cache of provider scripts for this app session. |
 | [`lib/src/services/source_lookup_service.dart`](#libsrcservicessource_lookup_servicedart) | Shared | 156 | One stream lookup over both kinds of source Reelish has: provider plugins (JavaScript, `ProviderPluginService`) and Stremio add-ons (HTTP services, `StremioAddonService`). |
 | [`lib/src/services/source_preparer.dart`](#libsrcservicessource_preparerdart) | Shared | 70 | Validates a source, its headers and its destination before an engine opens it. |
@@ -2969,7 +2969,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/services/provider_fetch_bridge.dart
 
-**Source:** [`lib/src/services/provider_fetch_bridge.dart`](../../lib/src/services/provider_fetch_bridge.dart) · **Platform:** Shared · **Lines:** 1205
+**Source:** [`lib/src/services/provider_fetch_bridge.dart`](../../lib/src/services/provider_fetch_bridge.dart) · **Platform:** Shared · **Lines:** 1317
 
 **Purpose:** Supplies provider scripts with fetch and XMLHttpRequest backed by Dart's HTTP client.
 
@@ -3013,7 +3013,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/services/provider_runner.dart
 
-**Source:** [`lib/src/services/provider_runner.dart`](../../lib/src/services/provider_runner.dart) · **Platform:** Shared · **Lines:** 410
+**Source:** [`lib/src/services/provider_runner.dart`](../../lib/src/services/provider_runner.dart) · **Platform:** Shared · **Lines:** 415
 
 **Purpose:** Runs provider scripts on a background isolate.
 

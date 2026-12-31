@@ -82,6 +82,34 @@ void main() {
     expect(ticks, greaterThan(20));
   });
 
+  test(
+    'CryptoJS, cheerio and the whole console are there as globals',
+    () async {
+      // Scripts written for Nuvio use them without a require; one bundled
+      // helper falls back to the global CryptoJS when `crypto` is missing.
+      final streams = await ProviderRunner.run(
+        _request(
+          '''
+        module.exports.getStreams = async () => {
+          console.info('a'); console.debug('b'); console.time('c');
+          let node = null;
+          try { node = require('crypto'); } catch (_) {}
+          return [{
+            name: CryptoJS.MD5('reelish').toString(),
+            title: cheerio.load('<p class="x">text</p>')('.x').text() + node,
+            url: 'https://cdn.example/video.m3u8'
+          }];
+        };
+      ''',
+          bundle: await File('assets/js/cheerio_bundle.js').readAsString(),
+          crypto: true,
+        ),
+      );
+      expect(streams.single['name'], hasLength(32));
+      expect(streams.single['title'], 'textnull');
+    },
+  );
+
   test('loads the bundled CryptoJS module when requested', () async {
     final bundle = await File('assets/js/cheerio_bundle.js').readAsString();
     final streams = await ProviderRunner.run(

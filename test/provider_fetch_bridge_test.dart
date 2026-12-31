@@ -169,6 +169,195 @@ void main() {
     });
   });
 
+  group('gaps real provider scripts ran into', () {
+    late QuickJsRuntime2 runtime;
+    late ProviderFetchBridge bridge;
+    final sent = <Uri>[];
+
+    void start(http.Response Function(http.Request request) respond) {
+      sent.clear();
+      runtime = QuickJsRuntime2()..enableHandlePromises();
+      bridge = ProviderFetchBridge(
+        runtime,
+        MockClient((request) async {
+          sent.add(request.url);
+          // Slow enough for a short timeout signal to end first.
+          if (request.url.path == '/slow') {
+            await Future<void>.delayed(const Duration(milliseconds: 400));
+          }
+          return respond(request);
+        }),
+        NetworkDestinationValidator(
+          lookup: (_) async => [InternetAddress('93.184.216.34')],
+        ),
+      );
+    }
+
+    tearDown(() {
+      bridge.dispose();
+      final runtimeId = runtime.getEngineInstanceId();
+      runtime.dispose();
+      JavascriptRuntime.channelFunctionsRegistered.remove(runtimeId);
+    });
+
+    Future<String> run(String script) async {
+      final call = await runtime.evaluateAsync(script);
+      final result = await runtime
+          .handlePromise(call)
+          .timeout(const Duration(seconds: 5));
+      return result.stringResult;
+    }
+
+    http.Response moved(String location) =>
+        http.Response('', 301, headers: {'location': location});
+
+    test('follows a chain of moved domains, up to ten', () async {
+      start((request) {
+        final hop = int.parse(request.url.host.split('.').first.substring(1));
+        return hop == 6
+            ? http.Response('found', 200)
+            : moved('https://s${hop + 1}.example.org/');
+      });
+      expect(
+        await run('fetch("https://s0.example.org/").then(r => r.text())'),
+        'found',
+      );
+      sent.clear();
+      expect(
+        await run('''
+          fetch("https://s7.example.org/").then(() => 'endless')
+            .catch(e => String(e.message))
+        '''),
+        contains('Too many provider redirects'),
+      );
+      expect(sent, hasLength(11));
+    });
+
+    test('asks for a plain HTTP redirect over HTTPS', () async {
+      start(
+        (request) => request.url.host == 'old.example.org'
+            ? moved('http://new.example.org/?s=a')
+            : http.Response('found', 200),
+      );
+      expect(
+        await run('fetch("https://old.example.org/").then(r => r.text())'),
+        'found',
+      );
+      expect('${sent.last}', 'https://new.example.org/?s=a');
+    });
+
+    test('a redirect to an address or odd port stays refused', () async {
+      for (final location in [
+        'http://93.184.216.34/',
+        'http://new.example.org:8080/',
+        'http://127.0.0.1/',
+      ]) {
+        expect(
+          ProviderFetchBridge.httpsRedirect(
+            Uri.parse('https://old.example.org/'),
+            location,
+          ),
+          location,
+        );
+      }
+      start((_) => moved('http://new.example.org:8080/'));
+      expect(
+        await run('''
+          fetch("https://old.example.org/").then(() => 'sent')
+            .catch(() => 'refused')
+        '''),
+        'refused',
+      );
+      expect(sent, hasLength(1));
+    });
+
+    test('URLSearchParams has keys, values, sort and size', () async {
+      start((_) => http.Response('', 200));
+      expect(
+        await run('''
+          (async () => {
+            const url = new URL('https://a.example.org/?b=2&a=1&b=3');
+            const keys = Array.from(url.searchParams.keys()).join();
+            const values = [...url.searchParams.values()].join();
+            url.searchParams.sort();
+            return [keys, values, url.searchParams.size, url.search].join('|');
+          })()
+        '''),
+        'b,a,b|2,1,3|3|?a=1&b=2&b=3',
+      );
+    });
+
+    test('AbortSignal.timeout ends a slow request and no other', () async {
+      start((_) => http.Response('ok', 200));
+      expect(
+        await run('''
+          (async () => {
+            const slow = await fetch('https://a.example.org/slow', {
+              signal: AbortSignal.timeout(50)
+            }).then(() => 'late', e => e.name);
+            const quick = await fetch('https://a.example.org/quick', {
+              signal: AbortSignal.timeout(4000)
+            }).then(r => r.text());
+            const any = await fetch('https://a.example.org/slow', {
+              signal: AbortSignal.any([
+                new AbortController().signal, AbortSignal.timeout(50)
+              ])
+            }).then(() => 'late', e => e.name);
+            const controller = new AbortController();
+            const stopped = fetch('https://a.example.org/slow', {
+              signal: controller.signal
+            }).then(() => 'late', e => e.name + ':' + e.message);
+            controller.abort();
+            return [slow, quick, any, await stopped,
+              controller.signal.aborted].join('|');
+          })()
+        '''),
+        'TimeoutError|ok|TimeoutError|'
+        'AbortError:The operation was aborted.|true',
+      );
+    });
+
+    test('answered requests leave no timeout timers behind', () async {
+      // A run may hold 64 timers; one kept per request would use them up,
+      // and every later setTimeout would never fire.
+      start((_) => http.Response('ok', 200));
+      expect(
+        await run('''
+          (async () => {
+            for (let i = 0; i < 70; i++) {
+              await fetch('https://a.example.org/' + i, {
+                signal: AbortSignal.timeout(20000)
+              });
+            }
+            await new Promise(resolve => setTimeout(resolve, 5));
+            return 'done';
+          })()
+        '''),
+        'done',
+      );
+    });
+
+    test('getSetCookie lists every cookie', () async {
+      start(
+        (_) => http.Response(
+          '',
+          200,
+          headers: {
+            'set-cookie':
+                'a=1; Expires=Mon, 19 Oct 2099 10:00:00 GMT; Path=/, b=2',
+          },
+        ),
+      );
+      expect(
+        await run('''
+          fetch('https://a.example.org/').then(r =>
+            r.headers.getSetCookie().map(c => c.split(';')[0]).join('|'))
+        '''),
+        'a=1|b=2',
+      );
+    });
+  });
+
   test('fetch bridge rejects a public-to-private redirect', () async {
     var requestCount = 0;
     final runtime = QuickJsRuntime2()..enableHandlePromises();

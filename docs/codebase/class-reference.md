@@ -875,8 +875,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_ProgressPainter` | Painter | [`player_progress_bar.dart:298`](../../lib/src/widgets/player/player_progress_bar.dart#L298) | extends CustomPainter | Shared | its own file |  |
 | `ProgressSync` | Class | [`progress_sync.dart:22`](../../lib/src/account/progress_sync.dart#L22) |  | Shared | 4 lib files, 1 test file |  |
 | `ProviderCapabilitiesCard` | Widget | [`plugin_transparency.dart:226`](../../lib/src/widgets/plugin_manager/plugin_transparency.dart#L226) | extends StatelessWidget | Shared | 3 lib files | What every provider can and cannot do in Reelish. |
-| `_ProviderCookie` | Service type | [`provider_fetch_bridge.dart:1192`](../../lib/src/services/provider_fetch_bridge.dart#L1192) |  | Shared | its own file |  |
-| `_ProviderCookieJar` | Service type | [`provider_fetch_bridge.dart:1044`](../../lib/src/services/provider_fetch_bridge.dart#L1044) |  | Shared | its own file | A provider-runtime-local cookie jar. |
+| `_ProviderCookie` | Service type | [`provider_fetch_bridge.dart:1304`](../../lib/src/services/provider_fetch_bridge.dart#L1304) |  | Shared | its own file |  |
+| `_ProviderCookieJar` | Service type | [`provider_fetch_bridge.dart:1156`](../../lib/src/services/provider_fetch_bridge.dart#L1156) |  | Shared | its own file | A provider-runtime-local cookie jar. |
 | `ProviderExecutionScheduler` | Service type | [`provider_execution_scheduler.dart:7`](../../lib/src/services/provider_execution_scheduler.dart#L7) |  | Shared | 1 lib file, 2 test files | Bounds parallel provider work separately from native QuickJS heap use. |
 | `ProviderFetchBridge` | Service type | [`provider_fetch_bridge.dart:14`](../../lib/src/services/provider_fetch_bridge.dart#L14) |  | Shared | 1 lib file, 2 test files | Supplies provider scripts with fetch and XMLHttpRequest backed by Dart's HTTP client. |
 | `_ProviderFilter` | Enum | [`plugin_collection_screen.dart:27`](../../lib/src/screens/plugin_collection_screen.dart#L27) |  | Shared | its own file |  |
