@@ -29,7 +29,7 @@ motion skips the entrance and the fade to the first screen.
 For the Founder (`FounderPerk.founderSplash`,
 [Founder perks](../backend/entitlements.md#founder-perks)) the launch screen
 shows the Sovereign Crest, the [Founder Collection icon](app-icons.md#the-founder-collection)'s
-wreath, crown and gold mark, with a champagne-over-violet glow in place of
+wreath, crown and garnet mark, with a garnet glow in place of
 the terracotta one. It follows the account, not the chosen icon or theme.
 
 The splash shows before any account is restored, so `SplashArtStore`

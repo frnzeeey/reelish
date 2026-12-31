@@ -273,8 +273,10 @@ class _UnreadBadge extends StatelessWidget {
       child: Text(
         count > 99 ? '99+' : '$count',
         textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: muted
+              ? GlassTheme.inkOn(GlassTheme.muted)
+              : GlassTheme.onPrimary,
           fontSize: AppTextSize.caption,
           fontWeight: FontWeight.w700,
         ),
@@ -937,9 +939,10 @@ class _Bubble extends StatelessWidget {
     final retryable = failed && message.error != 'not_friends';
     final phone = !DeviceCapabilities.usesTvLayout;
     final textStyle = TextStyle(
-      // White on the accent fill; theme text on a surface.
-      color: mine ? Colors.white : GlassTheme.textPrimary,
+      color: mine ? GlassTheme.onPrimary : GlassTheme.textPrimary,
       fontSize: AppTextSize.body,
+      // Dark letters on a bright fill look thinner than light ones on dark.
+      fontWeight: mine ? FontWeight.w500 : null,
       height: 1.35,
     );
     final maxWidth = MediaQuery.sizeOf(context).width * .78;

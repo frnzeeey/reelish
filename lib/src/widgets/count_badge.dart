@@ -27,7 +27,7 @@ class CountBadge extends StatelessWidget {
     return Badge(
       label: Text(count > 99 ? '99+' : '$count'),
       backgroundColor: inverted ? GlassTheme.background : GlassTheme.primary,
-      textColor: inverted ? GlassTheme.primary : Colors.white,
+      textColor: inverted ? GlassTheme.primary : GlassTheme.onPrimary,
       child: child,
     );
   }

@@ -57,12 +57,27 @@ way to unlock it, so it is never shown locked to anyone else.
 
 | Theme | Character | Profile ornament |
 |---|---|---|
-| Sovereign Edition | Obsidian black, champagne gold and midnight violet | Crest: a violet band, a champagne light along the top, a fine sheen |
+| Sovereign Edition | Imperial Garnet: garnet lacquer and pale platinum on near-black wine | Crest: a garnet band, a soft garnet light along the top, a fine platinum sheen |
 
-Its page is `#090A12`, its cards `#151326` and its text `#E8E4F0`. Champagne
-`#D6B779` is the accent and the hairlines (`borderOverride`, at low opacity);
-midnight violet `#A78BFA` is the ambient light across the pages. That violet
-light is what sets it apart from Obsidian Gold, whose light is gold.
+Its palette, Imperial Garnet, is `SovereignColors`
+(`lib/src/theme/sovereign_colors.dart`), the one source for the theme and for
+the Founder treatments that go with it:
+
+| Role | Colour | Where |
+|---|---|---|
+| Page, cards, raised | `#100B10`, `#1A121A`, `#261922` | `ThemeSurfaces` |
+| Text, captions | `#F4EDF1`, `#B9A8B2` | 14.6:1 and 7.5:1 on dialogs, their lowest |
+| Garnet | `#E47C88` | The accent: buttons, selection, progress, links |
+| Light garnet | `#EE9BA4` | Selected and focused labels, focus rings |
+| Deep garnet | `#A9475B` | Gradient ends and lacquer only: 3.5:1 on the page, too low for text |
+| Platinum | `#E5D7D9` | Hairlines (`borderOverride`, at 14%), the avatar ring's glint, laurel, crown, lettering |
+| Wine | `#713447` | The ambient light, and the profile backdrop's |
+
+Garnet was designed as `#E1717E`; it is a step lighter so that garnet text
+keeps AA on its own tint on a card (4.6:1, was 4.3:1). The accent's light partner is
+garnet, not platinum, because the app marks selected text with it, and platinum
+would pass for ordinary text. Rosé Noir is the nearest supporter theme: a pinker
+accent on plum, with a stronger light.
 
 It is a `SupporterTheme` with `collection: ThemeCollection.founder`, listed in
 `SupporterTheme.founderCollection` (not `all`); `SupporterTheme.offered` is
@@ -74,8 +89,12 @@ saved status applies it, as for every theme, and the server's answer replaces
 that. The Founder can switch to Classic or any other theme at any time.
 
 Under Sovereign Edition the Founder's Sovereign capsule takes its Sovereign
-finish (`FounderBadge(sovereign: true)`): the same violet capsule and words,
-with the crown, name and rim in champagne. Everywhere else (Watch Party, the
+finish (`FounderBadge(sovereign: true)`): the same capsule and words in garnet,
+with the crown, name and rim in platinum. The Sovereign profile card and avatar
+frame use the same palette, and so does the Sovereign Crest (the launcher icon,
+the launch screen, and the app mark shown under this theme). None of these
+follow the theme: they are the Founder's identity, and look the same under any
+theme and to everyone who sees them. Everywhere else (Watch Party, the
 Supporters page) and under any other theme, the badge is unchanged. The launch
 screen does not follow the theme; it follows the Founder's account instead
 (the Sovereign Crest, under any theme): see [Launch screen](launch-screen.md).
@@ -85,7 +104,7 @@ screen does not follow the theme; it follows the Founder's account instead
 A theme dresses the profile card unless the card has a background of its own
 ([profile card](profile-card.md)); the avatar's frame is separate. Under any
 theme, an [avatar frame](avatar-frames.md) the account wears replaces the
-theme's ring around the avatar. The Founder wears the Sovereign frame (champagne
+theme's ring around the avatar. The Founder wears the Sovereign frame (platinum
 laurel and crown) by default.
 
 ## Design tokens
@@ -101,7 +120,14 @@ Every colour a theme changes is a token, so no screen names a theme:
   getters (`GlassTheme.background`, `.surface`, `.elevatedSurface`,
   `.textPrimary`, `.muted`, `.border`, `.glassTint`, ...) beside the accent
   (`primary`, `coralBright`, `coralDark`). Status colours (`warning`, `danger`,
-  `success`, `info`) stay fixed whatever the theme.
+  `success`, `info`) stay fixed whatever the theme. Some accents (coral, Sovereign's garnet)
+  are close to `danger`, so an error always carries an icon too: `ErrorLine`
+  (`lib/src/widgets/error_line.dart`) for a line under a form,
+  drawn in `GlassTheme.dangerText`, a red that reads on every page and card.
+- Text and icons on an accent fill are `GlassTheme.onPrimary` (`inkOn` for
+  another fill), never white, which is under 4:1 on every accent. A selected
+  chip's label is the accent's partner further from the page, a little toward
+  the text colour, so it reads on the accent's tint, dialogs included.
 - `GlassTheme.build(accent, surfaces)` and `buildTv(...)` make the Material
   theme from tokens: the full `ColorScheme`, buttons (the glass finish), menus,
   dialogs, sheets, cards, chips, tooltips, tabs, progress, text selection,

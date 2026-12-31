@@ -151,10 +151,10 @@ class _AvatarChoiceState extends State<_AvatarChoice> {
                         color: GlassTheme.primary,
                         border: Border.all(color: GlassTheme.surface, width: 2),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         ReelishIcons.check,
                         size: 12,
-                        color: Colors.white,
+                        color: GlassTheme.onPrimary,
                       ),
                     ),
                   ),

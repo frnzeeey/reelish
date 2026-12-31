@@ -21,7 +21,7 @@ their own, Sovereign. The server decides who may wear which ([avatar frames API]
 | Cinematic | Obsidian | Black glass with a highlight | No |
 | Special Edition | Supporter | Supporter gold and star | A glint |
 | Special Edition | Premiere 2026 | Silver film; limited edition | A glint |
-| Special Edition | Sovereign (id `founder`) | Champagne laurel and crown; Founder only | Sovereign sheen |
+| Special Edition | Sovereign (id `founder`) | Platinum laurel and crown over a garnet light; Founder only | Sovereign sheen |
 
 Every frame is a band with a fine bezel, except Sovereign, a fine ring
 carried by its laurel and crown. A frame is a separate choice from the avatar:
@@ -53,7 +53,7 @@ crown themselves, so it is painted over them (`_SheenPainter`): for the first
 fifth of the cycle a band of pale light crosses the metal from the upper left,
 where the Sovereign Crest is lit from, and a four-pointed sparkle flares on the
 crown's tallest pearl as it passes. The rest of the cycle is still but for the
-violet undertone breathing behind the laurel. The still frame has no sheen.
+garnet undertone breathing behind the laurel. The still frame has no sheen.
 
 ## The account's frames
 

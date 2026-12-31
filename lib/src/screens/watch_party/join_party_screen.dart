@@ -11,6 +11,7 @@ import '../../theme/design_tokens.dart';
 import '../../theme/glass_theme.dart';
 import '../../watch_party/party_models.dart';
 import '../../watch_party/watch_party_controller.dart';
+import '../../widgets/error_line.dart';
 import '../../widgets/settings/settings_components.dart';
 import '../../widgets/tv/tv_focus.dart';
 import '../../desktop/desktop_widgets.dart';
@@ -267,13 +268,10 @@ class _JoinPartyScreenState extends State<JoinPartyScreen> {
                   if (_error != null)
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpace.lg),
-                      child: Text(
+                      child: ErrorLine(
                         _error!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: GlassTheme.danger,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        centered: true,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
                   if (found != null) ...[
@@ -413,10 +411,7 @@ class _JoinPartyScreenState extends State<JoinPartyScreen> {
         if (_error != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
-            child: Text(
-              _error!,
-              style: const TextStyle(color: GlassTheme.danger),
-            ),
+            child: ErrorLine(_error!),
           ),
         if (found != null)
           SettingsSection(

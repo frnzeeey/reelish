@@ -11,6 +11,7 @@
 import 'package:flutter/material.dart';
 
 import 'glass_theme.dart';
+import 'sovereign_colors.dart';
 
 /// The shelf a background sits on.
 enum ProfileBackdropCollection {
@@ -30,29 +31,6 @@ enum ProfileBackdropCollection {
 
   /// The Founder Collection's card (FounderPerk.founderProfileCard).
   bool get forFounder => this == sovereign;
-}
-
-/// Sovereign Edition's Golden Wine: deep wine under champagne gold. Fixed in
-/// every theme, like a badge's colours, so the card means one thing.
-abstract final class SovereignColors {
-  /// The card's base, the darkest colour: a warm near-black.
-  static const charcoal = Color(0xFF171317);
-
-  /// Between the base and the wine, so the blend never bands.
-  static const ink = Color(0xFF2A1220);
-  static const wine = Color(0xFF5A263B);
-  static const royalWine = Color(0xFF722F45);
-  static const champagne = Color(0xFFD4AF70);
-  static const antique = Color(0xFFB89555);
-  static const highlight = Color(0xFFE8D4A5);
-
-  /// Champagne gold lit from the upper left, as the Sovereign Crest is.
-  static const metal = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [highlight, champagne, antique, champagne],
-    stops: [0, .4, .75, 1],
-  );
 }
 
 /// How a background is drawn.
@@ -81,8 +59,8 @@ enum ProfilePattern {
   /// Large soft blots of colour, like mist.
   mesh,
 
-  /// Sovereign Edition: wine on charcoal, a champagne hairline frame and a
-  /// faint engraved laurel seal.
+  /// Sovereign Edition: garnet lacquer on near-black, a platinum hairline
+  /// frame and a faint engraved laurel seal.
   sovereign,
 }
 
@@ -232,14 +210,14 @@ class ProfileBackdropStyle {
     ProfileBackdropStyle(
       id: 'sovereign',
       name: 'Sovereign Edition',
-      description: 'Golden laurel on deep wine',
+      description: 'Platinum laurel on garnet lacquer',
       collection: ProfileBackdropCollection.sovereign,
       pattern: ProfilePattern.sovereign,
       colors: [
-        SovereignColors.charcoal,
-        SovereignColors.wine,
-        SovereignColors.royalWine,
-        SovereignColors.champagne,
+        SovereignColors.background,
+        SovereignColors.wineDeep,
+        SovereignColors.garnetDeep,
+        SovereignColors.platinum,
       ],
     ),
   ];

@@ -445,7 +445,7 @@ abstract final class CollectionActions {
             FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: GlassTheme.coralBright,
-                foregroundColor: Colors.white,
+                foregroundColor: GlassTheme.inkOn(GlassTheme.coralBright),
               ),
               onPressed: () => Navigator.pop(context, true),
               child: Text(action),

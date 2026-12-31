@@ -20,6 +20,7 @@ import 'package:onfeed/src/screens/social/messages_screen.dart';
 import 'package:onfeed/src/screens/social/messages_split_view.dart';
 import 'package:onfeed/src/social/friends_controller.dart';
 import 'package:onfeed/src/social/social_controller.dart';
+import 'package:onfeed/src/theme/glass_theme.dart';
 import 'package:onfeed/src/theme/reelish_icons.dart';
 import 'package:onfeed/src/widgets/tv/tv_focus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -200,6 +201,11 @@ void main() {
     await tester.tap(send);
     await tester.pumpAndSettle();
     expect(find.text('Movie night?'), findsOneWidget);
+    // Your own bubble is the accent, so its text is the ink that reads there.
+    expect(
+      tester.widget<Text>(find.text('Movie night?')).style!.color,
+      GlassTheme.onPrimary,
+    );
     final frame = socket.sent.singleWhere((f) => f['t'] == 'send');
     expect(frame['to'], 'ana');
     expect(frame['text'], 'Movie night?');
@@ -297,6 +303,10 @@ void main() {
     expect(find.text('Ana'), findsOneWidget);
     expect(find.textContaining('Are you watching tonight?'), findsOneWidget);
     expect(find.text('1'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.text('1')).style!.color,
+      GlassTheme.onPrimary,
+    );
     await tester.tap(find.text('Ana'));
     expect(opened?.id, conv);
     await done(tester);

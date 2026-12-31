@@ -12,6 +12,7 @@ import '../platform/device_capabilities.dart';
 import '../theme/design_tokens.dart';
 import '../theme/glass_theme.dart';
 import '../theme/reelish_icons.dart';
+import '../widgets/error_line.dart';
 import 'reelish_qr.dart';
 import 'share_service.dart';
 import 'share_target.dart';
@@ -220,15 +221,25 @@ class _ShareDialogState extends State<_ShareDialog> {
               ],
               if (_status case final status?) ...[
                 const SizedBox(height: AppSpace.sm),
-                Text(
-                  status,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: _failed ? GlassTheme.danger : GlassTheme.muted,
-                    fontSize: AppTextSize.label,
-                    fontWeight: FontWeight.w600,
+                if (_failed)
+                  ErrorLine(
+                    status,
+                    centered: true,
+                    style: const TextStyle(
+                      fontSize: AppTextSize.label,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  )
+                else
+                  Text(
+                    status,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: GlassTheme.muted,
+                      fontSize: AppTextSize.label,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
               ],
               const SizedBox(height: AppSpace.md),
               _primary(tv, share),

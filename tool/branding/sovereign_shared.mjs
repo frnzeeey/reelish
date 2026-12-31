@@ -1,34 +1,49 @@
-// The Founder Collection's crown and champagne metal, used by
-// generate_sovereign_crest.mjs (the launcher icon). The Founder's profile
-// frame (_LaurelPainter in lib/src/widgets/avatar_frame.dart) draws the
-// same crown from the same numbers; change both together.
-
-/** Champagne metal lit from the upper left: highlight, body, shadow, the
- *  returning light, and the foot. */
-export const metalStops = [
-  [0, '#F3DCA7'],
-  [0.35, '#D6B779'],
-  [0.62, '#B08D50'],
-  [0.8, '#D9BD84'],
-  [1, '#A9874B'],
-];
+// The Founder Collection's crown and metals, used by
+// generate_sovereign_crest.mjs (the launcher icon and launch screen). The
+// Founder's profile frame (_LaurelPainter in lib/src/widgets/avatar_frame.dart)
+// draws the same crown from the same numbers; change both together. The colours
+// are Imperial Garnet, SovereignColors in lib/src/theme/sovereign_colors.dart;
+// sovereign_colors_test checks that the two agree.
 
 export const palette = {
-  obsidian: ['#14122A', '#090A12', '#06060B'],
-  violet: '#A78BFA',
-  champagne: '#D6B779',
-  jewel: '#2A2140',
+  background: '#100B10',
+  garnet: '#E47C88',
+  garnetLight: '#EE9BA4',
+  garnetDeep: '#A9475B',
+  wine: '#713447',
+  wineDeep: '#421D2B',
+  platinum: '#E5D7D9',
+  platinumLight: '#FFF9FA',
+  platinumShade: '#A08C92',
 };
+
+/** Metal lit from the upper left: highlight, body, shadow, the returning
+ *  light, and the foot. Platinum for the crown and laurel, garnet lacquer for
+ *  the emblem. */
+export const platinumStops = [
+  [0, palette.platinumLight],
+  [0.35, palette.platinum],
+  [0.62, palette.platinumShade],
+  [0.8, palette.platinum],
+  [1, palette.platinumShade],
+];
+export const garnetStops = [
+  [0, palette.garnetLight],
+  [0.35, palette.garnet],
+  [0.68, palette.garnetDeep],
+  [0.86, palette.garnet],
+  [1, palette.garnetDeep],
+];
 
 export function hexColor(CK, value, alpha = 1) {
   const n = parseInt(value.slice(1), 16);
   return CK.Color((n >> 16) & 255, (n >> 8) & 255, n & 255, alpha);
 }
 
-/** A linear metal gradient from [from] to [to]. */
-export function metal(CK, from, to) {
+/** A linear gradient of [stops] from [from] to [to]. */
+export function metal(CK, from, to, stops = platinumStops) {
   return CK.Shader.MakeLinearGradient(from, to,
-    metalStops.map(([, c]) => hexColor(CK, c)), metalStops.map(([o]) => o),
+    stops.map(([, c]) => hexColor(CK, c)), stops.map(([o]) => o),
     CK.TileMode.Clamp);
 }
 
@@ -83,7 +98,7 @@ export function drawCrown(CK, canvas, left, top, width, { shadow = true, ink = n
   if (ink) return;
   const jewel = new CK.Paint();
   jewel.setAntiAlias(true);
-  jewel.setColor(hexColor(CK, palette.jewel));
+  jewel.setColor(hexColor(CK, palette.background));
   for (const x of JEWELS) canvas.drawCircle(left + x * k, top + JEWEL_Y * k, JEWEL_R * k, jewel);
   jewel.delete();
 }

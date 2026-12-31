@@ -1,23 +1,23 @@
 // Generates Sovereign Crest, the Founder Collection's launcher icon
 // (Settings > Appearance > App icon, shown to the Founder only): the Reelish
-// emblem (assets/icons/reelish_app_emblem.png) in champagne gold, wearing the
-// Founder Collection's crown (sovereign_shared.mjs), inside a champagne laurel
-// wreath, on obsidian with a restrained midnight-violet glow.
+// emblem (assets/icons/reelish_app_emblem.png) in garnet lacquer, wearing the
+// Founder Collection's platinum crown (sovereign_shared.mjs), inside a platinum
+// laurel wreath, on near-black wine with a restrained garnet glow.
 //
 //   cd tool/icons && npm ci && cd ../.. && node tool/branding/generate_sovereign_crest.mjs
 //
-// The gold fills the clean emblem (tool/branding/emblem_clean.png, its shapes
+// The garnet fills the clean emblem (tool/branding/emblem_clean.png, its shapes
 // without their shadows, on the same canvas; generate_emblem_sources.ps1);
 // the emblem's own soft shadows are kept underneath in dark ink, so the depth
 // of the original stays.
 // Writes:
 //   android/app/src/main/res/drawable-nodpi/ic_launcher_foreground_sovereign_crest.png
-//       the 432 px (108 dp at xxxhdpi) foreground: wreath, crown and gold
+//       the 432 px (108 dp at xxxhdpi) foreground: wreath, crown and
 //       emblem
 //   android/app/src/main/res/drawable-nodpi/ic_launcher_monochrome_sovereign_crest.png
 //       their silhouette, for themed icons on Android 13 and later
 //   android/app/src/main/res/drawable-nodpi/ic_launcher_background_sovereign_crest.png
-//       the obsidian background and its glow
+//       the near-black background and its glow
 //   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_sovereign_crest.xml
 //       the adaptive icon
 //   android/app/src/main/res/mipmap-<density>/ic_launcher_sovereign_crest.png
@@ -42,7 +42,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { crownHeight, drawCrown, hexColor, metal, palette } from './sovereign_shared.mjs';
+import { crownHeight, drawCrown, garnetStops, hexColor, metal, palette } from './sovereign_shared.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const require = createRequire(join(root, 'tool', 'icons', 'package.json'));
@@ -99,14 +99,14 @@ function paintArtwork(canvas, { mono = false } = {}) {
   canvas.drawImage(logo, 0, 0, ink);
   ink.delete();
   drawCrown(CK, canvas, crown.left, crown.top, crown.width);
-  // The clean emblem, filled with metal.
+  // The clean emblem, filled with garnet.
   canvas.saveLayer(null, null, null, 0);
   canvas.drawImage(clean, 0, 0, null);
-  const gold = new CK.Paint();
-  gold.setShader(metal(CK, [emblem.left, emblem.top], [emblem.right, emblem.bottom]));
-  gold.setBlendMode(CK.BlendMode.SrcIn);
-  canvas.drawRect(CK.XYWHRect(0, 0, 846, 846), gold);
-  gold.delete();
+  const garnet = new CK.Paint();
+  garnet.setShader(metal(CK, [emblem.left, emblem.top], [emblem.right, emblem.bottom], garnetStops));
+  garnet.setBlendMode(CK.BlendMode.SrcIn);
+  canvas.drawRect(CK.XYWHRect(0, 0, 846, 846), garnet);
+  garnet.delete();
   canvas.restore();
 }
 
@@ -278,15 +278,15 @@ function paintBackground(canvas) {
     paint.delete();
   };
   fill(CK.Shader.MakeLinearGradient([0, 0], [size, size],
-    palette.obsidian.map((c) => hexColor(CK, c)), [0, 0.55, 1], CK.TileMode.Clamp));
+    [palette.wineDeep, palette.background, palette.background].map((c) => hexColor(CK, c)), [0, 0.6, 1], CK.TileMode.Clamp));
   const glow = (x, y, radius, color, alpha) => {
     const c = hexColor(CK, color, alpha);
     fill(CK.Shader.MakeRadialGradient([x, y], radius,
       [c, CK.Color4f(c[0], c[1], c[2], 0)], null, CK.TileMode.Clamp));
   };
-  // Midnight violet behind the mark, and a soft champagne light on it.
-  glow(size * 0.5, size * 0.52, size * 0.4, palette.violet, 0.26);
-  glow(size * 0.5, size * 0.46, size * 0.24, palette.champagne, 0.1);
+  // Garnet lacquer glowing behind the mark, and a soft platinum light on it.
+  glow(size * 0.5, size * 0.52, size * 0.4, palette.garnetDeep, 0.26);
+  glow(size * 0.5, size * 0.46, size * 0.24, palette.platinum, 0.06);
 }
 
 function save(path, data) {

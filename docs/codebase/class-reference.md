@@ -16,7 +16,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `AboutScreen` | Widget | [`app_information_screens.dart:65`](../../lib/src/screens/app_information_screens.dart#L65) | extends StatelessWidget | Shared | 1 lib file, 3 test files |  |
 | `AccentAppIcon` | Widget | [`brand_logo.dart:48`](../../lib/src/widgets/brand_logo.dart#L48) | extends StatelessWidget | Shared | 2 lib files, 2 test files | The app icon for the look in effect: under a theme, the theme's own icon (the emblem for Living Room, a Signature icon for a supporter theme, the Sovereign Crest for Sovereign Edition); for a built-in accent, the App icon preset of that colour; for a custom colour, the white emblem on a tile of that colour, as the colour presets are drawn. |
 | `_AccentChoice` | Widget | [`playback_settings_screen.dart:477`](../../lib/src/screens/playback_settings_screen.dart#L477) | extends StatelessWidget | Shared | its own file |  |
-| `AccentPalette` | Theme | [`glass_theme.dart:437`](../../lib/src/theme/glass_theme.dart#L437) |  | Shared | 6 lib files, 2 test files |  |
+| `AccentPalette` | Theme | [`glass_theme.dart:470`](../../lib/src/theme/glass_theme.dart#L470) |  | Shared | 6 lib files, 3 test files |  |
 | `_AccentPreview` | Widget | [`playback_settings_screen.dart:700`](../../lib/src/screens/playback_settings_screen.dart#L700) | extends StatelessWidget | Shared | its own file | A few of the places the accent shows (a filled button, a selected chip, a progress bar), drawn in `palette` before it is applied. |
 | `AccentSettingsController` | Notifier / controller | [`accent_settings_controller.dart:19`](../../lib/src/services/accent_settings_controller.dart#L19) | extends ChangeNotifier | Shared | 8 lib files, 17 test files |  |
 | `AccountApi` | Class | [`account_api.dart:79`](../../lib/src/account/account_api.dart#L79) |  | Shared | 20 lib files, 35 test files |  |
@@ -33,7 +33,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_Action` | Widget | [`recommendation_feedback_sheet.dart:144`](../../lib/src/widgets/recommendation_feedback_sheet.dart#L144) | extends StatelessWidget | Shared | its own file |  |
 | `_Action` | Enum | [`account_settings_screen.dart:24`](../../lib/src/screens/account_settings_screen.dart#L24) |  | Shared | its own file |  |
 | `_Actions` | Widget | [`profile_style_screen.dart:281`](../../lib/src/screens/profile_style_screen.dart#L281) | extends StatelessWidget | Shared | its own file | What can be done with the draft: apply it, discard it, or for an account without the perk whose draft needs it, the way to the Supporters page. |
-| `_ActionTile` | Widget | [`share_sheet.dart:468`](../../lib/src/connect/share_sheet.dart#L468) | extends StatelessWidget | Shared | its own file | A secondary action: an icon over a short label, on a quiet surface. |
+| `_ActionTile` | Widget | [`share_sheet.dart:479`](../../lib/src/connect/share_sheet.dart#L479) | extends StatelessWidget | Shared | its own file | A secondary action: an icon over a short label, on a quiet surface. |
 | `ActivityPublisher` | Class | [`activity_publisher.dart:62`](../../lib/src/social/activity_publisher.dart#L62) |  | Shared | 2 lib files, 1 test file |  |
 | `ActivitySession` | Class | [`activity_publisher.dart:22`](../../lib/src/social/activity_publisher.dart#L22) |  | Shared | 1 lib file | One player's link to `ActivityPublisher`; null when nothing is shared. |
 | `_ActivityState` | Class | [`activity_publisher.dart:48`](../../lib/src/social/activity_publisher.dart#L48) |  | Shared | its own file |  |
@@ -82,14 +82,14 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `AppRadius` | Theme | [`design_tokens.dart:25`](../../lib/src/theme/design_tokens.dart#L25) |  | Shared | 50 lib files, 1 test file | Corner radii, smallest to largest. |
 | `AppServices` | Class | [`app_services.dart:15`](../../lib/src/app/app_services.dart#L15) |  | Shared | 1 lib file, 1 test file | The app's shared services, built in one place and handed to the screens and ViewModels that use them, rather than constructed inside widgets. |
 | `AppShadow` | Theme | [`design_tokens.dart:148`](../../lib/src/theme/design_tokens.dart#L148) |  | Shared | 3 lib files, 1 test file | Shadows by role, the values the screens already use most. |
-| `AppSpace` | Theme | [`design_tokens.dart:14`](../../lib/src/theme/design_tokens.dart#L14) |  | Shared | 55 lib files | Spacing on a 4 dp grid: padding, gaps and section spacing. |
+| `AppSpace` | Theme | [`design_tokens.dart:14`](../../lib/src/theme/design_tokens.dart#L14) |  | Shared | 56 lib files | Spacing on a 4 dp grid: padding, gaps and section spacing. |
 | `AppTextSize` | Theme | [`design_tokens.dart:53`](../../lib/src/theme/design_tokens.dart#L53) |  | Shared | 65 lib files | Font sizes of the type scale, for a `TextStyle` that needs its own weight or colour. |
 | `AppType` | Theme | [`design_tokens.dart:70`](../../lib/src/theme/design_tokens.dart#L70) |  | Shared | 6 lib files | The type scale. |
 | `AppUpdate` | Model | [`app_update.dart:79`](../../lib/src/models/app_update.dart#L79) |  | Shared | 5 lib files, 3 test files | A newer GitHub release that has a downloadable APK. |
 | `AppUpdateFlow` | Class | [`app_update_flow.dart:34`](../../lib/src/widgets/app_update_flow.dart#L34) |  | Shared | 3 lib files, 3 test files | Coordinates the update UI: prompt → download → install permission → Android installer. |
 | `AppVersion` | Model | [`app_update.dart:6`](../../lib/src/models/app_update.dart#L6) | implements Comparable<AppVersion> | Shared | 2 lib files, 4 test files | A semantic version such as `1.0.10` or `v2.0.0-beta.1`. |
-| `_Artwork` | Widget | [`search_cards.dart:95`](../../lib/src/screens/search/search_cards.dart#L95) | extends StatelessWidget | Shared | its own file |  |
 | `_Artwork` | Widget | [`paused_overlay.dart:662`](../../lib/src/widgets/player/paused_overlay.dart#L662) | extends StatelessWidget | Shared | its own file | Artwork filling the screen without distortion. |
+| `_Artwork` | Widget | [`search_cards.dart:95`](../../lib/src/screens/search/search_cards.dart#L95) | extends StatelessWidget | Shared | its own file |  |
 | `ArtworkCache` | Class | [`artwork_image.dart:19`](../../lib/src/widgets/artwork_image.dart#L19) |  | Shared | 6 test files | Where TMDB artwork is kept on disk: the OS cache directory (the system may clear it), at most `maxObjects` files, each dropped after `stale` without use. |
 | `ArtworkFileService` | Class | [`artwork_image.dart:209`](../../lib/src/widgets/artwork_image.dart#L209) | extends FileService | Shared | 2 test files | Downloads artwork for `ArtworkCache` with the limits the default downloader lacks: only `ArtworkCache.isArtworkHost` addresses, redirects included (at most 3); at most `maxBytes` per file; and a file extension from a short image list. |
 | `ArtworkImage` | Class | [`artwork_image.dart:159`](../../lib/src/widgets/artwork_image.dart#L159) |  | Shared | 19 lib files, 1 test file | A drop-in for `Image.network` that keeps TMDB artwork on disk. |
@@ -104,13 +104,13 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_AvatarChoice` | Widget | [`profile_avatar_picker.dart:93`](../../lib/src/widgets/profile_avatar_picker.dart#L93) | extends StatefulWidget | Shared | its own file | One avatar in the picker: an accent ring marks the chosen one, and a white ring the focused one (keyboard, gamepad and D-pad). |
 | `_AvatarChoiceState` | Widget state | [`profile_avatar_picker.dart:112`](../../lib/src/widgets/profile_avatar_picker.dart#L112) | extends State<_AvatarChoice> | Shared | its own file |  |
 | `_AvatarDialog` | Widget | [`friends_privacy_screen.dart:469`](../../lib/src/screens/social/friends_privacy_screen.dart#L469) | extends StatelessWidget | Shared | its own file | The avatar friends see: a preset or none. |
-| `AvatarFrame` | Widget | [`avatar_frame.dart:32`](../../lib/src/widgets/avatar_frame.dart#L32) | extends StatefulWidget | Shared | 3 lib files, 1 test file | Frames `child`, an avatar `size` across, in `style`. |
-| `AvatarFrameRim` | Widget | [`avatar_frame.dart:658`](../../lib/src/widgets/avatar_frame.dart#L658) | extends StatelessWidget | Shared | 3 lib files, 3 test files | A frame for a small avatar that cannot grow: a fine rim in the frame's colour drawn over its edge, still, taking no room, so the layouts around it do not move. |
+| `AvatarFrame` | Widget | [`avatar_frame.dart:23`](../../lib/src/widgets/avatar_frame.dart#L23) | extends StatefulWidget | Shared | 3 lib files, 1 test file | Frames `child`, an avatar `size` across, in `style`. |
+| `AvatarFrameRim` | Widget | [`avatar_frame.dart:649`](../../lib/src/widgets/avatar_frame.dart#L649) | extends StatelessWidget | Shared | 3 lib files, 3 test files | A frame for a small avatar that cannot grow: a fine rim in the frame's colour drawn over its edge, still, taking no room, so the layouts around it do not move. |
 | `AvatarFrames` | Notifier / controller | [`avatar_frames.dart:68`](../../lib/src/account/avatar_frames.dart#L68) | extends ChangeNotifier | Shared | 5 lib files, 2 test files |  |
 | `AvatarFramesScreen` | Widget | [`avatar_frames_screen.dart:28`](../../lib/src/screens/avatar_frames_screen.dart#L28) | extends StatefulWidget | Shared | 1 lib file, 1 test file |  |
 | `_AvatarFramesScreenState` | Widget state | [`avatar_frames_screen.dart:51`](../../lib/src/screens/avatar_frames_screen.dart#L51) | extends State<AvatarFramesScreen> | Shared | its own file |  |
-| `_AvatarFrameState` | Widget state | [`avatar_frame.dart:76`](../../lib/src/widgets/avatar_frame.dart#L76) | extends State<AvatarFrame>; with SingleTickerProviderStateMixin, WidgetsBindingObserver | Shared | its own file |  |
-| `AvatarFrameStyle` | Theme | [`avatar_frames.dart:64`](../../lib/src/theme/avatar_frames.dart#L64) |  | Shared | 5 lib files, 2 test files |  |
+| `_AvatarFrameState` | Widget state | [`avatar_frame.dart:67`](../../lib/src/widgets/avatar_frame.dart#L67) | extends State<AvatarFrame>; with SingleTickerProviderStateMixin, WidgetsBindingObserver | Shared | its own file |  |
+| `AvatarFrameStyle` | Theme | [`avatar_frames.dart:66`](../../lib/src/theme/avatar_frames.dart#L66) |  | Shared | 5 lib files, 2 test files |  |
 | `AvatarImage` | Class | [`avatar_image.dart:16`](../../lib/src/account/avatar_image.dart#L16) |  | Shared | 2 lib files, 1 test file |  |
 | `AvatarImageException` | Exception | [`avatar_image.dart:11`](../../lib/src/account/avatar_image.dart#L11) | implements Exception | Shared | 1 lib file, 1 test file |  |
 | `AvatarKind` | Enum | [`profile_controller.dart:51`](../../lib/src/account/profile_controller.dart#L51) |  | Shared | 3 lib files | `trakt` is the Trakt account's own picture, the same on every device; without one it shows the initial. |
@@ -123,16 +123,16 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_Backdrop` | Widget | [`desktop_hero.dart:321`](../../lib/src/desktop/desktop_hero.dart#L321) | extends StatelessWidget | Windows | its own file |  |
 | `_Backdrop` | Widget | [`tv_browse.dart:104`](../../lib/src/screens/tv/tv_browse.dart#L104) | extends StatelessWidget | Android TV | its own file |  |
 | `_BackdropGrid` | Widget | [`profile_style_screen.dart:390`](../../lib/src/screens/profile_style_screen.dart#L390) | extends StatelessWidget | Shared | its own file | A collection's backgrounds in even columns; null is the standard card. |
-| `_BackdropPainter` | Painter | [`profile_card_backdrop.dart:34`](../../lib/src/widgets/profile_card_backdrop.dart#L34) | extends CustomPainter | Shared | its own file |  |
+| `_BackdropPainter` | Painter | [`profile_card_backdrop.dart:35`](../../lib/src/widgets/profile_card_backdrop.dart#L35) | extends CustomPainter | Shared | its own file |  |
 | `_BackdropPainter` | Painter | [`supporter_themes.dart:372`](../../lib/src/theme/supporter_themes.dart#L372) | extends CustomPainter | Shared | its own file |  |
 | `_BackdropPainter` | Painter | [`wrapped_visuals.dart:53`](../../lib/src/wrapped/wrapped_visuals.dart#L53) | extends CustomPainter | Shared | its own file |  |
 | `_BackdropTile` | Widget | [`profile_style_screen.dart:440`](../../lib/src/screens/profile_style_screen.dart#L440) | extends StatelessWidget | Shared | its own file |  |
 | `BackendConfig` | Class | [`backend_config.dart:4`](../../lib/src/account/backend_config.dart#L4) |  | Shared | 20 lib files, 2 test files |  |
-| `_BackPainter` | Painter | [`avatar_frame.dart:279`](../../lib/src/widgets/avatar_frame.dart#L279) | extends CustomPainter | Shared | its own file | Painted once, behind the avatar: a soft glow of the frame's colour, the ring (unless it turns, when the light layer draws it) and the ornaments that sit around or on it. |
-| `_Badge` | Widget | [`desktop_widgets.dart:668`](../../lib/src/desktop/desktop_widgets.dart#L668) | extends StatelessWidget | Windows | its own file |  |
+| `_BackPainter` | Painter | [`avatar_frame.dart:270`](../../lib/src/widgets/avatar_frame.dart#L270) | extends CustomPainter | Shared | its own file | Painted once, behind the avatar: a soft glow of the frame's colour, the ring (unless it turns, when the light layer draws it) and the ornaments that sit around or on it. |
+| `_Badge` | Widget | [`desktop_widgets.dart:676`](../../lib/src/desktop/desktop_widgets.dart#L676) | extends StatelessWidget | Windows | its own file |  |
 | `_Badge` | Widget | [`plugin_badges.dart:55`](../../lib/src/widgets/plugin_library/plugin_badges.dart#L55) | extends StatelessWidget | Shared | its own file |  |
 | `_Banner` | Widget | [`waiting_room_screen.dart:628`](../../lib/src/screens/watch_party/waiting_room_screen.dart#L628) | extends StatelessWidget | Shared | its own file |  |
-| `_Banner` | Widget | [`messages_screen.dart:286`](../../lib/src/screens/social/messages_screen.dart#L286) | extends StatelessWidget | Shared | its own file |  |
+| `_Banner` | Widget | [`messages_screen.dart:288`](../../lib/src/screens/social/messages_screen.dart#L288) | extends StatelessWidget | Shared | its own file |  |
 | `_Batch` | Service type | [`paged_feed_controller.dart:483`](../../lib/src/services/paged_feed_controller.dart#L483) |  | Shared | its own file |  |
 | `_BelowCenter` | Widget | [`player_controls.dart:1223`](../../lib/src/widgets/player/player_controls.dart#L1223) | extends StatelessWidget | Shared | its own file | `center` in the middle and `below` under it, so `center` stays put when something appears below. |
 | `_Benefit` | Widget | [`supporters_screen.dart:610`](../../lib/src/screens/supporters_screen.dart#L610) | extends StatelessWidget | Shared | its own file |  |
@@ -148,7 +148,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_BrandArtwork` | Widget | [`brand_logo.dart:218`](../../lib/src/widgets/brand_logo.dart#L218) | extends StatelessWidget | Shared | its own file | Shows the `bounds` part of a square brand image at `height`, keeping its proportions. |
 | `BrandAssets` | Class | [`brand_logo.dart:15`](../../lib/src/widgets/brand_logo.dart#L15) |  | Shared | 5 lib files, 2 test files | Reelish's brand images, in one place. |
 | `_BrowserPanel` | Widget | [`sign_in_screen.dart:369`](../../lib/src/screens/sign_in_screen.dart#L369) | extends StatelessWidget | Shared | its own file | Browser sign-in in progress: Trakt is open in the browser. |
-| `_Bubble` | Widget | [`messages_screen.dart:872`](../../lib/src/screens/social/messages_screen.dart#L872) | extends StatelessWidget | Shared | its own file |  |
+| `_Bubble` | Widget | [`messages_screen.dart:874`](../../lib/src/screens/social/messages_screen.dart#L874) | extends StatelessWidget | Shared | its own file |  |
 
 ## C
 
@@ -158,9 +158,9 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `CachedManifest` | Service type | [`storage_service.dart:1217`](../../lib/src/services/storage_service.dart#L1217) |  | Shared | 1 lib file | A provider manifest as last downloaded, with its HTTP validators. |
 | `_CapabilityHeading` | Widget | [`plugin_transparency.dart:319`](../../lib/src/widgets/plugin_manager/plugin_transparency.dart#L319) | extends StatelessWidget | Shared | its own file |  |
 | `_CapabilityLine` | Widget | [`plugin_transparency.dart:339`](../../lib/src/widgets/plugin_manager/plugin_transparency.dart#L339) | extends StatelessWidget | Shared | its own file |  |
-| `_Capsule` | Widget | [`account_badges.dart:46`](../../lib/src/widgets/account_badges.dart#L46) | extends StatelessWidget | Shared | its own file | An emblem and a name in a fully rounded capsule. |
-| `CapsuleMetrics` | Class | [`account_badges.dart:35`](../../lib/src/widgets/account_badges.dart#L35) |  | Shared | its own file only | The geometry every identity capsule shares, so badges line up beside a name and with each other on every interface. |
-| `_CardAction` | Widget | [`desktop_widgets.dart:629`](../../lib/src/desktop/desktop_widgets.dart#L629) | extends StatelessWidget | Windows | its own file | A small round button in a poster's corner, for the mouse. |
+| `_Capsule` | Widget | [`account_badges.dart:47`](../../lib/src/widgets/account_badges.dart#L47) | extends StatelessWidget | Shared | its own file | An emblem and a name in a fully rounded capsule. |
+| `CapsuleMetrics` | Class | [`account_badges.dart:36`](../../lib/src/widgets/account_badges.dart#L36) |  | Shared | its own file only | The geometry every identity capsule shares, so badges line up beside a name and with each other on every interface. |
+| `_CardAction` | Widget | [`desktop_widgets.dart:637`](../../lib/src/desktop/desktop_widgets.dart#L637) | extends StatelessWidget | Windows | its own file | A small round button in a poster's corner, for the mouse. |
 | `CastMember` | Model | [`media_details.dart:58`](../../lib/src/models/media_details.dart#L58) |  | Shared | 2 lib files, 1 test file |  |
 | `CatalogPage` | Service type | [`paged_feed_controller.dart:10`](../../lib/src/services/paged_feed_controller.dart#L10) |  | Shared | 2 lib files, 7 test files | One page of a home row, already filtered and ranked by the row's rules. |
 | `CatalogPageFetcher` | Typedef | [`paged_feed_controller.dart:35`](../../lib/src/services/paged_feed_controller.dart#L35) | = Future<CatalogPage> Function( int page, | Shared | its own file only |  |
@@ -168,10 +168,10 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `CategoryChip` | Widget | [`category_chip.dart:4`](../../lib/src/widgets/category_chip.dart#L4) | extends StatelessWidget | Shared | 3 lib files, 1 test file |  |
 | `_CategoryRow` | Widget | [`player_settings_sheet.dart:484`](../../lib/src/widgets/player/player_settings_sheet.dart#L484) | extends StatelessWidget | Shared | its own file | A category on the root page (or a link on a category page): its icon, name and current value, and a chevron. |
 | `_CenterControls` | Widget | [`player_controls.dart:410`](../../lib/src/widgets/player/player_controls.dart#L410) | extends StatelessWidget | Shared | its own file |  |
-| `_ChatHeader` | Widget | [`messages_screen.dart:768`](../../lib/src/screens/social/messages_screen.dart#L768) | extends StatelessWidget | Shared | its own file |  |
+| `_ChatHeader` | Widget | [`messages_screen.dart:770`](../../lib/src/screens/social/messages_screen.dart#L770) | extends StatelessWidget | Shared | its own file |  |
 | `ChatMessage` | Class | [`message_models.dart:50`](../../lib/src/messaging/message_models.dart#L50) |  | Shared | 3 lib files, 2 test files | One message in a conversation. |
-| `ChatScreen` | Widget | [`messages_screen.dart:344`](../../lib/src/screens/social/messages_screen.dart#L344) | extends StatefulWidget | Shared | 1 lib file, 1 test file | One conversation: its messages and the composer. |
-| `_ChatScreenState` | Widget state | [`messages_screen.dart:370`](../../lib/src/screens/social/messages_screen.dart#L370) | extends State<ChatScreen>; with _Attached<ChatScreen> | Shared | its own file |  |
+| `ChatScreen` | Widget | [`messages_screen.dart:346`](../../lib/src/screens/social/messages_screen.dart#L346) | extends StatefulWidget | Shared | 1 lib file, 1 test file | One conversation: its messages and the composer. |
+| `_ChatScreenState` | Widget state | [`messages_screen.dart:372`](../../lib/src/screens/social/messages_screen.dart#L372) | extends State<ChatScreen>; with _Attached<ChatScreen> | Shared | its own file |  |
 | `_Chip` | Widget | [`desktop_details_screen.dart:1080`](../../lib/src/desktop/desktop_details_screen.dart#L1080) | extends StatelessWidget | Windows | its own file |  |
 | `_CinematicDepth` | Class | [`spotlight_motion.dart:173`](../../lib/src/spotlight/spotlight_motion.dart#L173) | extends SpotlightMotionStyle | Shared | its own file |  |
 | `ClockSync` | Class | [`playback_sync.dart:9`](../../lib/src/watch_party/playback_sync.dart#L9) |  | Shared | 1 lib file, 1 test file | Estimates the server clock from `time` round trips (NTP-style): the sample with the shortest round trip is the most accurate. |
@@ -181,7 +181,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_CodePanelState` | Widget state | [`together_sections.dart:578`](../../lib/src/screens/social/together_sections.dart#L578) | extends State<_CodePanel> | Shared | its own file |  |
 | `_CollectionAction` | Enum | [`collection_actions.dart:20`](../../lib/src/widgets/collections/collection_actions.dart#L20) |  | Shared | its own file | What `CollectionActions.manage` can do with a collection. |
 | `CollectionActions` | Class | [`collection_actions.dart:52`](../../lib/src/widgets/collections/collection_actions.dart#L52) |  | Shared | 4 lib files, 2 test files |  |
-| `_CollectionBadge` | Widget | [`supporter_theme_picker.dart:790`](../../lib/src/widgets/supporter_theme_picker.dart#L790) | extends StatelessWidget | Shared | its own file | The collection's mark, never a prompt: a small gold Supporters capsule, or the Founder's crown in champagne. |
+| `_CollectionBadge` | Widget | [`supporter_theme_picker.dart:791`](../../lib/src/widgets/supporter_theme_picker.dart#L791) | extends StatelessWidget | Shared | its own file | The collection's mark, never a prompt: a small gold Supporters capsule, or the Founder's crown in platinum. |
 | `CollectionCover` | Widget | [`collection_cover.dart:11`](../../lib/src/widgets/collections/collection_cover.dart#L11) | extends StatelessWidget | Shared | 4 lib files, 1 test file |  |
 | `CollectionDetails` | Class | [`search_models.dart:216`](../../lib/src/search/search_models.dart#L216) |  | Shared | 3 lib files | A collection's page: its films in release order. |
 | `CollectionEntry` | Class | [`collection_models.dart:163`](../../lib/src/collections/collection_models.dart#L163) |  | Shared | 2 lib files, 1 test file | A movie or series in a collection: its TMDB id and kind, and what its card shows, so a collection opens without asking TMDB for each title. |
@@ -202,7 +202,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_ColorWheelSwatch` | Widget | [`playback_settings_screen.dart:580`](../../lib/src/screens/playback_settings_screen.dart#L580) | extends StatelessWidget | Shared | its own file | The Custom tile's dot before a colour is picked: the hue wheel. |
 | `_Colours` | Widget | [`profile_style_screen.dart:548`](../../lib/src/screens/profile_style_screen.dart#L548) | extends StatelessWidget | Shared | its own file | Standard (the theme's and the app's colour), the presets, then a colour of one's own. |
 | `_CompatibilityCard` | Widget | [`plugin_details_screen.dart:570`](../../lib/src/screens/plugin_details_screen.dart#L570) | extends StatelessWidget | Shared | its own file | Whether this repository's sources can be used here, from the catalog's scraper data; "checked after install" when the catalog has none. |
-| `_Composer` | Widget | [`messages_screen.dart:1076`](../../lib/src/screens/social/messages_screen.dart#L1076) | extends StatelessWidget | Shared | its own file |  |
+| `_Composer` | Widget | [`messages_screen.dart:1079`](../../lib/src/screens/social/messages_screen.dart#L1079) | extends StatelessWidget | Shared | its own file |  |
 | `_Connecting` | Widget | [`waiting_room_screen.dart:654`](../../lib/src/screens/watch_party/waiting_room_screen.dart#L654) | extends StatelessWidget | Shared | its own file |  |
 | `ConnectLinks` | Class | [`party_links.dart:67`](../../lib/src/watch_party/party_links.dart#L67) |  | Shared | 1 lib file, 1 test file | Reelish Connect links other than party invitations, waiting for Home. |
 | `ConnectScreen` | Widget | [`connect_screen.dart:25`](../../lib/src/connect/connect_screen.dart#L25) | extends StatefulWidget | Shared | 1 lib file, 1 test file |  |
@@ -218,11 +218,11 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `ConversationTile` | Widget | [`messages_screen.dart:175`](../../lib/src/screens/social/messages_screen.dart#L175) | extends StatelessWidget | Shared | 1 lib file, 1 test file | A conversation in a list: the friend (by the nickname this account gave them, if any), the last message and when, and whether it is muted. |
 | `CopyManifestButton` | Widget | [`copy_manifest_button.dart:11`](../../lib/src/widgets/plugin_library/copy_manifest_button.dart#L11) | extends StatefulWidget | Shared | 2 lib files | Copies a manifest URL and briefly confirms it in place and in a snackbar. |
 | `_CopyManifestButtonState` | Widget state | [`copy_manifest_button.dart:42`](../../lib/src/widgets/plugin_library/copy_manifest_button.dart#L42) | extends State<CopyManifestButton> | Shared | its own file |  |
-| `CountBadge` | Widget | [`count_badge.dart:9`](../../lib/src/widgets/count_badge.dart#L9) | extends StatelessWidget | Shared | 4 lib files, 1 test file | `child` with `count` on its corner, in the accent; just `child` at 0. |
-| `_Counts` | Class | [`profile_screen.dart:1308`](../../lib/src/screens/profile_screen.dart#L1308) |  | Shared | its own file | My list, watched and in progress, counted from this device, as the card shows them: the counts, a line in their place (an empty library, or one that could not be read), or nothing yet while they load. |
-| `_CountsBeside` | Widget | [`profile_screen.dart:1454`](../../lib/src/screens/profile_screen.dart#L1454) | extends StatelessWidget | Shared | its own file | The counts beside the identity on a wide Windows card, set off from it by a hairline, where the card would otherwise stand empty. |
-| `_CountsFoot` | Widget | [`profile_screen.dart:1389`](../../lib/src/screens/profile_screen.dart#L1389) | extends StatelessWidget | Shared | its own file | The counts along the card's foot, a band of their own under a hairline so the viewing reads apart from the identity: three equal columns, a number over its name. |
-| `_CountsNote` | Widget | [`profile_screen.dart:1367`](../../lib/src/screens/profile_screen.dart#L1367) | extends StatelessWidget | Shared | its own file | A quiet line on the card in place of the counts. |
+| `CountBadge` | Widget | [`count_badge.dart:9`](../../lib/src/widgets/count_badge.dart#L9) | extends StatelessWidget | Shared | 4 lib files, 2 test files | `child` with `count` on its corner, in the accent; just `child` at 0. |
+| `_Counts` | Class | [`profile_screen.dart:1309`](../../lib/src/screens/profile_screen.dart#L1309) |  | Shared | its own file | My list, watched and in progress, counted from this device, as the card shows them: the counts, a line in their place (an empty library, or one that could not be read), or nothing yet while they load. |
+| `_CountsBeside` | Widget | [`profile_screen.dart:1455`](../../lib/src/screens/profile_screen.dart#L1455) | extends StatelessWidget | Shared | its own file | The counts beside the identity on a wide Windows card, set off from it by a hairline, where the card would otherwise stand empty. |
+| `_CountsFoot` | Widget | [`profile_screen.dart:1390`](../../lib/src/screens/profile_screen.dart#L1390) | extends StatelessWidget | Shared | its own file | The counts along the card's foot, a band of their own under a hairline so the viewing reads apart from the identity: three equal columns, a number over its name. |
+| `_CountsNote` | Widget | [`profile_screen.dart:1368`](../../lib/src/screens/profile_screen.dart#L1368) | extends StatelessWidget | Shared | its own file | A quiet line on the card in place of the counts. |
 | `_CountUp` | Widget | [`wrapped_screen.dart:1105`](../../lib/src/wrapped/wrapped_screen.dart#L1105) | extends StatelessWidget | Shared | its own file | A number counting up to `value` once `active`; at once under reduced motion. |
 | `_CoverFlow` | Class | [`spotlight_motion.dart:226`](../../lib/src/spotlight/spotlight_motion.dart#L226) | extends SpotlightMotionStyle | Shared | its own file |  |
 | `CrashContext` | Enum | [`crash_reporter.dart:31`](../../lib/src/diagnostics/crash_reporter.dart#L31) |  | Shared | 3 lib files, 1 test file | What a report says about the moment it happened. |
@@ -230,8 +230,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `CrashReporter` | Class | [`crash_reporter.dart:44`](../../lib/src/diagnostics/crash_reporter.dart#L44) |  | Shared | 9 lib files, 1 test file | Records errors once the viewer agreed, and installs the error handlers. |
 | `_CrashReportsTile` | Widget | [`playback_settings_screen.dart:1789`](../../lib/src/screens/playback_settings_screen.dart#L1789) | extends StatelessWidget | Shared | its own file | Turns opt-in crash reports on or off. |
 | `_CrashTestTiles` | Widget | [`playback_settings_screen.dart:1816`](../../lib/src/screens/playback_settings_screen.dart#L1816) | extends StatelessWidget | Shared | its own file | Controlled failures for checking crash reports. |
-| `CreatePartyScreen` | Widget | [`create_party_screen.dart:22`](../../lib/src/screens/watch_party/create_party_screen.dart#L22) | extends StatefulWidget | Shared | 1 lib file, 1 test file |  |
-| `_CreatePartyScreenState` | Widget state | [`create_party_screen.dart:46`](../../lib/src/screens/watch_party/create_party_screen.dart#L46) | extends State<CreatePartyScreen> | Shared | its own file |  |
+| `CreatePartyScreen` | Widget | [`create_party_screen.dart:23`](../../lib/src/screens/watch_party/create_party_screen.dart#L23) | extends StatefulWidget | Shared | 1 lib file, 1 test file |  |
+| `_CreatePartyScreenState` | Widget state | [`create_party_screen.dart:47`](../../lib/src/screens/watch_party/create_party_screen.dart#L47) | extends State<CreatePartyScreen> | Shared | its own file |  |
 | `_Credit` | Widget | [`developer_credit.dart:40`](../../lib/src/widgets/settings/developer_credit.dart#L40) | extends StatelessWidget | Shared | its own file |  |
 | `CreditsScreen` | Widget | [`credits_screen.dart:71`](../../lib/src/screens/credits_screen.dart#L71) | extends StatelessWidget | Shared | 1 lib file, 2 test files | Credits for the data, services and software Reelish relies on. |
 | `_CurrentBadge` | Widget | [`episode_panel.dart:714`](../../lib/src/widgets/player/episode_panel.dart#L714) | extends StatelessWidget | Shared | its own file | `▶ PLAYING`: an icon and a word as well as the accent color. |
@@ -267,24 +267,24 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_DesktopHomePageState` | Widget state | [`desktop_pages.dart:64`](../../lib/src/desktop/desktop_pages.dart#L64) | extends State<DesktopHomePage> | Windows | its own file |  |
 | `DesktopLibraryPage` | Widget | [`desktop_pages.dart:528`](../../lib/src/desktop/desktop_pages.dart#L528) | extends StatefulWidget | Windows | 1 lib file, 2 test files | My library: continue watching, My list and history, from local storage. |
 | `_DesktopLibraryPageState` | Widget state | [`desktop_pages.dart:556`](../../lib/src/desktop/desktop_pages.dart#L556) | extends State<DesktopLibraryPage> | Windows | its own file |  |
-| `DesktopMediaRow` | Widget | [`desktop_widgets.dart:727`](../../lib/src/desktop/desktop_widgets.dart#L727) | extends StatefulWidget | Windows | 2 lib files, 4 test files | A horizontal row of posters. |
-| `_DesktopMediaRowState` | Widget state | [`desktop_widgets.dart:780`](../../lib/src/desktop/desktop_widgets.dart#L780) | extends State<DesktopMediaRow> | Windows | its own file |  |
-| `DesktopMessage` | Widget | [`desktop_widgets.dart:1259`](../../lib/src/desktop/desktop_widgets.dart#L1259) | extends StatelessWidget | Windows | 2 lib files | An empty, loading or error state that fills a desktop page. |
+| `DesktopMediaRow` | Widget | [`desktop_widgets.dart:735`](../../lib/src/desktop/desktop_widgets.dart#L735) | extends StatefulWidget | Windows | 2 lib files, 4 test files | A horizontal row of posters. |
+| `_DesktopMediaRowState` | Widget state | [`desktop_widgets.dart:788`](../../lib/src/desktop/desktop_widgets.dart#L788) | extends State<DesktopMediaRow> | Windows | its own file |  |
+| `DesktopMessage` | Widget | [`desktop_widgets.dart:1267`](../../lib/src/desktop/desktop_widgets.dart#L1267) | extends StatelessWidget | Windows | 2 lib files | An empty, loading or error state that fills a desktop page. |
 | `DesktopMetrics` | Class | [`desktop_widgets.dart:18`](../../lib/src/desktop/desktop_widgets.dart#L18) |  | Windows | 11 lib files, 2 test files | Sizes for the Windows interface, derived from the space available rather than the screen, so every window size from 960 px to 4K fills cleanly. |
-| `DesktopPagedRow` | Widget | [`desktop_widgets.dart:1019`](../../lib/src/desktop/desktop_widgets.dart#L1019) | extends StatelessWidget | Windows | 1 lib file | A row backed by a paged TMDB feed: loads when first built, pages as it nears its end, and shows loading and retry states in place. |
-| `DesktopPageHeader` | Widget | [`desktop_widgets.dart:1188`](../../lib/src/desktop/desktop_widgets.dart#L1188) | extends StatelessWidget | Windows | 3 lib files | A page title with optional actions, at the top of desktop pages. |
+| `DesktopPagedRow` | Widget | [`desktop_widgets.dart:1027`](../../lib/src/desktop/desktop_widgets.dart#L1027) | extends StatelessWidget | Windows | 1 lib file | A row backed by a paged TMDB feed: loads when first built, pages as it nears its end, and shows loading and retry states in place. |
+| `DesktopPageHeader` | Widget | [`desktop_widgets.dart:1196`](../../lib/src/desktop/desktop_widgets.dart#L1196) | extends StatelessWidget | Windows | 3 lib files | A page title with optional actions, at the top of desktop pages. |
 | `DesktopPluginsPage` | Widget | [`desktop_plugins_page.dart:24`](../../lib/src/desktop/desktop_plugins_page.dart#L24) | extends StatefulWidget | Windows | 1 lib file, 1 test file | Plugins on Windows: the installed repositories and their providers at a desktop width, with the same actions as the phone and TV screen (add from the library or a manifest URL, refresh, switch providers on and off, remove, allow changed provider code) through the same `ProviderPluginService`, so what is installed and enabled is shared. |
 | `_DesktopPluginsPageState` | Widget state | [`desktop_plugins_page.dart:59`](../../lib/src/desktop/desktop_plugins_page.dart#L59) | extends State<DesktopPluginsPage> | Windows | its own file |  |
 | `DesktopPointerLayer` | Widget | [`gesture_touch_layer.dart:81`](../../lib/src/widgets/player/gesture_touch_layer.dart#L81) | extends StatelessWidget | Shared | 1 lib file, 1 test file | Mouse handling for the video area on desktop, as desktop players do: a click plays or pauses and a double click toggles fullscreen. |
 | `DesktopPosterCard` | Widget | [`desktop_widgets.dart:101`](../../lib/src/desktop/desktop_widgets.dart#L101) | extends StatefulWidget | Windows | 2 lib files, 5 test files | A movie or series poster for mouse and keyboard: lifts and outlines on hover, shows a coral ring when focused, opens on click or Enter. |
 | `_DesktopPosterCardState` | Widget state | [`desktop_widgets.dart:176`](../../lib/src/desktop/desktop_widgets.dart#L176) | extends State<DesktopPosterCard> | Windows | its own file |  |
-| `DesktopPosterGrid` | Widget | [`desktop_widgets.dart:1124`](../../lib/src/desktop/desktop_widgets.dart#L1124) | extends StatelessWidget | Windows | 2 lib files | A responsive grid of posters for catalog, search and library pages. |
+| `DesktopPosterGrid` | Widget | [`desktop_widgets.dart:1132`](../../lib/src/desktop/desktop_widgets.dart#L1132) | extends StatelessWidget | Windows | 2 lib files | A responsive grid of posters for catalog, search and library pages. |
 | `DesktopProviderSearch` | Widget | [`desktop_provider_search.dart:13`](../../lib/src/desktop/desktop_provider_search.dart#L13) | extends StatefulWidget | Windows | 1 lib file, 1 test file | "Searching providers…" over the Windows interface while a play request from Home looks for a stream: a frosted card on the dimmed page, with what is being looked for and a way to stop. |
 | `_DesktopProviderSearchState` | Widget state | [`desktop_provider_search.dart:31`](../../lib/src/desktop/desktop_provider_search.dart#L31) | extends State<DesktopProviderSearch> | Windows | its own file |  |
 | `DesktopResumeShelf` | Class | [`desktop_pages.dart:246`](../../lib/src/desktop/desktop_pages.dart#L246) |  | Windows | 1 lib file, 2 test files | What Home's Continue watching row shows and does: the titles Home's watch history holds, and the same play flow as everywhere else. |
-| `DesktopRowArrow` | Widget | [`desktop_widgets.dart:942`](../../lib/src/desktop/desktop_widgets.dart#L942) | extends StatelessWidget | Windows | 1 lib file |  |
-| `DesktopRowNotice` | Widget | [`desktop_widgets.dart:1073`](../../lib/src/desktop/desktop_widgets.dart#L1073) | extends StatelessWidget | Windows | 1 lib file |  |
-| `DesktopSectionTitle` | Widget | [`desktop_widgets.dart:688`](../../lib/src/desktop/desktop_widgets.dart#L688) | extends StatelessWidget | Windows | 4 lib files | A row heading in the desktop interface. |
+| `DesktopRowArrow` | Widget | [`desktop_widgets.dart:950`](../../lib/src/desktop/desktop_widgets.dart#L950) | extends StatelessWidget | Windows | 1 lib file |  |
+| `DesktopRowNotice` | Widget | [`desktop_widgets.dart:1081`](../../lib/src/desktop/desktop_widgets.dart#L1081) | extends StatelessWidget | Windows | 1 lib file |  |
+| `DesktopSectionTitle` | Widget | [`desktop_widgets.dart:696`](../../lib/src/desktop/desktop_widgets.dart#L696) | extends StatelessWidget | Windows | 4 lib files | A row heading in the desktop interface. |
 | `DesktopSettingsPage` | Widget | [`desktop_settings_page.dart:66`](../../lib/src/desktop/desktop_settings_page.dart#L66) | extends StatefulWidget | Windows | 1 lib file, 1 test file | Settings on Windows: the categories of the phone and TV Settings list on the left, the chosen one beside them, so a change and its effect are on screen together. |
 | `_DesktopSettingsPageState` | Widget state | [`desktop_settings_page.dart:86`](../../lib/src/desktop/desktop_settings_page.dart#L86) | extends State<DesktopSettingsPage> | Windows | its own file |  |
 | `DesktopSettingsSection` | Enum | [`desktop_settings_page.dart:20`](../../lib/src/desktop/desktop_settings_page.dart#L20) |  | Windows | 1 test file | The settings pages a Windows Settings category shows. |
@@ -333,13 +333,13 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | Type | Role | Declared in | Relations | Platform | Named in | Summary |
 |---|---|---|---|---|---|---|
 | `_EdgeGradient` | Widget | [`player_controls.dart:949`](../../lib/src/widgets/player/player_controls.dart#L949) | extends StatelessWidget | Shared | its own file |  |
-| `_EditableAvatar` | Widget | [`profile_screen.dart:1071`](../../lib/src/screens/profile_screen.dart#L1071) | extends StatelessWidget | Shared | its own file | The avatar, large, in the theme's frame or an accent ring, with a small button on it to change it. |
+| `_EditableAvatar` | Widget | [`profile_screen.dart:1072`](../../lib/src/screens/profile_screen.dart#L1072) | extends StatelessWidget | Shared | its own file | The avatar, large, in the theme's frame or an accent ring, with a small button on it to change it. |
 | `_EffectMark` | Widget | [`profile_style_screen.dart:727`](../../lib/src/screens/profile_style_screen.dart#L727) | extends StatelessWidget | Shared | its own file |  |
-| `_EffectPainter` | Painter | [`profile_card_backdrop.dart:466`](../../lib/src/widgets/profile_card_backdrop.dart#L466) | extends CustomPainter | Shared | its own file |  |
+| `_EffectPainter` | Painter | [`profile_card_backdrop.dart:467`](../../lib/src/widgets/profile_card_backdrop.dart#L467) | extends CustomPainter | Shared | its own file |  |
 | `_EmailDetail` | Widget | [`supporters_screen.dart:588`](../../lib/src/screens/supporters_screen.dart#L588) | extends StatelessWidget | Shared | its own file |  |
-| `_Emblem` | Widget | [`account_badges.dart:12`](../../lib/src/widgets/account_badges.dart#L12) | extends StatelessWidget | Shared | its own file | An emblem drawn in its badge's gradient. |
+| `_Emblem` | Widget | [`account_badges.dart:13`](../../lib/src/widgets/account_badges.dart#L13) | extends StatelessWidget | Shared | its own file | An emblem drawn in its badge's gradient. |
 | `_Empty` | Widget | [`desktop_plugins_page.dart:447`](../../lib/src/desktop/desktop_plugins_page.dart#L447) | extends StatelessWidget | Windows | its own file |  |
-| `_EmptyChat` | Widget | [`messages_screen.dart:859`](../../lib/src/screens/social/messages_screen.dart#L859) | extends StatelessWidget | Shared | its own file |  |
+| `_EmptyChat` | Widget | [`messages_screen.dart:861`](../../lib/src/screens/social/messages_screen.dart#L861) | extends StatelessWidget | Shared | its own file |  |
 | `_EmptyPage` | Widget | [`collection_pages.dart:714`](../../lib/src/screens/collections/collection_pages.dart#L714) | extends StatelessWidget | Shared | its own file |  |
 | `_EmptyPlugins` | Widget | [`plugins_screen.dart:462`](../../lib/src/screens/plugins_screen.dart#L462) | extends StatelessWidget | Shared | its own file |  |
 | `EmptyState` | Widget | [`empty_state.dart:11`](../../lib/src/widgets/empty_state.dart#L11) | extends StatelessWidget | Shared | 4 lib files, 1 test file | A centred empty state: `leading` (or `icon` in the accent) above an optional `title`, the `message` and an optional `action`. |
@@ -353,8 +353,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `EpisodeAlerts` | Notifier / controller | [`episode_alerts.dart:379`](../../lib/src/notifications/episode_alerts.dart#L379) | extends ChangeNotifier | Shared | 4 lib files, 2 test files |  |
 | `EpisodeAlertSettings` | Class | [`episode_check.dart:21`](../../lib/src/notifications/episode_check.dart#L21) |  | Shared | 1 lib file, 2 test files | Which series alert, per Trakt account on this device. |
 | `EpisodeAlertStore` | Class | [`episode_check.dart:137`](../../lib/src/notifications/episode_check.dart#L137) |  | Shared | 3 lib files, 2 test files | What the alerts remember per Trakt account: settings, the last episode seen of each series, and the day of the last popular summary. |
-| `_EpisodeCard` | Widget | [`tv_details_screen.dart:621`](../../lib/src/screens/tv/tv_details_screen.dart#L621) | extends StatelessWidget | Android TV | its own file |  |
 | `_EpisodeCard` | Widget | [`episode_panel.dart:484`](../../lib/src/widgets/player/episode_panel.dart#L484) | extends StatefulWidget | Shared | its own file |  |
+| `_EpisodeCard` | Widget | [`tv_details_screen.dart:621`](../../lib/src/screens/tv/tv_details_screen.dart#L621) | extends StatelessWidget | Android TV | its own file |  |
 | `_EpisodeCardState` | Widget state | [`episode_panel.dart:506`](../../lib/src/widgets/player/episode_panel.dart#L506) | extends State<_EpisodeCard> | Shared | its own file |  |
 | `EpisodeCheck` | Class | [`episode_check.dart:280`](../../lib/src/notifications/episode_check.dart#L280) |  | Shared | 1 lib file, 2 test files |  |
 | `EpisodeCheckResult` | Class | [`episode_check.dart:269`](../../lib/src/notifications/episode_check.dart#L269) |  | Shared | 2 test files | The outcome of one check. |
@@ -375,6 +375,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_EpisodeTile` | Widget | [`desktop_details_screen.dart:1140`](../../lib/src/desktop/desktop_details_screen.dart#L1140) | extends StatefulWidget | Windows | its own file |  |
 | `_EpisodeTileState` | Widget state | [`desktop_details_screen.dart:1167`](../../lib/src/desktop/desktop_details_screen.dart#L1167) | extends State<_EpisodeTile> | Windows | its own file |  |
 | `ErrorCategory` | Enum | [`error_scrubber.dart:11`](../../lib/src/diagnostics/error_scrubber.dart#L11) |  | Shared | 2 lib files, 1 test file | Which kind of problem an error is. |
+| `ErrorLine` | Widget | [`error_line.dart:10`](../../lib/src/widgets/error_line.dart#L10) | extends StatelessWidget | Shared | 5 lib files, 1 test file |  |
 | `ErrorScrubber` | Class | [`error_scrubber.dart:31`](../../lib/src/diagnostics/error_scrubber.dart#L31) |  | Shared | 1 lib file, 1 test file | Removes anything personal or secret from error text. |
 | `ErrorSeverity` | Enum | [`crash_reporter.dart:17`](../../lib/src/diagnostics/crash_reporter.dart#L17) |  | Shared | its own file only | How bad an error is. |
 | `_Explainer` | Widget | [`connect_screen.dart:241`](../../lib/src/connect/connect_screen.dart#L241) | extends StatelessWidget | Shared | its own file | A heading and a few words, with nothing to press: how something is shared from elsewhere. |
@@ -401,11 +402,11 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_FilterChip` | Widget | [`library_screen.dart:332`](../../lib/src/screens/library_screen.dart#L332) | extends StatelessWidget | Shared | its own file |  |
 | `FirstRunConsentScreen` | Widget | [`first_run_consent_screen.dart:9`](../../lib/src/screens/first_run_consent_screen.dart#L9) | extends StatefulWidget | Shared | 1 lib file, 3 test files |  |
 | `_FirstRunConsentScreenState` | Widget state | [`first_run_consent_screen.dart:23`](../../lib/src/screens/first_run_consent_screen.dart#L23) | extends State<FirstRunConsentScreen> | Shared | its own file |  |
-| `_Floating` | Class | [`party_activity.dart:200`](../../lib/src/widgets/player/party_activity.dart#L200) |  | Shared | its own file |  |
 | `_Floating` | Class | [`spotlight_motion.dart:312`](../../lib/src/spotlight/spotlight_motion.dart#L312) | extends SpotlightMotionStyle | Shared | its own file |  |
+| `_Floating` | Class | [`party_activity.dart:200`](../../lib/src/widgets/player/party_activity.dart#L200) |  | Shared | its own file |  |
 | `_FloatingReaction` | Widget | [`party_activity.dart:208`](../../lib/src/widgets/player/party_activity.dart#L208) | extends StatefulWidget | Shared | its own file | One reaction rising from the lower right and fading; held still and fading only, when the system asks for reduced motion. |
 | `_FloatingReactionState` | Widget state | [`party_activity.dart:224`](../../lib/src/widgets/player/party_activity.dart#L224) | extends State<_FloatingReaction>; with SingleTickerProviderStateMixin | Shared | its own file |  |
-| `_FloatingSurface` | Widget | [`supporter_theme_picker.dart:485`](../../lib/src/widgets/supporter_theme_picker.dart#L485) | extends StatelessWidget | Shared | its own file | A dialog-like surface, as confirmations and sheets draw in the theme. |
+| `_FloatingSurface` | Widget | [`supporter_theme_picker.dart:486`](../../lib/src/widgets/supporter_theme_picker.dart#L486) | extends StatelessWidget | Shared | its own file | A dialog-like surface, as confirmations and sheets draw in the theme. |
 | `FlutterPlatformPlayerEngine` | Service type | [`player_engine.dart:158`](../../lib/src/services/player_engine.dart#L158) | implements PlayerEngine | Shared | 2 test files |  |
 | `_Folder` | Class | [`collection_actions.dart:47`](../../lib/src/widgets/collections/collection_actions.dart#L47) | extends _Destination | Shared | its own file |  |
 | `_FolderAction` | Enum | [`collection_actions.dart:32`](../../lib/src/widgets/collections/collection_actions.dart#L32) |  | Shared | its own file | What `CollectionActions.manageFolder` can do with a folder. |
@@ -415,14 +416,13 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `Follows` | Typedef | [`episode_check.dart:99`](../../lib/src/notifications/episode_check.dart#L99) | = ( | Shared | 7 lib files | People and collections followed for alerts, by TMDB id, with their names. |
 | `_Footer` | Widget | [`genre_onboarding_screen.dart:172`](../../lib/src/screens/genre_onboarding_screen.dart#L172) | extends StatelessWidget | Shared | its own file |  |
 | `_FootNote` | Widget | [`app_icon_settings_screen.dart:250`](../../lib/src/screens/app_icon_settings_screen.dart#L250) | extends StatelessWidget | Shared | its own file | A note under a section, in the section description's style. |
-| `FounderBadge` | Widget | [`account_badges.dart:161`](../../lib/src/widgets/account_badges.dart#L161) | extends StatelessWidget | Shared | 2 lib files, 2 test files | The identity of the person who created Reelish. |
-| `FounderEmblem` | Widget | [`account_badges.dart:132`](../../lib/src/widgets/account_badges.dart#L132) | extends StatelessWidget | Shared | 1 lib file, 1 test file | The Reelish crown, in violet, or in champagne for the Sovereign finish. |
+| `FounderBadge` | Widget | [`account_badges.dart:166`](../../lib/src/widgets/account_badges.dart#L166) | extends StatelessWidget | Shared | 2 lib files, 2 test files | The identity of the person who created Reelish. |
+| `FounderEmblem` | Widget | [`account_badges.dart:133`](../../lib/src/widgets/account_badges.dart#L133) | extends StatelessWidget | Shared | 1 lib file, 1 test file | The Reelish crown, in violet, or in platinum for the Sovereign finish. |
 | `FounderPerk` | Enum | [`supporter_controller.dart:54`](../../lib/src/account/supporter_controller.dart#L54) |  | Shared | 11 lib files, 1 test file | The Founder's own perks: the Founder Collection's cosmetics, which no donation unlocks. |
-| `FounderRingColors` | Class | [`avatar_frame.dart:22`](../../lib/src/widgets/avatar_frame.dart#L22) |  | Shared | 1 lib file | The Sovereign frame's colours: the Sovereign Crest's metal over a midnight-violet undertone. |
 | `FrameChange` | Enum | [`avatar_frames.dart:17`](../../lib/src/account/avatar_frames.dart#L17) |  | Shared | 1 lib file, 1 test file | Why equipping a frame did not happen. |
-| `FrameCollection` | Enum | [`avatar_frames.dart:9`](../../lib/src/theme/avatar_frames.dart#L9) |  | Shared | 1 lib file | The shelf a frame sits on in the collection. |
-| `FrameMotion` | Enum | [`avatar_frames.dart:48`](../../lib/src/theme/avatar_frames.dart#L48) |  | Shared | 1 lib file, 1 test file | How a frame moves, if at all. |
-| `FrameOrnament` | Enum | [`avatar_frames.dart:19`](../../lib/src/theme/avatar_frames.dart#L19) |  | Shared | 2 lib files | What a frame draws beyond its ring, once. |
+| `FrameCollection` | Enum | [`avatar_frames.dart:11`](../../lib/src/theme/avatar_frames.dart#L11) |  | Shared | 1 lib file | The shelf a frame sits on in the collection. |
+| `FrameMotion` | Enum | [`avatar_frames.dart:50`](../../lib/src/theme/avatar_frames.dart#L50) |  | Shared | 1 lib file, 1 test file | How a frame moves, if at all. |
+| `FrameOrnament` | Enum | [`avatar_frames.dart:21`](../../lib/src/theme/avatar_frames.dart#L21) |  | Shared | 2 lib files | What a frame draws beyond its ring, once. |
 | `FrameState` | Class | [`avatar_frames.dart:32`](../../lib/src/account/avatar_frames.dart#L32) |  | Shared | its own file only |  |
 | `_FrameTile` | Widget | [`avatar_frames_screen.dart:369`](../../lib/src/screens/avatar_frames_screen.dart#L369) | extends StatelessWidget | Shared | its own file |  |
 | `FriendCollectionScreen` | Widget | [`friend_collection_screen.dart:88`](../../lib/src/screens/social/friend_collection_screen.dart#L88) | extends StatefulWidget | Shared | 1 lib file |  |
@@ -437,8 +437,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `FriendsScreen` | Widget | [`friends_screen.dart:193`](../../lib/src/screens/social/friends_screen.dart#L193) | extends StatefulWidget | Shared | 2 lib files, 5 test files |  |
 | `_FriendsScreenState` | Widget state | [`friends_screen.dart:238`](../../lib/src/screens/social/friends_screen.dart#L238) | extends State<FriendsScreen> | Shared | its own file |  |
 | `FriendsStrip` | Widget | [`together_sections.dart:64`](../../lib/src/screens/social/together_sections.dart#L64) | extends StatelessWidget | Shared | 1 lib file, 3 test files | The friends' faces, the ones watching something now first with what they watch, then everyone else, and a way to add one more. |
-| `_FrontPainter` | Painter | [`avatar_frame.dart:563`](../../lib/src/widgets/avatar_frame.dart#L563) | extends CustomPainter | Shared | its own file | Painted once, in front of the avatar's edge: the Founder's laurel and crown, the Supporter star, the Royal jewel. |
-| `_FullScreenCode` | Widget | [`share_sheet.dart:542`](../../lib/src/connect/share_sheet.dart#L542) | extends StatelessWidget | Shared | its own file |  |
+| `_FrontPainter` | Painter | [`avatar_frame.dart:554`](../../lib/src/widgets/avatar_frame.dart#L554) | extends CustomPainter | Shared | its own file | Painted once, in front of the avatar's edge: the Founder's laurel and crown, the Supporter star, the Royal jewel. |
+| `_FullScreenCode` | Widget | [`share_sheet.dart:553`](../../lib/src/connect/share_sheet.dart#L553) | extends StatelessWidget | Shared | its own file |  |
 
 ## G
 
@@ -466,7 +466,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `GlassButtonTone` | Enum | [`glass_button.dart:13`](../../lib/src/widgets/glass_button.dart#L13) |  | Shared | 1 lib file, 1 test file | How a button's glass is lit. |
 | `GlassFinish` | Widget | [`glass_button.dart:118`](../../lib/src/widgets/glass_button.dart#L118) | extends StatelessWidget | Shared | 2 lib files | Wraps content in the glass finish, for controls that draw their own `Material` (the player's play and pill buttons) and for fields with a translucent fill (search). |
 | `_GlassShadowPainter` | Painter | [`liquid_glass.dart:172`](../../lib/src/widgets/liquid_glass.dart#L172) | extends CustomPainter | Shared | its own file | Paints shadows only outside the glass. |
-| `GlassTheme` | Theme | [`glass_theme.dart:7`](../../lib/src/theme/glass_theme.dart#L7) |  | Shared | 134 lib files, 59 test files |  |
+| `GlassTheme` | Theme | [`glass_theme.dart:7`](../../lib/src/theme/glass_theme.dart#L7) |  | Shared | 135 lib files, 61 test files |  |
 | `_GradientSlider` | Widget | [`playback_settings_screen.dart:787`](../../lib/src/screens/playback_settings_screen.dart#L787) | extends StatelessWidget | Shared | its own file | A labelled slider whose track is a gradient of `colors`. |
 | `_Grid` | Widget | [`avatar_frames_screen.dart:323`](../../lib/src/screens/avatar_frames_screen.dart#L323) | extends StatelessWidget | Shared | its own file | A collection's frames, in even columns. |
 | `_GroupLabel` | Widget | [`desktop_settings_page.dart:241`](../../lib/src/desktop/desktop_settings_page.dart#L241) | extends StatelessWidget | Windows | its own file |  |
@@ -476,16 +476,16 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | Type | Role | Declared in | Relations | Platform | Named in | Summary |
 |---|---|---|---|---|---|---|
 | `_Header` | Widget | [`plugin_library_screen.dart:669`](../../lib/src/screens/plugin_library_screen.dart#L669) | extends StatelessWidget | Shared | its own file |  |
-| `_HeaderActions` | Widget | [`home_screen.dart:3415`](../../lib/src/screens/home_screen.dart#L3415) | extends StatelessWidget | Shared | its own file | Join a watch party (a labelled pill, quieter) and Search (a circle, the main action, at full contrast): two pieces of the dock's glass, as tall as the profile ring beside them and spaced as it is. |
 | `_HeaderActions` | Widget | [`plugin_library_screen.dart:627`](../../lib/src/screens/plugin_library_screen.dart#L627) | extends StatelessWidget | Shared | its own file |  |
+| `_HeaderActions` | Widget | [`home_screen.dart:3415`](../../lib/src/screens/home_screen.dart#L3415) | extends StatelessWidget | Shared | its own file | Join a watch party (a labelled pill, quieter) and Search (a circle, the main action, at full contrast): two pieces of the dock's glass, as tall as the profile ring beside them and spaced as it is. |
 | `_HeaderMark` | Widget | [`home_screen.dart:3396`](../../lib/src/screens/home_screen.dart#L3396) | extends StatelessWidget | Shared | its own file | The Reelish emblem on its own, in its own colours: part of the bar rather than an app tile floating on it. |
 | `_Heading` | Widget | [`plugin_details_screen.dart:432`](../../lib/src/screens/plugin_details_screen.dart#L432) | extends StatelessWidget | Shared | its own file |  |
 | `_Heading` | Widget | [`desktop_plugins_page.dart:403`](../../lib/src/desktop/desktop_plugins_page.dart#L403) | extends StatelessWidget | Windows | its own file |  |
 | `HelpSupportScreen` | Widget | [`help_support_screen.dart:72`](../../lib/src/screens/help_support_screen.dart#L72) | extends StatelessWidget | Shared | 2 lib files, 3 test files |  |
-| `_Hero` | Widget | [`plugin_details_screen.dart:318`](../../lib/src/screens/plugin_details_screen.dart#L318) | extends StatelessWidget | Shared | its own file |  |
 | `_Hero` | Widget | [`supporters_screen.dart:264`](../../lib/src/screens/supporters_screen.dart#L264) | extends StatelessWidget | Shared | its own file | The thank-you, the status and the one call to action. |
 | `_Hero` | Widget | [`plugin_collection_screen.dart:554`](../../lib/src/screens/plugin_collection_screen.dart#L554) | extends StatelessWidget | Shared | its own file |  |
 | `_Hero` | Widget | [`installed_provider_screen.dart:284`](../../lib/src/screens/installed_provider_screen.dart#L284) | extends StatelessWidget | Shared | its own file |  |
+| `_Hero` | Widget | [`plugin_details_screen.dart:318`](../../lib/src/screens/plugin_details_screen.dart#L318) | extends StatelessWidget | Shared | its own file |  |
 | `_HeroDetails` | Widget | [`tv_browse.dart:184`](../../lib/src/screens/tv/tv_browse.dart#L184) | extends StatelessWidget | Android TV | its own file |  |
 | `_HeroText` | Widget | [`desktop_hero.dart:456`](../../lib/src/desktop/desktop_hero.dart#L456) | extends StatelessWidget | Windows | its own file |  |
 | `_HiddenDuringPauseScreen` | Widget | [`player_controls.dart:248`](../../lib/src/widgets/player/player_controls.dart#L248) | extends StatelessWidget | Shared | its own file | Fades `child` out, and makes it untappable and unfocusable, while the pause screen shows. |
@@ -509,7 +509,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `IconGalleryApp` | Widget | [`icon_gallery.dart:14`](../../lib/icon_gallery.dart#L14) | extends StatelessWidget | Shared | 1 test file |  |
 | `IconGalleryScreen` | Widget | [`icon_gallery.dart:28`](../../lib/icon_gallery.dart#L28) | extends StatefulWidget | Shared | its own file only | Every icon, with its name, at any size, on a dark or light surface, in white or the accent, and with its solid form beside it. |
 | `_IconGalleryScreenState` | Widget state | [`icon_gallery.dart:35`](../../lib/icon_gallery.dart#L35) | extends State<IconGalleryScreen> | Shared | its own file |  |
-| `_IdentityCard` | Widget | [`profile_screen.dart:697`](../../lib/src/screens/profile_screen.dart#L697) | extends StatelessWidget | Shared | its own file | Who is signed in, in the card that leads the page. |
+| `_IdentityCard` | Widget | [`profile_screen.dart:698`](../../lib/src/screens/profile_screen.dart#L698) | extends StatelessWidget | Shared | its own file | Who is signed in, in the card that leads the page. |
 | `_InfoTable` | Widget | [`plugin_details_screen.dart:468`](../../lib/src/screens/plugin_details_screen.dart#L468) | extends StatelessWidget | Shared | its own file |  |
 | `_Initial` | Widget | [`profile_avatar.dart:177`](../../lib/src/widgets/profile_avatar.dart#L177) | extends StatelessWidget | Shared | its own file |  |
 | `InstalledProviderScreen` | Widget | [`installed_provider_screen.dart:21`](../../lib/src/screens/installed_provider_screen.dart#L21) | extends StatelessWidget | Shared | 1 lib file, 1 test file |  |
@@ -529,8 +529,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 
 | Type | Role | Declared in | Relations | Platform | Named in | Summary |
 |---|---|---|---|---|---|---|
-| `JoinPartyScreen` | Widget | [`join_party_screen.dart:22`](../../lib/src/screens/watch_party/join_party_screen.dart#L22) | extends StatefulWidget | Shared | 3 lib files, 4 test files |  |
-| `_JoinPartyScreenState` | Widget state | [`join_party_screen.dart:50`](../../lib/src/screens/watch_party/join_party_screen.dart#L50) | extends State<JoinPartyScreen> | Shared | its own file |  |
+| `JoinPartyScreen` | Widget | [`join_party_screen.dart:23`](../../lib/src/screens/watch_party/join_party_screen.dart#L23) | extends StatefulWidget | Shared | 3 lib files, 4 test files |  |
+| `_JoinPartyScreenState` | Widget state | [`join_party_screen.dart:51`](../../lib/src/screens/watch_party/join_party_screen.dart#L51) | extends State<JoinPartyScreen> | Shared | its own file |  |
 
 ## L
 
@@ -538,8 +538,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 |---|---|---|---|---|---|---|
 | `_Landing` | Widget | [`universal_search_view.dart:718`](../../lib/src/screens/search/universal_search_view.dart#L718) | extends StatelessWidget | Shared | its own file |  |
 | `_LanguageMenu` | Widget | [`plugin_filter_bar.dart:231`](../../lib/src/widgets/plugin_library/plugin_filter_bar.dart#L231) | extends StatelessWidget | Shared | its own file |  |
-| `_LaurelPainter` | Painter | [`avatar_frame.dart:705`](../../lib/src/widgets/avatar_frame.dart#L705) | extends CustomPainter | Shared | its own file | The Founder's frame, Sovereign, around the ring: two champagne laurel branches rising from the bottom, either side, toward the crown set on top of the ring, the Founder Collection's crown (tool/branding/sovereign_shared.mjs). |
-| `_LaurelShape` | Typedef | [`avatar_frame.dart:690`](../../lib/src/widgets/avatar_frame.dart#L690) | = ( | Shared | its own file | The Sovereign frame's laurel and crown as shapes, so the frame and its sheen draw exactly the same metal. |
+| `_LaurelPainter` | Painter | [`avatar_frame.dart:696`](../../lib/src/widgets/avatar_frame.dart#L696) | extends CustomPainter | Shared | its own file | The Founder's frame, Sovereign, around the ring: two platinum laurel branches rising from the bottom, either side, toward the crown set on top of the ring, the Founder Collection's crown (tool/branding/sovereign_shared.mjs). |
+| `_LaurelShape` | Typedef | [`avatar_frame.dart:681`](../../lib/src/widgets/avatar_frame.dart#L681) | = ( | Shared | its own file | The Sovereign frame's laurel and crown as shapes, so the frame and its sheen draw exactly the same metal. |
 | `LegalDocument` | Enum | [`legal_information_screen.dart:10`](../../lib/src/screens/legal_information_screen.dart#L10) |  | Shared | 2 lib files, 2 test files |  |
 | `LegalInformationScreen` | Widget | [`legal_information_screen.dart:12`](../../lib/src/screens/legal_information_screen.dart#L12) | extends StatefulWidget | Shared | 3 lib files, 3 test files |  |
 | `_LegalInformationScreenState` | Widget state | [`legal_information_screen.dart:99`](../../lib/src/screens/legal_information_screen.dart#L99) | extends State<LegalInformationScreen> | Shared | its own file |  |
@@ -551,7 +551,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_LibraryScreenState` | Widget state | [`library_screen.dart:48`](../../lib/src/screens/library_screen.dart#L48) | extends State<LibraryScreen> | Shared | its own file |  |
 | `_LibraryStat` | Widget | [`desktop_pages.dart:744`](../../lib/src/desktop/desktop_pages.dart#L744) | extends StatelessWidget | Windows | its own file | A count in the library header: what is in progress, saved and watched. |
 | `LibraryViewModel` | View model | [`library_view_model.dart:14`](../../lib/src/viewmodels/library_view_model.dart#L14) | extends ChangeNotifier | Shared | 6 lib files, 3 test files | The viewer's library for the mobile, TV and Windows library pages: watch history, My list, where each series in the history was left, and the custom and smart collections. |
-| `_LightPainter` | Painter | [`avatar_frame.dart:474`](../../lib/src/widgets/avatar_frame.dart#L474) | extends CustomPainter | Shared | its own file | Repainted while it moves: a glint, a turning ring, or the Sovereign frame's breathing undertone (its sheen is _SheenPainter, over the laurel). |
+| `_LightPainter` | Painter | [`avatar_frame.dart:465`](../../lib/src/widgets/avatar_frame.dart#L465) | extends CustomPainter | Shared | its own file | Repainted while it moves: a glint, a turning ring, or the Sovereign frame's breathing undertone (its sheen is _SheenPainter, over the laurel). |
 | `_Line` | Widget | [`source_availability.dart:142`](../../lib/src/screens/search/source_availability.dart#L142) | extends StatelessWidget | Shared | its own file |  |
 | `_LineToast` | Widget | [`party_activity.dart:280`](../../lib/src/widgets/player/party_activity.dart#L280) | extends StatelessWidget | Shared | its own file |  |
 | `LinkRefreshBudget` | Service type | [`playback_coordinator.dart:95`](../../lib/src/services/playback_coordinator.dart#L95) |  | Shared | 1 lib file, 2 test files | Bounds fresh provider lookups for links that stopped working during a session. |
@@ -572,8 +572,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | Type | Role | Declared in | Relations | Platform | Named in | Summary |
 |---|---|---|---|---|---|---|
 | `_ManifestBox` | Widget | [`plugin_details_screen.dart:519`](../../lib/src/screens/plugin_details_screen.dart#L519) | extends StatelessWidget | Shared | its own file |  |
-| `_Mark` | Widget | [`supporter_theme_picker.dart:534`](../../lib/src/widgets/supporter_theme_picker.dart#L534) | extends StatelessWidget | Shared | its own file |  |
 | `_Mark` | Widget | [`avatar_frames_screen.dart:504`](../../lib/src/screens/avatar_frames_screen.dart#L504) | extends StatelessWidget | Shared | its own file | A small round mark on a tile: equipped (a check on the accent), or locked (a lock in the Supporter gold, or the Founder's crown). |
+| `_Mark` | Widget | [`supporter_theme_picker.dart:535`](../../lib/src/widgets/supporter_theme_picker.dart#L535) | extends StatelessWidget | Shared | its own file |  |
 | `Media3PlayerEngine` | Service type | [`player_engine.dart:25`](../../lib/src/services/player_engine.dart#L25) | implements PlayerEngine | Shared | 5 test files |  |
 | `MediaCard` | Widget | [`media_card.dart:16`](../../lib/src/widgets/media_card.dart#L16) | extends StatefulWidget | Shared | 3 lib files, 7 test files | A movie or series poster on the phone and tablet interface: the artwork at its true 2:3 shape, with the title and one line of details beneath it, so nothing covers the poster but the My list heart and, on Continue watching, a thin progress line along its foot. |
 | `MediaCardSkeleton` | Widget | [`media_card.dart:433`](../../lib/src/widgets/media_card.dart#L433) | extends StatelessWidget | Shared | 1 lib file, 1 test file | A poster-shaped stand-in while a row's first page loads: the card's exact size, so nothing moves when the posters arrive. |
@@ -606,7 +606,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `MessageStore` | Class | [`message_store.dart:31`](../../lib/src/messaging/message_store.dart#L31) |  | Shared | 1 lib file, 2 test files |  |
 | `_MetricPill` | Widget | [`plugins_screen.dart:328`](../../lib/src/screens/plugins_screen.dart#L328) | extends StatelessWidget | Shared | its own file |  |
 | `_Minimal` | Class | [`spotlight_motion.dart:202`](../../lib/src/spotlight/spotlight_motion.dart#L202) | extends SpotlightMotionStyle | Shared | its own file |  |
-| `_MiniPage` | Widget | [`supporter_theme_picker.dart:705`](../../lib/src/widgets/supporter_theme_picker.dart#L705) | extends StatelessWidget | Shared | its own file | The card's page: a poster row, a surface card with text, and the accent button, all in the theme's own colours. |
+| `_MiniPage` | Widget | [`supporter_theme_picker.dart:706`](../../lib/src/widgets/supporter_theme_picker.dart#L706) | extends StatelessWidget | Shared | its own file | The card's page: a poster row, a surface card with text, and the accent button, all in the theme's own colours. |
 | `_Monogram` | Widget | [`plugin_logo.dart:69`](../../lib/src/widgets/plugin_library/plugin_logo.dart#L69) | extends StatelessWidget | Shared | its own file |  |
 | `MonthActivity` | Typedef | [`viewing_stats.dart:24`](../../lib/src/models/viewing_stats.dart#L24) | = ( | Shared | 1 lib file | Finished movies and episodes in one calendar month. |
 | `_Months` | Widget | [`profile_stats_screen.dart:359`](../../lib/src/screens/profile_stats_screen.dart#L359) | extends StatelessWidget | Shared | its own file | Finished movies and episodes in each of the last months, as columns. |
@@ -624,7 +624,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_NameDialogState` | Widget state | [`account_settings_screen.dart:639`](../../lib/src/screens/account_settings_screen.dart#L639) | extends State<_NameDialog> | Shared | its own file |  |
 | `_NavigationButton` | Widget | [`episode_panel.dart:423`](../../lib/src/widgets/player/episode_panel.dart#L423) | extends StatelessWidget | Shared | its own file |  |
 | `NetworkDestinationValidator` | Service type | [`network_target_policy.dart:15`](../../lib/src/services/network_target_policy.dart#L15) |  | Shared | 13 lib files, 26 test files | Resolves untrusted destinations, rejects non-public addresses, and pins Dart HTTP connections to the addresses that passed validation. |
-| `_NewDot` | Widget | [`profile_screen.dart:612`](../../lib/src/screens/profile_screen.dart#L612) | extends StatelessWidget | Shared | its own file | Something new in Friends (requests or recommendations), beside its row. |
+| `_NewDot` | Widget | [`profile_screen.dart:613`](../../lib/src/screens/profile_screen.dart#L613) | extends StatelessWidget | Shared | its own file | Something new in Friends (requests or recommendations), beside its row. |
 | `NewEpisode` | Class | [`episode_check.dart:102`](../../lib/src/notifications/episode_check.dart#L102) |  | Shared | 1 lib file, 3 test files | One episode to tell the user about. |
 | `_NewFolder` | Class | [`collection_actions.dart:43`](../../lib/src/widgets/collections/collection_actions.dart#L43) | extends _Destination | Shared | its own file |  |
 | `NextEpisodeCard` | Widget | [`player_controls.dart:1467`](../../lib/src/widgets/player/player_controls.dart#L1467) | extends StatelessWidget | Shared | 1 lib file, 1 test file | Near the end of an episode: offers the next one, with a cancellable countdown when auto-play is enabled. |
@@ -632,13 +632,13 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_NicknameDialogState` | Widget state | [`conversation_options_screen.dart:286`](../../lib/src/screens/social/conversation_options_screen.dart#L286) | extends State<_NicknameDialog> | Shared | its own file |  |
 | `_NoConversation` | Widget | [`messages_split_view.dart:143`](../../lib/src/screens/social/messages_split_view.dart#L143) | extends StatelessWidget | Shared | its own file | The chat pane before a conversation is chosen. |
 | `NormalizedStreamSource` | Service type | [`stream_normalizer.dart:4`](../../lib/src/services/stream_normalizer.dart#L4) |  | Shared | its own file only |  |
+| `_Note` | Widget | [`profile_stats_screen.dart:447`](../../lib/src/screens/profile_stats_screen.dart#L447) | extends StatelessWidget | Shared | its own file |  |
+| `_Note` | Widget | [`plugin_details_screen.dart:599`](../../lib/src/screens/plugin_details_screen.dart#L599) | extends StatelessWidget | Shared | its own file | An inline warning note. |
 | `_Note` | Widget | [`universal_search_view.dart:533`](../../lib/src/screens/search/universal_search_view.dart#L533) | extends StatelessWidget | Shared | its own file |  |
 | `_Note` | Widget | [`subtitle_picker_sheet.dart:266`](../../lib/src/widgets/player/subtitle_picker_sheet.dart#L266) | extends StatelessWidget | Shared | its own file |  |
-| `_Note` | Widget | [`plugin_details_screen.dart:599`](../../lib/src/screens/plugin_details_screen.dart#L599) | extends StatelessWidget | Shared | its own file | An inline warning note. |
-| `_Note` | Widget | [`profile_stats_screen.dart:447`](../../lib/src/screens/profile_stats_screen.dart#L447) | extends StatelessWidget | Shared | its own file |  |
 | `_Note` | Widget | [`friends_screen.dart:969`](../../lib/src/screens/social/friends_screen.dart#L969) | extends StatelessWidget | Shared | its own file |  |
-| `_Notice` | Widget | [`sign_in_screen.dart:772`](../../lib/src/screens/sign_in_screen.dart#L772) | extends StatelessWidget | Shared | its own file |  |
 | `_Notice` | Widget | [`desktop_plugins_page.dart:521`](../../lib/src/desktop/desktop_plugins_page.dart#L521) | extends StatelessWidget | Windows | its own file |  |
+| `_Notice` | Widget | [`sign_in_screen.dart:772`](../../lib/src/screens/sign_in_screen.dart#L772) | extends StatelessWidget | Shared | its own file |  |
 | `NoticeCard` | Widget | [`notice_card.dart:12`](../../lib/src/widgets/notice_card.dart#L12) | extends StatelessWidget | Shared | 4 lib files, 1 test file | A card that tells the viewer what is missing here and, with `action`, how to fix it. |
 | `_NoticeCard` | Widget | [`plugins_screen.dart:794`](../../lib/src/screens/plugins_screen.dart#L794) | extends StatelessWidget | Shared | its own file |  |
 | `NotificationSettingsScreen` | Widget | [`notification_settings_screen.dart:19`](../../lib/src/screens/notification_settings_screen.dart#L19) | extends StatefulWidget | Shared | 3 lib files, 2 test files |  |
@@ -837,39 +837,39 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `PluginStatusChip` | Widget | [`plugin_transparency.dart:39`](../../lib/src/widgets/plugin_manager/plugin_transparency.dart#L39) | extends StatelessWidget | Shared | 2 lib files | Small icon + label chip; text stays `GlassTheme.textPrimary` so it is readable in every theme, the colour marks only the icon and outline. |
 | `_PluginsView` | Enum | [`desktop_plugins_page.dart:57`](../../lib/src/desktop/desktop_plugins_page.dart#L57) |  | Windows | its own file | What the Plugins page shows: what is installed, or the Community Library to add more. |
 | `PluginTrustBadge` | Widget | [`plugin_transparency.dart:18`](../../lib/src/widgets/plugin_manager/plugin_transparency.dart#L18) | extends StatelessWidget | Shared | 1 lib file | A compact source-trust chip. |
-| `_Poster` | Widget | [`supporter_theme_picker.dart:433`](../../lib/src/widgets/supporter_theme_picker.dart#L433) | extends StatelessWidget | Shared | its own file |  |
 | `_Poster` | Widget | [`desktop_details_screen.dart:1040`](../../lib/src/desktop/desktop_details_screen.dart#L1040) | extends StatelessWidget | Windows | its own file |  |
+| `_Poster` | Widget | [`supporter_theme_picker.dart:434`](../../lib/src/widgets/supporter_theme_picker.dart#L434) | extends StatelessWidget | Shared | its own file |  |
 | `_PosterCard` | Widget | [`friend_collection_screen.dart:249`](../../lib/src/screens/social/friend_collection_screen.dart#L249) | extends StatelessWidget | Shared | its own file |  |
 | `_PosterFallback` | Widget | [`party_widgets.dart:91`](../../lib/src/screens/watch_party/party_widgets.dart#L91) | extends StatelessWidget | Shared | its own file |  |
 | `PosterPlaceholder` | Widget | [`poster_image.dart:8`](../../lib/src/widgets/poster_image.dart#L8) | extends StatelessWidget | Shared | 6 lib files, 1 test file | The neutral tile behind a poster: a soft top-lit surface with a film glyph. |
 | `_PresetImage` | Widget | [`friends_privacy_screen.dart:449`](../../lib/src/screens/social/friends_privacy_screen.dart#L449) | extends StatelessWidget | Shared | its own file |  |
 | `_Pressable` | Widget | [`together_sections.dart:404`](../../lib/src/screens/social/together_sections.dart#L404) | extends StatelessWidget | Shared | its own file | A surface that does something when pressed. |
 | `_Preview` | Widget | [`avatar_frames_screen.dart:185`](../../lib/src/screens/avatar_frames_screen.dart#L185) | extends StatelessWidget | Shared | its own file | The person's own avatar in the frame being looked at, its name and what can be done with it. |
-| `_PreviewScreen` | Widget | [`supporter_theme_picker.dart:277`](../../lib/src/widgets/supporter_theme_picker.dart#L277) | extends StatelessWidget | Shared | its own file | A small Reelish screen in `theme`: the dock, search, chips, posters with progress, the primary and secondary buttons, and a floating surface. |
+| `_PreviewScreen` | Widget | [`supporter_theme_picker.dart:278`](../../lib/src/widgets/supporter_theme_picker.dart#L278) | extends StatelessWidget | Shared | its own file | A small Reelish screen in `theme`: the dock, search, chips, posters with progress, the primary and secondary buttons, and a floating surface. |
 | `_PrimaryButton` | Widget | [`sign_in_screen.dart:641`](../../lib/src/screens/sign_in_screen.dart#L641) | extends StatelessWidget | Shared | its own file |  |
 | `_PrivacyNote` | Widget | [`sign_in_screen.dart:671`](../../lib/src/screens/sign_in_screen.dart#L671) | extends StatelessWidget | Shared | its own file |  |
-| `_PrivacyNote` | Widget | [`messages_screen.dart:324`](../../lib/src/screens/social/messages_screen.dart#L324) | extends StatelessWidget | Shared | its own file |  |
+| `_PrivacyNote` | Widget | [`messages_screen.dart:326`](../../lib/src/screens/social/messages_screen.dart#L326) | extends StatelessWidget | Shared | its own file |  |
 | `_PrivacySection` | Widget | [`playback_settings_screen.dart:1733`](../../lib/src/screens/playback_settings_screen.dart#L1733) | extends StatelessWidget | Shared | its own file | PRIVACY: the opt-in usage statistics and crash reports. |
-| `ProfileActivity` | Class | [`profile_screen.dart:56`](../../lib/src/screens/profile_screen.dart#L56) |  | Shared | 1 test file | What the library holds, counted from this device's history and My list, as the library itself counts it: Watched is the watch history, In progress what Continue watching offers. |
+| `ProfileActivity` | Class | [`profile_screen.dart:57`](../../lib/src/screens/profile_screen.dart#L57) |  | Shared | 1 test file | What the library holds, counted from this device's history and My list, as the library itself counts it: Watched is the watch history, In progress what Continue watching offers. |
 | `ProfileAvatar` | Class | [`profile_controller.dart:55`](../../lib/src/account/profile_controller.dart#L55) |  | Shared | 5 lib files, 5 test files | What the avatar shows. |
 | `ProfileAvatarPicker` | Widget | [`profile_avatar_picker.dart:14`](../../lib/src/widgets/profile_avatar_picker.dart#L14) | extends StatelessWidget | Shared | 2 lib files, 1 test file | The avatar choices: the Trakt picture, the saved photo, the initial, and each preset. |
 | `ProfileAvatarView` | Widget | [`profile_avatar.dart:48`](../../lib/src/widgets/profile_avatar.dart#L48) | extends StatelessWidget | Shared | 5 lib files, 1 test file | Draws `avatar` at `size`. |
-| `ProfileBackdropCollection` | Enum | [`profile_styles.dart:16`](../../lib/src/theme/profile_styles.dart#L16) |  | Shared | 1 lib file, 1 test file | The shelf a background sits on. |
-| `ProfileBackdropStyle` | Theme | [`profile_styles.dart:92`](../../lib/src/theme/profile_styles.dart#L92) |  | Shared | 2 lib files, 1 test file | One profile card background. |
+| `ProfileBackdropCollection` | Enum | [`profile_styles.dart:17`](../../lib/src/theme/profile_styles.dart#L17) |  | Shared | 1 lib file, 1 test file | The shelf a background sits on. |
+| `ProfileBackdropStyle` | Theme | [`profile_styles.dart:70`](../../lib/src/theme/profile_styles.dart#L70) |  | Shared | 2 lib files, 1 test file | One profile card background. |
 | `_ProfileCard` | Widget | [`account_settings_screen.dart:402`](../../lib/src/screens/account_settings_screen.dart#L402) | extends StatelessWidget | Shared | its own file | Who is signed in: their avatar, display name (or Trakt username), the username beneath a chosen name, and where the sign-in lives. |
-| `ProfileCardBackdrop` | Widget | [`profile_card_backdrop.dart:19`](../../lib/src/widgets/profile_card_backdrop.dart#L19) | extends StatelessWidget | Shared | 2 lib files, 1 test file | `style` filling its box. |
-| `ProfileCardEffect` | Widget | [`profile_card_backdrop.dart:318`](../../lib/src/widgets/profile_card_backdrop.dart#L318) | extends StatefulWidget | Shared | 1 lib file, 2 test files | `effect` over the card, in `color`. |
-| `_ProfileCardEffectState` | Widget state | [`profile_card_backdrop.dart:337`](../../lib/src/widgets/profile_card_backdrop.dart#L337) | extends State<ProfileCardEffect>; with SingleTickerProviderStateMixin, WidgetsBindingObserver | Shared | its own file |  |
+| `ProfileCardBackdrop` | Widget | [`profile_card_backdrop.dart:20`](../../lib/src/widgets/profile_card_backdrop.dart#L20) | extends StatelessWidget | Shared | 2 lib files, 1 test file | `style` filling its box. |
+| `ProfileCardEffect` | Widget | [`profile_card_backdrop.dart:319`](../../lib/src/widgets/profile_card_backdrop.dart#L319) | extends StatefulWidget | Shared | 1 lib file, 2 test files | `effect` over the card, in `color`. |
+| `_ProfileCardEffectState` | Widget state | [`profile_card_backdrop.dart:338`](../../lib/src/widgets/profile_card_backdrop.dart#L338) | extends State<ProfileCardEffect>; with SingleTickerProviderStateMixin, WidgetsBindingObserver | Shared | its own file |  |
 | `ProfileController` | Notifier / controller | [`profile_controller.dart:80`](../../lib/src/account/profile_controller.dart#L80) | extends ChangeNotifier | Shared | 11 lib files, 12 test files |  |
-| `ProfileEffect` | Enum | [`profile_styles.dart:258`](../../lib/src/theme/profile_styles.dart#L258) |  | Shared | 3 lib files, 2 test files | A gentle animation on the card. |
-| `_ProfileName` | Widget | [`profile_screen.dart:1188`](../../lib/src/screens/profile_screen.dart#L1188) | extends StatelessWidget | Shared | its own file | The name, and close under it the account it signs in with, so the two read as one; then the account's identity capsules, Sovereign and Supporter, each of which opens the Supporters page. |
-| `ProfilePattern` | Enum | [`profile_styles.dart:59`](../../lib/src/theme/profile_styles.dart#L59) |  | Shared | 1 lib file, 1 test file | How a background is drawn. |
+| `ProfileEffect` | Enum | [`profile_styles.dart:236`](../../lib/src/theme/profile_styles.dart#L236) |  | Shared | 3 lib files, 2 test files | A gentle animation on the card. |
+| `_ProfileName` | Widget | [`profile_screen.dart:1189`](../../lib/src/screens/profile_screen.dart#L1189) | extends StatelessWidget | Shared | its own file | The name, and close under it the account it signs in with, so the two read as one; then the account's identity capsules, Sovereign and Supporter, each of which opens the Supporters page. |
+| `ProfilePattern` | Enum | [`profile_styles.dart:37`](../../lib/src/theme/profile_styles.dart#L37) |  | Shared | 1 lib file, 1 test file | How a background is drawn. |
 | `ProfilePhotoException` | Exception | [`profile_controller.dart:75`](../../lib/src/account/profile_controller.dart#L75) | implements Exception | Shared | 1 lib file, 1 test file | Thrown when a photo cannot be used; `message` is shown to the user. |
-| `ProfileScreen` | Widget | [`profile_screen.dart:91`](../../lib/src/screens/profile_screen.dart#L91) | extends StatefulWidget | Shared | 1 lib file, 7 test files |  |
-| `_ProfileScreenState` | Widget state | [`profile_screen.dart:141`](../../lib/src/screens/profile_screen.dart#L141) | extends State<ProfileScreen> | Shared | its own file |  |
+| `ProfileScreen` | Widget | [`profile_screen.dart:92`](../../lib/src/screens/profile_screen.dart#L92) | extends StatefulWidget | Shared | 1 lib file, 7 test files |  |
+| `_ProfileScreenState` | Widget state | [`profile_screen.dart:142`](../../lib/src/screens/profile_screen.dart#L142) | extends State<ProfileScreen> | Shared | its own file |  |
 | `ProfileStatsScreen` | Widget | [`profile_stats_screen.dart:17`](../../lib/src/screens/profile_stats_screen.dart#L17) | extends StatefulWidget | Shared | 1 lib file, 2 test files |  |
 | `_ProfileStatsScreenState` | Widget state | [`profile_stats_screen.dart:27`](../../lib/src/screens/profile_stats_screen.dart#L27) | extends State<ProfileStatsScreen> | Shared | its own file |  |
-| `ProfileStyle` | Theme | [`profile_styles.dart:280`](../../lib/src/theme/profile_styles.dart#L280) |  | Shared | 3 lib files, 1 test file | The card's look as chosen: a background (`ProfileBackdropStyle.id`), a colour (`AccentPalette.id`: a preset, or `custom:rrggbb`) and an effect. |
+| `ProfileStyle` | Theme | [`profile_styles.dart:258`](../../lib/src/theme/profile_styles.dart#L258) |  | Shared | 3 lib files, 1 test file | The card's look as chosen: a background (`ProfileBackdropStyle.id`), a colour (`AccentPalette.id`: a preset, or `custom:rrggbb`) and an effect. |
 | `ProfileStyleScreen` | Widget | [`profile_style_screen.dart:29`](../../lib/src/screens/profile_style_screen.dart#L29) | extends StatefulWidget | Shared | 1 lib file, 1 test file |  |
 | `_ProfileStyleScreenState` | Widget state | [`profile_style_screen.dart:50`](../../lib/src/screens/profile_style_screen.dart#L50) | extends State<ProfileStyleScreen> | Shared | its own file |  |
 | `ProgressPage` | Class | [`account_api.dart:756`](../../lib/src/account/account_api.dart#L756) |  | Shared | its own file only | One page of `GET /progress`: raw rows, checked by `ProgressSync`. |
@@ -882,8 +882,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `ProviderFetchBridge` | Service type | [`provider_fetch_bridge.dart:14`](../../lib/src/services/provider_fetch_bridge.dart#L14) |  | Shared | 1 lib file, 2 test files | Supplies provider scripts with fetch and XMLHttpRequest backed by Dart's HTTP client. |
 | `_ProviderFilter` | Enum | [`plugin_collection_screen.dart:27`](../../lib/src/screens/plugin_collection_screen.dart#L27) |  | Shared | its own file |  |
 | `_ProviderGrid` | Widget | [`desktop_plugins_page.dart:845`](../../lib/src/desktop/desktop_plugins_page.dart#L845) | extends StatelessWidget | Windows | its own file | Providers in one or two columns, as the card's width allows. |
-| `ProviderInstallerModal` | Widget | [`provider_installer_modal.dart:11`](../../lib/src/widgets/provider_installer_modal.dart#L11) | extends StatefulWidget | Shared | 4 lib files |  |
-| `_ProviderInstallerModalState` | Widget state | [`provider_installer_modal.dart:30`](../../lib/src/widgets/provider_installer_modal.dart#L30) | extends State<ProviderInstallerModal> | Shared | its own file |  |
+| `ProviderInstallerModal` | Widget | [`provider_installer_modal.dart:12`](../../lib/src/widgets/provider_installer_modal.dart#L12) | extends StatefulWidget | Shared | 4 lib files |  |
+| `_ProviderInstallerModalState` | Widget state | [`provider_installer_modal.dart:31`](../../lib/src/widgets/provider_installer_modal.dart#L31) | extends State<ProviderInstallerModal> | Shared | its own file |  |
 | `ProviderPlugin` | Model | [`provider_plugin.dart:7`](../../lib/src/models/provider_plugin.dart#L7) |  | Shared | 7 lib files, 5 test files | One provider (scraper) listed in an installed repository's manifest. |
 | `ProviderPluginService` | Notifier / controller | [`provider_plugin_service.dart:25`](../../lib/src/services/provider_plugin_service.dart#L25) | extends ChangeNotifier | Shared | 13 lib files, 8 test files |  |
 | `ProviderRepository` | Model | [`provider_plugin.dart:100`](../../lib/src/models/provider_plugin.dart#L100) |  | Shared | 6 lib files, 6 test files |  |
@@ -895,8 +895,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `ProviderScriptCache` | Service type | [`provider_script_cache.dart:9`](../../lib/src/services/provider_script_cache.dart#L9) |  | Shared | 1 lib file, 1 test file | In-memory cache of provider scripts for this app session. |
 | `ProviderSearchDialog` | Widget | [`provider_search_dialog.dart:8`](../../lib/src/widgets/provider_search_dialog.dart#L8) | extends StatelessWidget | Shared | 1 lib file | "Searching providers…" while a play request looks for a stream. |
 | `ProviderSources` | Class | [`playback_availability.dart:42`](../../lib/src/search/playback_availability.dart#L42) |  | Shared | its own file only | What one provider listed: how many sources and what it said about them. |
-| `_ProviderTile` | Widget | [`plugins_screen.dart:714`](../../lib/src/screens/plugins_screen.dart#L714) | extends StatelessWidget | Shared | its own file |  |
 | `_ProviderTile` | Widget | [`desktop_plugins_page.dart:875`](../../lib/src/desktop/desktop_plugins_page.dart#L875) | extends StatelessWidget | Windows | its own file |  |
+| `_ProviderTile` | Widget | [`plugins_screen.dart:714`](../../lib/src/screens/plugins_screen.dart#L714) | extends StatelessWidget | Shared | its own file |  |
 | `_PublicNameDialog` | Widget | [`supporters_screen.dart:693`](../../lib/src/screens/supporters_screen.dart#L693) | extends StatefulWidget | Shared | its own file |  |
 | `_PublicNameDialogState` | Widget state | [`supporters_screen.dart:702`](../../lib/src/screens/supporters_screen.dart#L702) | extends State<_PublicNameDialog> | Shared | its own file |  |
 | `PublicSupporter` | Typedef | [`supporter_controller.dart:137`](../../lib/src/account/supporter_controller.dart#L137) | = ( | Shared | 1 lib file | A name on the public list, with the month its supporter joined. |
@@ -913,8 +913,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | Type | Role | Declared in | Relations | Platform | Named in | Summary |
 |---|---|---|---|---|---|---|
 | `_RailContents` | Widget | [`desktop_shell.dart:372`](../../lib/src/desktop/desktop_shell.dart#L372) | extends StatelessWidget | Windows | its own file |  |
-| `_RailItem` | Widget | [`desktop_settings_page.dart:267`](../../lib/src/desktop/desktop_settings_page.dart#L267) | extends StatefulWidget | Windows | its own file | A category in the rail; Enter or a click shows it. |
 | `_RailItem` | Widget | [`tv_home_shell.dart:351`](../../lib/src/screens/tv/tv_home_shell.dart#L351) | extends StatefulWidget | Android TV | its own file |  |
+| `_RailItem` | Widget | [`desktop_settings_page.dart:267`](../../lib/src/desktop/desktop_settings_page.dart#L267) | extends StatefulWidget | Windows | its own file | A category in the rail; Enter or a click shows it. |
 | `_RailItemState` | Widget state | [`desktop_settings_page.dart:284`](../../lib/src/desktop/desktop_settings_page.dart#L284) | extends State<_RailItem> | Windows | its own file |  |
 | `_RailItemState` | Widget state | [`tv_home_shell.dart:372`](../../lib/src/screens/tv/tv_home_shell.dart#L372) | extends State<_RailItem> | Android TV | its own file |  |
 | `_RailTitle` | Widget | [`desktop_settings_page.dart:213`](../../lib/src/desktop/desktop_settings_page.dart#L213) | extends StatelessWidget | Windows | its own file |  |
@@ -938,7 +938,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `ReelishDevice` | Enum | [`plugin_compatibility.dart:9`](../../lib/src/services/plugin_compatibility.dart#L9) |  | Shared | 5 lib files, 1 test file | The interface Reelish runs as. |
 | `ReelishGlassCard` | Widget | [`liquid_glass.dart:481`](../../lib/src/widgets/liquid_glass.dart#L481) | extends StatefulWidget | Shared | 1 lib file, 1 test file | Tappable `LiquidGlass` that presses in like a physical pane: it scales down slightly, dims its highlights and settles its shadow, then springs back on release. |
 | `_ReelishGlassCardState` | Widget state | [`liquid_glass.dart:519`](../../lib/src/widgets/liquid_glass.dart#L519) | extends State<ReelishGlassCard> | Shared | its own file |  |
-| `ReelishIcons` | Theme | [`reelish_icons.dart:7`](../../lib/src/theme/reelish_icons.dart#L7) |  | Shared | 115 lib files, 14 test files | Reelish's own icons, as a font compiled from `assets/icons/svg`. |
+| `ReelishIcons` | Theme | [`reelish_icons.dart:7`](../../lib/src/theme/reelish_icons.dart#L7) |  | Shared | 116 lib files, 15 test files | Reelish's own icons, as a font compiled from `assets/icons/svg`. |
 | `ReelishIdentity` | Widget | [`app_information_screens.dart:17`](../../lib/src/screens/app_information_screens.dart#L17) | extends StatelessWidget | Shared | its own file only | The Reelish name, icon and tagline, used where the app identifies itself. |
 | `ReelishLayoutMode` | Enum | [`device_capabilities.dart:153`](../../lib/src/platform/device_capabilities.dart#L153) |  | Shared | 1 test file | The interface family Reelish shows. |
 | `ReelishMark` | Widget | [`brand_logo.dart:201`](../../lib/src/widgets/brand_logo.dart#L201) | extends StatelessWidget | Shared | 3 lib files, 2 test files | The Reelish mark at `height`, without its canvas's transparent margins. |
@@ -973,7 +973,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_RepositoryCardState` | Widget state | [`desktop_plugins_page.dart:637`](../../lib/src/desktop/desktop_plugins_page.dart#L637) | extends State<_RepositoryCard> | Windows | its own file |  |
 | `_RepositoryCardState` | Widget state | [`plugins_screen.dart:544`](../../lib/src/screens/plugins_screen.dart#L544) | extends State<_RepositoryCard> | Shared | its own file |  |
 | `_RepositoryError` | Widget | [`plugins_screen.dart:874`](../../lib/src/screens/plugins_screen.dart#L874) | extends StatelessWidget | Shared | its own file | A repository that did not load (`onRetry` and `onRemove`), provider code waiting for approval (`onApprove`) or a provider lookup error (`onDismiss`). |
-| `_ResumeOverlay` | Widget | [`desktop_widgets.dart:534`](../../lib/src/desktop/desktop_widgets.dart#L534) | extends StatelessWidget | Windows | its own file | The name, where you are and a play glyph, drawn on a landscape card's backdrop. |
+| `_ResumeOverlay` | Widget | [`desktop_widgets.dart:538`](../../lib/src/desktop/desktop_widgets.dart#L538) | extends StatelessWidget | Windows | its own file | The name, where you are and a play glyph, drawn on a landscape card's backdrop. |
 | `ResumeSummary` | Model | [`resume_summary.dart:6`](../../lib/src/models/resume_summary.dart#L6) |  | Shared | 7 lib files, 5 test files | What a Continue Watching card shows for a watch-history entry: real progress, never an estimate. |
 | `_Retry` | Widget | [`sign_in_screen.dart:739`](../../lib/src/screens/sign_in_screen.dart#L739) | extends StatelessWidget | Shared | its own file |  |
 | `_Reveal` | Class | [`spotlight_motion.dart:266`](../../lib/src/spotlight/spotlight_motion.dart#L266) | extends SpotlightMotionStyle | Shared | its own file |  |
@@ -1037,30 +1037,30 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `SharedCollection` | Class | [`friends_controller.dart:82`](../../lib/src/social/friends_controller.dart#L82) |  | Shared | 2 lib files, 1 test file | A collection a friend shares, as their page lists it. |
 | `SharedCollectionPage` | Typedef | [`friends_controller.dart:195`](../../lib/src/social/friends_controller.dart#L195) | = ( | Shared | its own file only | One page of a shared collection; `collection` only on the first. |
 | `SharedCollectionTile` | Widget | [`friend_collection_screen.dart:22`](../../lib/src/screens/social/friend_collection_screen.dart#L22) | extends StatelessWidget | Shared | 1 lib file | A shared collection on a friend's page: its cover, name and size. |
-| `_ShareDialog` | Widget | [`share_sheet.dart:64`](../../lib/src/connect/share_sheet.dart#L64) | extends StatefulWidget | Shared | its own file |  |
-| `_ShareDialog` | Widget | [`share_dialog.dart:56`](../../lib/src/widgets/social/share_dialog.dart#L56) | extends StatefulWidget | Shared | its own file |  |
-| `_ShareDialogState` | Widget state | [`share_dialog.dart:71`](../../lib/src/widgets/social/share_dialog.dart#L71) | extends State<_ShareDialog> | Shared | its own file |  |
-| `_ShareDialogState` | Widget state | [`share_sheet.dart:88`](../../lib/src/connect/share_sheet.dart#L88) | extends State<_ShareDialog> | Shared | its own file | The share dialog, top to bottom: a header (title, the one line about what the link does, close), the code as the centrepiece, one line on scanning, the link as a field, the secondary actions as one row of quiet tiles, and the one primary action full width. |
+| `_ShareDialog` | Widget | [`share_sheet.dart:65`](../../lib/src/connect/share_sheet.dart#L65) | extends StatefulWidget | Shared | its own file |  |
+| `_ShareDialog` | Widget | [`share_dialog.dart:57`](../../lib/src/widgets/social/share_dialog.dart#L57) | extends StatefulWidget | Shared | its own file |  |
+| `_ShareDialogState` | Widget state | [`share_dialog.dart:72`](../../lib/src/widgets/social/share_dialog.dart#L72) | extends State<_ShareDialog> | Shared | its own file |  |
+| `_ShareDialogState` | Widget state | [`share_sheet.dart:89`](../../lib/src/connect/share_sheet.dart#L89) | extends State<_ShareDialog> | Shared | its own file | The share dialog, top to bottom: a header (title, the one line about what the link does, close), the code as the centrepiece, one line on scanning, the link as a field, the secondary actions as one row of quiet tiles, and the one primary action full width. |
 | `ShareResult` | Typedef | [`recommendations_controller.dart:127`](../../lib/src/social/recommendations_controller.dart#L127) | = ( | Shared | 1 lib file | What a send did: who got it, and who it could not go to. |
 | `ShareService` | Class | [`share_service.dart:18`](../../lib/src/connect/share_service.dart#L18) |  | Shared | 1 lib file, 1 test file |  |
-| `ShareSheet` | Class | [`share_sheet.dart:19`](../../lib/src/connect/share_sheet.dart#L19) |  | Shared | 5 lib files, 1 test file |  |
+| `ShareSheet` | Class | [`share_sheet.dart:20`](../../lib/src/connect/share_sheet.dart#L20) |  | Shared | 5 lib files, 1 test file |  |
 | `_ShareSheet` | Widget | [`wrapped_screen.dart:1281`](../../lib/src/wrapped/wrapped_screen.dart#L1281) | extends StatefulWidget | Shared | its own file |  |
 | `_ShareSheetState` | Widget state | [`wrapped_screen.dart:1298`](../../lib/src/wrapped/wrapped_screen.dart#L1298) | extends State<_ShareSheet> | Shared | its own file |  |
 | `ShareTarget` | Class | [`share_target.dart:16`](../../lib/src/connect/share_target.dart#L16) |  | Shared | 3 lib files, 1 test file | Something shared as a link and a QR code. |
-| `_SheenPainter` | Painter | [`avatar_frame.dart:918`](../../lib/src/widgets/avatar_frame.dart#L918) | extends CustomPainter | Shared | its own file | The Sovereign sheen, over the laurel and crown: once a cycle a band of pale light crosses the metal from the upper left, where the Sovereign Crest is lit from, and a sparkle flares on the crown's tallest pearl as it passes. |
-| `_Sheet` | Widget | [`profile_screen.dart:653`](../../lib/src/screens/profile_screen.dart#L653) | extends StatelessWidget | Shared | its own file | A bottom sheet's surface, as the app's other sheets draw it. |
+| `_SheenPainter` | Painter | [`avatar_frame.dart:909`](../../lib/src/widgets/avatar_frame.dart#L909) | extends CustomPainter | Shared | its own file | The Sovereign sheen, over the laurel and crown: once a cycle a band of pale light crosses the metal from the upper left, where the Sovereign Crest is lit from, and a sparkle flares on the crown's tallest pearl as it passes. |
+| `_Sheet` | Widget | [`profile_screen.dart:654`](../../lib/src/screens/profile_screen.dart#L654) | extends StatelessWidget | Shared | its own file | A bottom sheet's surface, as the app's other sheets draw it. |
 | `_Sheet` | Widget | [`recommendation_feedback_sheet.dart:52`](../../lib/src/widgets/recommendation_feedback_sheet.dart#L52) | extends StatelessWidget | Shared | its own file |  |
 | `_ShownDetails` | Widget | [`desktop_hero.dart:1149`](../../lib/src/desktop/desktop_hero.dart#L1149) | extends StatelessWidget | Windows | its own file | The shown card's foot: its name, a details line (rating, year, type and genres, whichever are known) and a round play button. |
 | `_Sidebar` | Widget | [`desktop_shell.dart:204`](../../lib/src/desktop/desktop_shell.dart#L204) | extends StatefulWidget | Windows | its own file | The rail. |
 | `_SidebarItem` | Widget | [`desktop_shell.dart:520`](../../lib/src/desktop/desktop_shell.dart#L520) | extends StatefulWidget | Windows | its own file |  |
 | `_SidebarItemState` | Widget state | [`desktop_shell.dart:550`](../../lib/src/desktop/desktop_shell.dart#L550) | extends State<_SidebarItem> | Windows | its own file |  |
 | `_SidebarState` | Widget state | [`desktop_shell.dart:234`](../../lib/src/desktop/desktop_shell.dart#L234) | extends State<_Sidebar> | Windows | its own file |  |
-| `_SignedOut` | Widget | [`profile_screen.dart:1626`](../../lib/src/screens/profile_screen.dart#L1626) | extends StatelessWidget | Shared | its own file | Only seen for a moment: the sign-in screen replaces the app when no one is signed in. |
+| `_SignedOut` | Widget | [`profile_screen.dart:1627`](../../lib/src/screens/profile_screen.dart#L1627) | extends StatelessWidget | Shared | its own file | Only seen for a moment: the sign-in screen replaces the app when no one is signed in. |
 | `SignInMethod` | Enum | [`account_controller.dart:234`](../../lib/src/account/account_controller.dart#L234) |  | Shared | 1 lib file, 1 test file | How the user approves Reelish on Trakt. |
 | `_SignInProgress` | Widget | [`sign_in_screen.dart:313`](../../lib/src/screens/sign_in_screen.dart#L313) | extends StatelessWidget | Shared | its own file |  |
 | `SignInScreen` | Widget | [`sign_in_screen.dart:80`](../../lib/src/screens/sign_in_screen.dart#L80) | extends StatefulWidget | Shared | 1 test file |  |
 | `_SignInScreenState` | Widget state | [`sign_in_screen.dart:89`](../../lib/src/screens/sign_in_screen.dart#L89) | extends State<SignInScreen> | Shared | its own file |  |
-| `_SignOutTile` | Widget | [`profile_screen.dart:1580`](../../lib/src/screens/profile_screen.dart#L1580) | extends StatelessWidget | Shared | its own file | Sign out, in the danger colour; it asks first. |
+| `_SignOutTile` | Widget | [`profile_screen.dart:1581`](../../lib/src/screens/profile_screen.dart#L1581) | extends StatelessWidget | Shared | its own file | Sign out, in the danger colour; it asks first. |
 | `_SkeletonCard` | Widget | [`desktop_top_ten.dart:491`](../../lib/src/desktop/desktop_top_ten.dart#L491) | extends StatelessWidget | Windows | its own file |  |
 | `SkipKind` | Enum | [`skip_segments.dart:8`](../../lib/src/intro_skip/skip_segments.dart#L8) |  | Shared | 3 lib files, 2 test files | Which part of an episode a segment covers. |
 | `SkipMode` | Enum | [`skip_planner.dart:9`](../../lib/src/intro_skip/skip_planner.dart#L9) |  | Shared | 2 lib files, 2 test files | What the viewer chose for a kind of segment (Settings > Playback). |
@@ -1094,8 +1094,8 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `SourcePreparer` | Service type | [`source_preparer.dart:6`](../../lib/src/services/source_preparer.dart#L6) |  | Shared | 1 lib file, 2 test files |  |
 | `SourceQuality` | Service type | [`source_quality.dart:7`](../../lib/src/services/source_quality.dart#L7) |  | Shared | 2 lib files, 1 test file |  |
 | `SourceResolution` | Service type | [`playback_metrics.dart:10`](../../lib/src/services/playback_metrics.dart#L10) |  | Shared | 3 lib files, 1 test file | How a session's first source was found, measured by Home before the player opened. |
-| `SovereignColors` | Theme | [`profile_styles.dart:37`](../../lib/src/theme/profile_styles.dart#L37) |  | Shared | 3 lib files | Sovereign Edition's Golden Wine: deep wine under champagne gold. |
-| `SovereignEditionMark` | Widget | [`sovereign_laurel.dart:130`](../../lib/src/widgets/sovereign_laurel.dart#L130) | extends StatelessWidget | Shared | 1 lib file, 1 test file | "Sovereign Edition" between two laurel sprigs, in champagne gold: the card's designation, set above the name. |
+| `SovereignColors` | Theme | [`sovereign_colors.dart:12`](../../lib/src/theme/sovereign_colors.dart#L12) |  | Shared | 10 lib files, 2 test files | Garnet lacquer and pale platinum on near-black wine. |
+| `SovereignEditionMark` | Widget | [`sovereign_laurel.dart:130`](../../lib/src/widgets/sovereign_laurel.dart#L130) | extends StatelessWidget | Shared | 1 lib file, 1 test file | "Sovereign Edition" between two laurel sprigs, in platinum: the card's designation, set above the name. |
 | `_SpeedMeter` | Service type | [`windows_update_controller.dart:430`](../../lib/src/services/windows_update_controller.dart#L430) |  | Windows | its own file | Download speed averaged over the last few seconds. |
 | `_Spinner` | Widget | [`desktop_provider_search.dart:219`](../../lib/src/desktop/desktop_provider_search.dart#L219) | extends StatelessWidget | Windows | its own file | A coral ring turning around a search glyph, on a faint track. |
 | `_Spinner` | Widget | [`friends_screen.dart:984`](../../lib/src/screens/social/friends_screen.dart#L984) | extends StatelessWidget | Shared | its own file |  |
@@ -1131,12 +1131,12 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_StartupProgress` | Widget | [`splash_screen.dart:278`](../../lib/src/screens/splash_screen.dart#L278) | extends StatelessWidget | Shared | its own file |  |
 | `_StartupScreen` | Widget | [`main.dart:151`](../../lib/main.dart#L151) | extends StatefulWidget | Shared | its own file |  |
 | `_StartupScreenState` | Widget state | [`main.dart:160`](../../lib/main.dart#L160) | extends State<_StartupScreen> | Shared | its own file |  |
-| `_Stat` | Widget | [`profile_screen.dart:1477`](../../lib/src/screens/profile_screen.dart#L1477) | extends StatefulWidget | Shared | its own file | One count: the number in the card's light over its name. |
+| `_Stat` | Widget | [`profile_screen.dart:1478`](../../lib/src/screens/profile_screen.dart#L1478) | extends StatefulWidget | Shared | its own file | One count: the number in the card's light over its name. |
 | `_Stat` | Widget | [`desktop_plugins_page.dart:350`](../../lib/src/desktop/desktop_plugins_page.dart#L350) | extends StatelessWidget | Windows | its own file |  |
 | `_State` | Enum | [`skip_planner.dart:44`](../../lib/src/intro_skip/skip_planner.dart#L44) |  | Shared | its own file |  |
 | `_State` | Class | [`discovery_preferences_sync.dart:146`](../../lib/src/account/discovery_preferences_sync.dart#L146) |  | Shared | its own file |  |
 | `_Stats` | Widget | [`profile_stats_screen.dart:88`](../../lib/src/screens/profile_stats_screen.dart#L88) | extends StatelessWidget | Shared | its own file |  |
-| `_StatState` | Widget state | [`profile_screen.dart:1502`](../../lib/src/screens/profile_screen.dart#L1502) | extends State<_Stat> | Shared | its own file |  |
+| `_StatState` | Widget state | [`profile_screen.dart:1503`](../../lib/src/screens/profile_screen.dart#L1503) | extends State<_Stat> | Shared | its own file |  |
 | `_Status` | Widget | [`sign_in_screen.dart:706`](../../lib/src/screens/sign_in_screen.dart#L706) | extends StatelessWidget | Shared | its own file |  |
 | `_StatusBarScrim` | Widget | [`media_details_screen.dart:925`](../../lib/src/screens/media_details_screen.dart#L925) | extends StatelessWidget | Shared | its own file | Shades the status bar once content scrolls beneath it, so the clock and icons never sit on top of text. |
 | `_Step` | Widget | [`sign_in_screen.dart:526`](../../lib/src/screens/sign_in_screen.dart#L526) | extends StatelessWidget | Shared | its own file |  |
@@ -1178,9 +1178,9 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `SupportConfig` | Class | [`support_service.dart:17`](../../lib/src/support/support_service.dart#L17) |  | Shared | 2 lib files, 1 test file | Contact details: Reelish's official support address and project page. |
 | `SupportDiagnostics` | Class | [`support_service.dart:75`](../../lib/src/support/support_service.dart#L75) |  | Shared | 1 lib file, 1 test file | What a report says about the app and device: version, build, operating system, interface, language and time. |
 | `SupporterAvatarRing` | Widget | [`supporter_themes.dart:583`](../../lib/src/theme/supporter_themes.dart#L583) | extends StatelessWidget | Shared | 2 lib files, 1 test file | The avatar's frame in a theme: a ring of its lights with a soft glow. |
-| `SupporterBadge` | Widget | [`account_badges.dart:227`](../../lib/src/widgets/account_badges.dart#L227) | extends StatelessWidget | Shared | 2 lib files, 3 test files | One badge for everyone who supports Reelish. |
+| `SupporterBadge` | Widget | [`account_badges.dart:234`](../../lib/src/widgets/account_badges.dart#L234) | extends StatelessWidget | Shared | 2 lib files, 3 test files | One badge for everyone who supports Reelish. |
 | `SupporterController` | Notifier / controller | [`supporter_controller.dart:139`](../../lib/src/account/supporter_controller.dart#L139) | extends ChangeNotifier | Shared | 12 lib files, 10 test files |  |
-| `SupporterEmblem` | Widget | [`account_badges.dart:210`](../../lib/src/widgets/account_badges.dart#L210) | extends StatelessWidget | Shared | 4 lib files, 1 test file | The Supporter emblem, in warm gold. |
+| `SupporterEmblem` | Widget | [`account_badges.dart:217`](../../lib/src/widgets/account_badges.dart#L217) | extends StatelessWidget | Shared | 4 lib files, 1 test file | The Supporter emblem, in warm gold. |
 | `_SupporterIconSheet` | Widget | [`app_icon_settings_screen.dart:484`](../../lib/src/screens/app_icon_settings_screen.dart#L484) | extends StatelessWidget | Shared | its own file | What a supporter icon is, for someone who is not a supporter yet. |
 | `SupporterPerk` | Enum | [`supporter_controller.dart:29`](../../lib/src/account/supporter_controller.dart#L29) |  | Shared | 10 lib files, 1 test file | Every supporter perk. |
 | `_SupportersList` | Widget | [`supporters_screen.dart:633`](../../lib/src/screens/supporters_screen.dart#L633) | extends StatelessWidget | Shared | its own file | The people who chose to be shown. |
@@ -1188,9 +1188,9 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_SupportersScreenState` | Widget state | [`supporters_screen.dart:34`](../../lib/src/screens/supporters_screen.dart#L34) | extends State<SupportersScreen>; with WidgetsBindingObserver | Shared | its own file |  |
 | `SupporterState` | Enum | [`supporter_controller.dart:15`](../../lib/src/account/supporter_controller.dart#L15) |  | Shared | 1 lib file, 2 test files |  |
 | `SupporterStatus` | Class | [`supporter_controller.dart:68`](../../lib/src/account/supporter_controller.dart#L68) |  | Shared | 1 lib file, 2 test files | The account's status, as the server reported it. |
-| `SupporterTheme` | Theme | [`supporter_themes.dart:23`](../../lib/src/theme/supporter_themes.dart#L23) |  | Shared | 5 lib files, 7 test files |  |
+| `SupporterTheme` | Theme | [`supporter_themes.dart:24`](../../lib/src/theme/supporter_themes.dart#L24) |  | Shared | 5 lib files, 7 test files |  |
 | `SupporterThemeBackdrop` | Widget | [`supporter_themes.dart:361`](../../lib/src/theme/supporter_themes.dart#L361) | extends StatelessWidget | Shared | 1 lib file, 2 test files | A theme's backdrop: its two lights over the tinted base, and its ornament. |
-| `SupporterThemePicker` | Widget | [`supporter_theme_picker.dart:20`](../../lib/src/widgets/supporter_theme_picker.dart#L20) | extends StatelessWidget | Shared | 1 lib file, 1 test file |  |
+| `SupporterThemePicker` | Widget | [`supporter_theme_picker.dart:21`](../../lib/src/widgets/supporter_theme_picker.dart#L21) | extends StatelessWidget | Shared | 1 lib file, 1 test file |  |
 | `_SupportFromPhone` | Widget | [`supporters_screen.dart:358`](../../lib/src/screens/supporters_screen.dart#L358) | extends StatelessWidget | Shared | its own file | Most TVs have no browser, so a TV gives what to do on a phone or computer instead of a button that cannot work. |
 | `SupportReport` | Class | [`support_service.dart:127`](../../lib/src/support/support_service.dart#L127) |  | Shared | 1 lib file, 1 test file | One report as the viewer filled it in. |
 | `SupportService` | Class | [`support_service.dart:187`](../../lib/src/support/support_service.dart#L187) |  | Shared | 1 lib file, 1 test file | Sends reports to the Reelish API with the signed-in session. |
@@ -1216,11 +1216,11 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `TasteSeed` | Class | [`taste_profile.dart:88`](../../lib/src/discovery/taste_profile.dart#L88) |  | Shared | 1 lib file | A title recommendations are built from. |
 | `_TextDialog` | Widget | [`friends_privacy_screen.dart:543`](../../lib/src/screens/social/friends_privacy_screen.dart#L543) | extends StatefulWidget | Shared | its own file | Text entry for phone and Windows: `check` runs first, then `save`; an error from either shows under the field and the dialog stays open. |
 | `_TextDialogState` | Widget state | [`friends_privacy_screen.dart:568`](../../lib/src/screens/social/friends_privacy_screen.dart#L568) | extends State<_TextDialog> | Shared | its own file |  |
-| `_ThemeCard` | Widget | [`supporter_theme_picker.dart:548`](../../lib/src/widgets/supporter_theme_picker.dart#L548) | extends StatelessWidget | Shared | its own file | One card in the collection: a small page in the theme's own colours. |
-| `ThemeCollection` | Enum | [`supporter_themes.dart:20`](../../lib/src/theme/supporter_themes.dart#L20) |  | Shared | 4 lib files, 1 test file | Who a theme belongs to: everyone (Reelish's own looks), the supporter perks, or the Founder's own. |
-| `ThemeOrnament` | Enum | [`supporter_themes.dart:16`](../../lib/src/theme/supporter_themes.dart#L16) |  | Shared | its own file only | The ornament a theme adds to its backdrop, drawn once and cheaply. |
-| `ThemePreview` | Widget | [`supporter_theme_picker.dart:159`](../../lib/src/widgets/supporter_theme_picker.dart#L159) | extends StatelessWidget | Shared | 1 test file | The preview dialog: the theme's name and story, a small Reelish screen in the theme, and the way to apply it (or, without the perk, to learn about it). |
-| `ThemePreviewResult` | Enum | [`supporter_theme_picker.dart:133`](../../lib/src/widgets/supporter_theme_picker.dart#L133) |  | Shared | its own file only | What the person chose in a theme preview. |
+| `_ThemeCard` | Widget | [`supporter_theme_picker.dart:549`](../../lib/src/widgets/supporter_theme_picker.dart#L549) | extends StatelessWidget | Shared | its own file | One card in the collection: a small page in the theme's own colours. |
+| `ThemeCollection` | Enum | [`supporter_themes.dart:21`](../../lib/src/theme/supporter_themes.dart#L21) |  | Shared | 4 lib files, 1 test file | Who a theme belongs to: everyone (Reelish's own looks), the supporter perks, or the Founder's own. |
+| `ThemeOrnament` | Enum | [`supporter_themes.dart:17`](../../lib/src/theme/supporter_themes.dart#L17) |  | Shared | its own file only | The ornament a theme adds to its backdrop, drawn once and cheaply. |
+| `ThemePreview` | Widget | [`supporter_theme_picker.dart:160`](../../lib/src/widgets/supporter_theme_picker.dart#L160) | extends StatelessWidget | Shared | 1 test file | The preview dialog: the theme's name and story, a small Reelish screen in the theme, and the way to apply it (or, without the perk, to learn about it). |
+| `ThemePreviewResult` | Enum | [`supporter_theme_picker.dart:134`](../../lib/src/widgets/supporter_theme_picker.dart#L134) |  | Shared | its own file only | What the person chose in a theme preview. |
 | `ThemeSurfaces` | Theme | [`theme_tokens.dart:8`](../../lib/src/theme/theme_tokens.dart#L8) |  | Shared | 5 lib files, 4 test files |  |
 | `_Thumbnail` | Widget | [`episode_panel.dart:756`](../../lib/src/widgets/player/episode_panel.dart#L756) | extends StatelessWidget | Shared | its own file | 16:9 episode still with progress along its bottom edge. |
 | `_Tile` | Widget | [`profile_stats_screen.dart:222`](../../lib/src/screens/profile_stats_screen.dart#L222) | extends StatelessWidget | Shared | its own file |  |
@@ -1274,7 +1274,7 @@ Every class, enum, mixin, extension and typedef in `lib/`, A–Z (case-insensiti
 | `_TrailingProgress` | Widget | [`tv_browse.dart:616`](../../lib/src/screens/tv/tv_browse.dart#L616) | extends StatelessWidget | Android TV | its own file |  |
 | `_TrailingRetry` | Widget | [`tv_browse.dart:634`](../../lib/src/screens/tv/tv_browse.dart#L634) | extends StatelessWidget | Android TV | its own file |  |
 | `_TraktAttributionBlock` | Widget | [`credits_screen.dart:244`](../../lib/src/screens/credits_screen.dart#L244) | extends StatelessWidget | Shared | its own file | TMDB's logo, required notice and a description of what TMDB supplies. |
-| `_TraktBadge` | Widget | [`profile_screen.dart:1273`](../../lib/src/screens/profile_screen.dart#L1273) | extends StatelessWidget | Shared | its own file | The account behind the profile, as a quiet line: signed in with Trakt. |
+| `_TraktBadge` | Widget | [`profile_screen.dart:1274`](../../lib/src/screens/profile_screen.dart#L1274) | extends StatelessWidget | Shared | its own file | The account behind the profile, as a quiet line: signed in with Trakt. |
 | `TroubleshootingArticle` | Class | [`help_content.dart:43`](../../lib/src/support/help_content.dart#L43) |  | Shared | 1 lib file | A problem, why it happens, and what to try, ending in a report. |
 | `TroubleshootingArticleScreen` | Widget | [`help_support_screen.dart:383`](../../lib/src/screens/help_support_screen.dart#L383) | extends StatelessWidget | Shared | its own file only |  |
 | `TroubleshootingScreen` | Widget | [`help_support_screen.dart:351`](../../lib/src/screens/help_support_screen.dart#L351) | extends StatelessWidget | Shared | 1 test file |  |

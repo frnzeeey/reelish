@@ -16,16 +16,7 @@ import 'package:flutter/material.dart';
 
 import '../account/avatar_frames.dart';
 import '../theme/avatar_frames.dart';
-
-/// The Sovereign frame's colours: the Sovereign Crest's metal over a
-/// midnight-violet undertone.
-abstract final class FounderRingColors {
-  static const platinum = Color(0xFFF3DCA7);
-  static const champagne = Color(0xFFD6B779);
-  static const bronze = Color(0xFFB08D50);
-  static const violet = Color(0xFFA78BFA);
-  static const obsidian = Color(0xFF120F20);
-}
+import '../theme/sovereign_colors.dart';
 
 /// Frames [child], an avatar [size] across, in [style]. Adds [paddingFor] on
 /// every side; glows and ornaments paint beyond that without taking room.
@@ -293,9 +284,9 @@ class _BackPainter extends CustomPainter {
   void paint(Canvas canvas, Size box) {
     final (:center, :radius) = _circle(box, size, weight);
     final founder = style.ornament == FrameOrnament.laurel;
-    // A soft undertone beneath the ring: violet for the Founder, otherwise
+    // A soft undertone beneath the ring: garnet for the Founder, otherwise
     // the frame's own colour.
-    final glow = founder ? FounderRingColors.violet : style.rim;
+    final glow = founder ? SovereignColors.garnetDeep : style.rim;
     final under = radius * 1.32;
     final underCenter = center + Offset(0, radius * .1);
     canvas.drawCircle(
@@ -499,20 +490,20 @@ class _LightPainter extends CustomPainter {
           _stroke(weight)..shader = _ringShader(style, rect, t),
         );
       case FrameMotion.sheen:
-        // The violet undertone behind the laurel, breathing once a cycle,
-        // the same violet that is painted still beneath the ring.
+        // The garnet undertone behind the laurel, breathing once a cycle,
+        // the same garnet that is painted still beneath the ring.
         final breath = .5 - .5 * math.cos(2 * math.pi * t);
         final outer = radius + (size * .14).clamp(5.0, 18.0);
-        const violet = FounderRingColors.violet;
+        const undertone = SovereignColors.garnetDeep;
         canvas.drawCircle(
           center,
           outer,
           Paint()
             ..shader = RadialGradient(
               colors: [
-                violet.withValues(alpha: 0),
-                violet.withValues(alpha: .06 + .12 * breath),
-                violet.withValues(alpha: 0),
+                undertone.withValues(alpha: 0),
+                undertone.withValues(alpha: .06 + .12 * breath),
+                undertone.withValues(alpha: 0),
               ],
               stops: [(radius - weight) / outer, radius / outer, 1],
             ).createShader(Rect.fromCircle(center: center, radius: outer)),
@@ -696,7 +687,7 @@ typedef _LaurelShape = ({
   Rect bounds,
 });
 
-/// The Founder's frame, Sovereign, around the ring: two champagne laurel
+/// The Founder's frame, Sovereign, around the ring: two platinum laurel
 /// branches rising from the bottom, either side, toward the crown set on top
 /// of the ring, the Founder Collection's crown
 /// (tool/branding/sovereign_shared.mjs). The gap where the branches meet at
@@ -829,10 +820,10 @@ class _LaurelPainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          FounderRingColors.platinum,
-          FounderRingColors.champagne,
-          FounderRingColors.bronze,
-          FounderRingColors.champagne,
+          SovereignColors.platinumLight,
+          SovereignColors.platinum,
+          SovereignColors.platinumShade,
+          SovereignColors.platinum,
         ],
         stops: [0, .4, .7, 1],
       ).createShader(laurel.bounds);
@@ -860,15 +851,15 @@ class _LaurelPainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            FounderRingColors.platinum,
-            FounderRingColors.champagne,
-            FounderRingColors.bronze,
+            SovereignColors.platinumLight,
+            SovereignColors.platinum,
+            SovereignColors.platinumShade,
           ],
         ).createShader(crownRect),
     );
     final jewel = Paint()
       ..isAntiAlias = true
-      ..color = FounderRingColors.obsidian;
+      ..color = SovereignColors.background;
     for (final x in _jewels) {
       canvas.drawCircle(
         crownRect.topLeft + Offset(x * k, 134 * k),
@@ -927,7 +918,7 @@ class _SheenPainter extends CustomPainter {
   /// The part of the cycle the sweep takes (about 1.6 s of 7).
   static const sweep = .23;
 
-  static const _light = Color(0xFFFFF6DE);
+  static const _light = Colors.white;
 
   @override
   void paint(Canvas canvas, Size box) {

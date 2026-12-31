@@ -12,6 +12,7 @@ import '../../social/friends_controller.dart';
 import '../../social/recommendations_controller.dart';
 import '../../theme/design_tokens.dart';
 import '../../theme/glass_theme.dart';
+import '../error_line.dart';
 import 'social_widgets.dart';
 
 const _maxRecipients = 10;
@@ -196,10 +197,7 @@ class _ShareDialogState extends State<_ShareDialog> {
                 if (_error != null)
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpace.sm),
-                    child: Text(
-                      _error!,
-                      style: TextStyle(color: GlassTheme.danger),
-                    ),
+                    child: ErrorLine(_error!),
                   ),
               ],
             ),

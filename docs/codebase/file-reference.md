@@ -35,7 +35,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/connect/invite_controller.dart`](#libsrcconnectinvite_controllerdart) | Shared | 146 | Reelish Connect invitations, in the app: this account's invite code and how many people joined with it, and accepting a friend's invitation, from a link (kept until someone is signed in) or a code typed in. |
 | [`lib/src/connect/reelish_qr.dart`](#libsrcconnectreelish_qrdart) | Shared | 422 | Reelish Connect's one QR component: encodes a shared link (locally, with the `qr` package), draws it in Reelish's look for any screen, and renders the same code as a PNG card to share or save. |
 | [`lib/src/connect/share_service.dart`](#libsrcconnectshare_servicedart) | Shared | 125 | Reelish Connect's sharing actions, the same for everything shared: the web link for a ShareTarget, its message, copying it, the system share sheet (Android phones and tablets), and sharing or saving its QR card (through the Wrapped export, which already handles both platforms). |
-| [`lib/src/connect/share_sheet.dart`](#libsrcconnectshare_sheetdart) | Shared | 577 | Reelish Connect's one sharing surface: the QR code and the link for any ShareTarget, with what this device can do with them (copy the link, share it or its card, save the card, show the code full screen). |
+| [`lib/src/connect/share_sheet.dart`](#libsrcconnectshare_sheetdart) | Shared | 588 | Reelish Connect's one sharing surface: the QR code and the link for any ShareTarget, with what this device can do with them (copy the link, share it or its card, save the card, show the code full screen). |
 | [`lib/src/connect/share_target.dart`](#libsrcconnectshare_targetdart) | Shared | 178 | Reelish Connect's unified share model: everything Reelish can share (an app invitation, a friend code, a movie or series, a watch party), the web link and app link each one travels as, and the parsing of links coming back in. |
 | [`lib/src/desktop/desktop_collections.dart`](#libsrcdesktopdesktop_collectionsdart) | Windows | 585 | Collections on Windows: the library's Collections section (smart collections, folders and the viewer's collections, each with an options button and a right-click menu) and the page each opens, a poster grid with Sort and Options in its header. |
 | [`lib/src/desktop/desktop_details_screen.dart`](#libsrcdesktopdesktop_details_screendart) | Windows | 1381 | A movie or series on Windows, full-bleed over the whole window: the backdrop with the title, details and actions, then cast and related titles. |
@@ -48,7 +48,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/desktop/desktop_top_ten.dart`](#libsrcdesktopdesktop_top_tendart) | Windows | 531 | Top 10 on Windows: the shared Top 10 feed (the same seeds, ranking and cache as Android and TV) drawn as ranked posters with the outlined numerals of the mobile and TV rows. |
 | [`lib/src/desktop/desktop_update_dialogs.dart`](#libsrcdesktopdesktop_update_dialogsdart) | Windows | 367 | Windows update dialogs: the "update available" offer with release notes, and download progress through to the installer handoff. |
 | [`lib/src/desktop/desktop_update_section.dart`](#libsrcdesktopdesktop_update_sectiondart) | Windows | 227 | About on Windows: version, update status, last check, the update action for the current state, and the automatic-check switch. |
-| [`lib/src/desktop/desktop_widgets.dart`](#libsrcdesktopdesktop_widgetsdart) | Windows | 1322 | Building blocks of the Windows interface: layout metrics, surfaces and motion, poster cards, scrolling media rows, grids, headers and messages. |
+| [`lib/src/desktop/desktop_widgets.dart`](#libsrcdesktopdesktop_widgetsdart) | Windows | 1330 | Building blocks of the Windows interface: layout metrics, surfaces and motion, poster cards, scrolling media rows, grids, headers and messages. |
 | [`lib/src/diagnostics/crash_reporter.dart`](#libsrcdiagnosticscrash_reporterdart) | Shared | 315 | Crash and error reporting. |
 | [`lib/src/diagnostics/error_scrubber.dart`](#libsrcdiagnosticserror_scrubberdart) | Shared | 186 | Decides what of an error may leave the app or reach the local error log, and which kind of problem it is. |
 | [`lib/src/diagnostics/local_error_log.dart`](#libsrcdiagnosticslocal_error_logdart) | Shared | 39 | A small error log on this computer, for Windows: Crashlytics does not support it, and nothing here leaves the device. |
@@ -117,7 +117,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/screens/plugin_details_screen.dart`](#libsrcscreensplugin_details_screendart) | Shared | 626 | A plugin-library repository's details page, from which it can be installed. |
 | [`lib/src/screens/plugin_library_screen.dart`](#libsrcscreensplugin_library_screendart) | Shared | 767 | Browse the community provider catalog and hand a manifest to the existing installer: the library as its own page, opened from Plugins on phone and TV. |
 | [`lib/src/screens/plugins_screen.dart`](#libsrcscreensplugins_screendart) | Shared | 955 | The phone and TV Plugins page: installed repositories, enabling providers, script updates and the plugin library. |
-| [`lib/src/screens/profile_screen.dart`](#libsrcscreensprofile_screendart) | Shared | 1645 | The signed-in person's page, in four parts: who they are (avatar, name, badges, and apart from those their viewing at a glance), how Reelish looks for them (profile card, avatar frame, app theme, app icon), their viewing statistics and their account. |
+| [`lib/src/screens/profile_screen.dart`](#libsrcscreensprofile_screendart) | Shared | 1646 | The signed-in person's page, in four parts: who they are (avatar, name, badges, and apart from those their viewing at a glance), how Reelish looks for them (profile card, avatar frame, app theme, app icon), their viewing statistics and their account. |
 | [`lib/src/screens/profile_stats_screen.dart`](#libsrcscreensprofile_stats_screendart) | Shared | 461 | Profile > Viewing statistics: what the viewer has watched recently, counted from this account's history and episode progress on this device (ViewingStats). |
 | [`lib/src/screens/profile_style_screen.dart`](#libsrcscreensprofile_style_screendart) | Shared | 761 | Profile > Profile card: the card's background, colour and animated accent (lib/src/theme/profile_styles.dart), with a live preview of the real card. |
 | [`lib/src/screens/recommendation_settings_screen.dart`](#libsrcscreensrecommendation_settings_screendart) | Shared | 181 | Settings → Recommendations: personalised rows on or off, the genres the viewer likes, titles hidden from recommendations, and a reset. |
@@ -132,7 +132,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/screens/social/friend_collection_screen.dart`](#libsrcscreenssocialfriend_collection_screendart) | Shared | 323 | A friend's shared collection, read-only: its titles as poster cards that open the title's details. |
 | [`lib/src/screens/social/friends_privacy_screen.dart`](#libsrcscreenssocialfriends_privacy_screendart) | Shared | 643 | Friends & privacy: turning Friends on or off, the handle and friend code, what friends see and who can find the account. |
 | [`lib/src/screens/social/friends_screen.dart`](#libsrcscreenssocialfriends_screendart) | Shared | 1349 | Friends, the body of Together: your people as faces and a list, requests waiting both ways, messages, what friends sent, a friend's page and the people blocked (docs/features/together.md). |
-| [`lib/src/screens/social/messages_screen.dart`](#libsrcscreenssocialmessages_screendart) | Shared | 1186 | Private messages with friends: the conversation list and a conversation. |
+| [`lib/src/screens/social/messages_screen.dart`](#libsrcscreenssocialmessages_screendart) | Shared | 1189 | Private messages with friends: the conversation list and a conversation. |
 | [`lib/src/screens/social/messages_split_view.dart`](#libsrcscreenssocialmessages_split_viewdart) | Shared | 152 | Messages on Windows with room for both: the conversation list on the left and the open conversation beside it, instead of one replacing the other. |
 | [`lib/src/screens/social/together_screen.dart`](#libsrcscreenssocialtogether_screendart) | Shared | 110 | Together: the social home of Reelish, a place in the navigation on phone, Android TV and Windows. |
 | [`lib/src/screens/social/together_sections.dart`](#libsrcscreenssocialtogether_sectionsdart) | Shared | 828 | The parts of Together about people and moments rather than lists: the welcome for someone new, the friends strip, the shortcuts, Movie night and Shared discoveries. |
@@ -146,8 +146,8 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/screens/tv/tv_details_screen.dart`](#libsrcscreenstvtv_details_screendart) | Android TV | 711 | A movie or series on TV: the backdrop fills the screen behind the title, details and actions, with Play focused; a series lists its seasons and episodes below. |
 | [`lib/src/screens/tv/tv_home_shell.dart`](#libsrcscreenstvtv_home_shelldart) | Android TV | 492 | The TV interface's frame: a navigation rail on the left and the selected page beside it. |
 | [`lib/src/screens/tv/tv_pages.dart`](#libsrcscreenstvtv_pagesdart) | Android TV | 612 | The TV Home, Movies/Series catalog, Search and My library pages. |
-| [`lib/src/screens/watch_party/create_party_screen.dart`](#libsrcscreenswatch_partycreate_party_screendart) | Shared | 315 | Starts a watch party for a movie or episode: the room's settings, then the waiting room with the code to share. |
-| [`lib/src/screens/watch_party/join_party_screen.dart`](#libsrcscreenswatch_partyjoin_party_screendart) | Shared | 460 | Joins a watch party by its 8-digit code: typed or pasted, previewed (title, host, how full), then the waiting room. |
+| [`lib/src/screens/watch_party/create_party_screen.dart`](#libsrcscreenswatch_partycreate_party_screendart) | Shared | 311 | Starts a watch party for a movie or episode: the room's settings, then the waiting room with the code to share. |
+| [`lib/src/screens/watch_party/join_party_screen.dart`](#libsrcscreenswatch_partyjoin_party_screendart) | Shared | 455 | Joins a watch party by its 8-digit code: typed or pasted, previewed (title, host, how full), then the waiting room. |
 | [`lib/src/screens/watch_party/party_desktop.dart`](#libsrcscreenswatch_partyparty_desktopdart) | Shared | 217 | The watch party screens' Windows layout pieces: a page frame centred in the window with the action beside the content (not a bar across the whole width), the poster, a short "how it works" strip, and the room code as eight boxes. |
 | [`lib/src/screens/watch_party/party_launcher.dart`](#libsrcscreenswatch_partyparty_launcherdart) | Shared | 14 | How the waiting room opens the player. |
 | [`lib/src/screens/watch_party/party_widgets.dart`](#libsrcscreenswatch_partyparty_widgetsdart) | Shared | 581 | Pieces the watch party screens share: the title card, a participant's avatar and row, the room code, and plain words for errors and statuses. |
@@ -210,11 +210,12 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/spotlight/spotlight_preview.dart`](#libsrcspotlightspotlight_previewdart) | Shared | 186 | A small Spotlight that shows how a preset moves: the real SpotlightDeck on made-up cards (colour fields standing in for artwork), turning every few seconds. |
 | [`lib/src/support/help_content.dart`](#libsrcsupporthelp_contentdart) | Shared | 389 | The questions and troubleshooting articles in Help & Support. |
 | [`lib/src/support/support_service.dart`](#libsrcsupportsupport_servicedart) | Shared | 234 | Help & Support plumbing: where to reach the developer, the diagnostic summary a report carries (shown to the viewer before sending), and the submission to the Reelish API. |
-| [`lib/src/theme/avatar_frames.dart`](#libsrcthemeavatar_framesdart) | Shared | 311 | The avatar frame collection: how each frame looks, by the stable id the Reelish API stores (backend/src/frames.ts lists the same ids and decides who may wear which). |
+| [`lib/src/theme/avatar_frames.dart`](#libsrcthemeavatar_framesdart) | Shared | 313 | The avatar frame collection: how each frame looks, by the stable id the Reelish API stores (backend/src/frames.ts lists the same ids and decides who may wear which). |
 | [`lib/src/theme/design_tokens.dart`](#libsrcthemedesign_tokensdart) | Shared | 208 | Reelish's design tokens: the spacing, radius, type, icon and motion steps every interface draws from. |
-| [`lib/src/theme/glass_theme.dart`](#libsrcthemeglass_themedart) | Shared | 495 | Colours, accent palettes, typography and the Material themes for phone and TV/Windows. |
-| [`lib/src/theme/profile_styles.dart`](#libsrcthemeprofile_stylesdart) | Shared | 376 | The profile card's own look: a background, a colour and an animated accent, chosen in Profile > Profile card and seen only by the card's owner. |
+| [`lib/src/theme/glass_theme.dart`](#libsrcthemeglass_themedart) | Shared | 528 | Colours, accent palettes, typography and the Material themes for phone and TV/Windows. |
+| [`lib/src/theme/profile_styles.dart`](#libsrcthemeprofile_stylesdart) | Shared | 354 | The profile card's own look: a background, a colour and an animated accent, chosen in Profile > Profile card and seen only by the card's owner. |
 | [`lib/src/theme/reelish_icons.dart`](#libsrcthemereelish_iconsdart) | Shared | 457 | GENERATED by tool/icons/build.mjs from tool/icons/icons.mjs. |
+| [`lib/src/theme/sovereign_colors.dart`](#libsrcthemesovereign_colorsdart) | Shared | 50 | Imperial Garnet: the one palette of the Founder's Sovereign treatments. |
 | [`lib/src/theme/supporter_themes.dart`](#libsrcthemesupporter_themesdart) | Shared | 631 | App themes for Reelish Supporters (Settings > Appearance). |
 | [`lib/src/theme/theme_tokens.dart`](#libsrcthemetheme_tokensdart) | Shared | 144 | The colours a Reelish theme gives every page: background, surfaces, text, borders and the tint of its glass. |
 | [`lib/src/viewmodels/details_view_model.dart`](#libsrcviewmodelsdetails_view_modeldart) | Shared | 171 | The state behind a title's details page, shared by the mobile, TV and Windows details screens: TMDB details, the seasons and the selected season's episodes, and (on Windows) related titles. |
@@ -226,12 +227,12 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/watch_party/party_player_sync.dart`](#libsrcwatch_partyparty_player_syncdart) | Shared | 667 | Keeps one player in step with its watch party. |
 | [`lib/src/watch_party/playback_sync.dart`](#libsrcwatch_partyplayback_syncdart) | Shared | 156 | The arithmetic of watch party sync, kept free of Flutter and sockets so it can be tested exactly: the server clock as seen from this device, where the room's timeline is now, and what a player should do about a gap. |
 | [`lib/src/watch_party/watch_party_controller.dart`](#libsrcwatch_partywatch_party_controllerdart) | Shared | 1003 | This device's place in a watch party: the room's WebSocket (reconnected with backoff and a fresh session token), the clock offset to the server, and the room as last described. |
-| [`lib/src/widgets/account_badges.dart`](#libsrcwidgetsaccount_badgesdart) | Shared | 256 | The badges an account can carry, as identity capsules. |
+| [`lib/src/widgets/account_badges.dart`](#libsrcwidgetsaccount_badgesdart) | Shared | 263 | The badges an account can carry, as identity capsules. |
 | [`lib/src/widgets/ambient_backdrop.dart`](#libsrcwidgetsambient_backdropdart) | Shared | 65 | The theme's soft light across the main pages (phone Home, the TV shell and the Windows shell): one glow from the upper left and a fainter answer from the lower right. |
 | [`lib/src/widgets/analytics_consent_dialog.dart`](#libsrcwidgetsanalytics_consent_dialogdart) | Shared | 67 | The one-time question about sharing usage statistics (Android phones, Android TV and Google TV, when the build has analytics configured). |
 | [`lib/src/widgets/app_update_flow.dart`](#libsrcwidgetsapp_update_flowdart) | Shared | 497 | Coordinates the update UI: prompt → download → install permission → Android installer. |
 | [`lib/src/widgets/artwork_image.dart`](#libsrcwidgetsartwork_imagedart) | Shared | 295 | Movie and series artwork from TMDB's image CDN, kept on disk so a launch does not download every poster again. |
-| [`lib/src/widgets/avatar_frame.dart`](#libsrcwidgetsavatar_framedart) | Shared | 1009 | Draws an avatar frame (lib/src/theme/avatar_frames.dart) around any avatar: a Trakt picture, a photo, a preset or the initial, at any size, all in code. |
+| [`lib/src/widgets/avatar_frame.dart`](#libsrcwidgetsavatar_framedart) | Shared | 1000 | Draws an avatar frame (lib/src/theme/avatar_frames.dart) around any avatar: a Trakt picture, a photo, a preset or the initial, at any size, all in code. |
 | [`lib/src/widgets/brand_logo.dart`](#libsrcwidgetsbrand_logodart) | Shared | 267 | Reelish's brand images: their asset paths, and the wordmark and mark drawn without their canvases' transparent margins. |
 | [`lib/src/widgets/category_chip.dart`](#libsrcwidgetscategory_chipdart) | Shared | 36 | A selectable category chip for the phone Home. |
 | [`lib/src/widgets/collections/collection_actions.dart`](#libsrcwidgetscollectionscollection_actionsdart) | Shared | 796 | The dialogs that create, edit, move and delete collections and folders, and the one that puts a title in collections. |
@@ -240,6 +241,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/widgets/crash_report_consent_dialog.dart`](#libsrcwidgetscrash_report_consent_dialogdart) | Shared | 69 | The one-time question about sharing crash reports (Android phones, Android TV and Google TV, when the build has Firebase configured). |
 | [`lib/src/widgets/discovery_prompt_card.dart`](#libsrcwidgetsdiscovery_prompt_carddart) | Shared | 116 | The Home card that offers the genre step to an existing account that has no discovery preferences yet. |
 | [`lib/src/widgets/empty_state.dart`](#libsrcwidgetsempty_statedart) | Shared | 61 | What a whole page or pane shows when it has nothing yet: a picture, a title, a line of help and an optional action, centred. |
+| [`lib/src/widgets/error_line.dart`](#libsrcwidgetserror_linedart) | Shared | 44 | A short error under a form or beside the button that failed. |
 | [`lib/src/widgets/follow_alert_button.dart`](#libsrcwidgetsfollow_alert_buttondart) | Shared | 115 | Follow a person or a movie collection for alerts about their new work (EpisodeAlerts.setFollowPerson / setFollowCollection). |
 | [`lib/src/widgets/glass_box.dart`](#libsrcwidgetsglass_boxdart) | Shared | 28 | Lightweight glass panel for content in scrolling pages and dialogs. |
 | [`lib/src/widgets/glass_button.dart`](#libsrcwidgetsglass_buttondart) | Shared | 240 | The Liquid Glass finish on buttons: the theme paints it behind every FilledButton and OutlinedButton, and custom controls and fields (the player's buttons, search fields) wrap their content in GlassFinish. |
@@ -287,8 +289,8 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/widgets/poster_image.dart`](#libsrcwidgetsposter_imagedart) | Shared | 47 | The poster placeholder tile and the fade-in used when a poster image arrives. |
 | [`lib/src/widgets/profile_avatar.dart`](#libsrcwidgetsprofile_avatardart) | Shared | 193 | The user's avatar as chosen in their profile: their Trakt picture, their photo, a preset, or the first letter of their name on the accent. |
 | [`lib/src/widgets/profile_avatar_picker.dart`](#libsrcwidgetsprofile_avatar_pickerdart) | Shared | 168 | The avatar choices for the signed-in profile, shared by the account screen and the profile page's avatar sheet. |
-| [`lib/src/widgets/profile_card_backdrop.dart`](#libsrcwidgetsprofile_card_backdropdart) | Shared | 523 | Draws the profile card's chosen background and its animated accent (lib/src/theme/profile_styles.dart), all in code: no images, nothing to download or cache. |
-| [`lib/src/widgets/provider_installer_modal.dart`](#libsrcwidgetsprovider_installer_modaldart) | Shared | 183 | The sheet for installing a provider repository from a manifest URL. |
+| [`lib/src/widgets/profile_card_backdrop.dart`](#libsrcwidgetsprofile_card_backdropdart) | Shared | 524 | Draws the profile card's chosen background and its animated accent (lib/src/theme/profile_styles.dart), all in code: no images, nothing to download or cache. |
+| [`lib/src/widgets/provider_installer_modal.dart`](#libsrcwidgetsprovider_installer_modaldart) | Shared | 184 | The sheet for installing a provider repository from a manifest URL. |
 | [`lib/src/widgets/provider_search_dialog.dart`](#libsrcwidgetsprovider_search_dialogdart) | Shared | 93 | "Searching providers…" while a play request looks for a stream. |
 | [`lib/src/widgets/recommendation_feedback_sheet.dart`](#libsrcwidgetsrecommendation_feedback_sheetdart) | Shared | 158 | Phone: the sheet a long press on a recommended title opens, saying why it was recommended and offering Not interested, Already watched and More like this. |
 | [`lib/src/widgets/reelish_slider.dart`](#libsrcwidgetsreelish_sliderdart) | Shared | 366 | Reelish's slider: Material's Slider, less its OverlayPortal. |
@@ -296,10 +298,10 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/widgets/settings/developer_credit.dart`](#libsrcwidgetssettingsdeveloper_creditdart) | Shared | 64 | The Settings screen's footer: the Reelish primary logo and who designed and developed the app, at the size of the TMDB attribution it replaces there. |
 | [`lib/src/widgets/settings/settings_components.dart`](#libsrcwidgetssettingssettings_componentsdart) | Shared | 718 | Shared settings layout: page scaffold, header, sections, rows and metrics. |
 | [`lib/src/widgets/settings/tmdb_attribution.dart`](#libsrcwidgetssettingstmdb_attributiondart) | Shared | 78 | TMDB attribution wording and assets, per https://developer.themoviedb.org/docs/faq and https://www.themoviedb.org/about/logos-attribution. |
-| [`lib/src/widgets/social/share_dialog.dart`](#libsrcwidgetssocialshare_dialogdart) | Shared | 231 | Share with friends: pick up to ten friends, add a short note (not on TV, where typing is awkward) and send a title from its details page. |
+| [`lib/src/widgets/social/share_dialog.dart`](#libsrcwidgetssocialshare_dialogdart) | Shared | 229 | Share with friends: pick up to ten friends, add a short note (not on TV, where typing is awkward) and send a title from its details page. |
 | [`lib/src/widgets/social/social_widgets.dart`](#libsrcwidgetssocialsocial_widgetsdart) | Shared | 534 | People in Friends: the avatar friends chose (a built-in preset or an initial), a person row for lists, a recommendation card, and the Add friend and Report dialogs. |
 | [`lib/src/widgets/soft_glass_dock.dart`](#libsrcwidgetssoft_glass_dockdart) | Shared | 302 | The phone and tablet bottom navigation dock. |
-| [`lib/src/widgets/sovereign_laurel.dart`](#libsrcwidgetssovereign_laureldart) | Shared | 214 | The golden laurel of Sovereign Edition, the Founder's own profile card (FounderPerk.founderProfileCard): the branch geometry, the engraved seal the card's background carries, and the "Sovereign Edition" designation by the name. |
+| [`lib/src/widgets/sovereign_laurel.dart`](#libsrcwidgetssovereign_laureldart) | Shared | 214 | The platinum laurel of Sovereign Edition, the Founder's own profile card (FounderPerk.founderProfileCard): the branch geometry, the engraved seal the card's background carries, and the "Sovereign Edition" designation by the name. |
 | [`lib/src/widgets/supporter_theme_picker.dart`](#libsrcwidgetssupporter_theme_pickerdart) | Shared | 838 | Chooses an app theme. |
 | [`lib/src/widgets/top_lit_edge.dart`](#libsrcwidgetstop_lit_edgedart) | Shared | 61 | A rounded hairline edge lit from above, for artwork tiles that would otherwise sit flat on the dark page. |
 | [`lib/src/widgets/tv/tv_focus.dart`](#libsrcwidgetstvtv_focusdart) | Android TV | 538 | TV focus and remote helpers: overscan-safe margins, the focus ring, dialog focus, key scrolling and the on-screen text entry dialog. |
@@ -741,13 +743,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/connect/share_sheet.dart
 
-**Source:** [`lib/src/connect/share_sheet.dart`](../../lib/src/connect/share_sheet.dart) · **Platform:** Shared · **Lines:** 577 · **Branches on:** isTv
+**Source:** [`lib/src/connect/share_sheet.dart`](../../lib/src/connect/share_sheet.dart) · **Platform:** Shared · **Lines:** 588 · **Branches on:** isTv
 
 **Purpose:** Reelish Connect's one sharing surface: the QR code and the link for any ShareTarget, with what this device can do with them (copy the link, share it or its card, save the card, show the code full screen).
 
 **Declares:** `_ActionTile` (Widget), `_FullScreenCode` (Widget), `_ShareDialog` (Widget), `_ShareDialogState` (Widget state), `ShareSheet` (Class)
 
-**Imports (project):** `src/connect/reelish_qr.dart`, `src/connect/share_service.dart`, `src/connect/share_target.dart`, `src/platform/device_capabilities.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`
+**Imports (project):** `src/connect/reelish_qr.dart`, `src/connect/share_service.dart`, `src/connect/share_target.dart`, `src/platform/device_capabilities.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/widgets/error_line.dart`
 
 **Packages:** `flutter`
 
@@ -953,7 +955,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/desktop/desktop_widgets.dart
 
-**Source:** [`lib/src/desktop/desktop_widgets.dart`](../../lib/src/desktop/desktop_widgets.dart) · **Platform:** Windows · **Lines:** 1322
+**Source:** [`lib/src/desktop/desktop_widgets.dart`](../../lib/src/desktop/desktop_widgets.dart) · **Platform:** Windows · **Lines:** 1330
 
 **Purpose:** Building blocks of the Windows interface: layout metrics, surfaces and motion, poster cards, scrolling media rows, grids, headers and messages.
 
@@ -2025,13 +2027,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/profile_screen.dart
 
-**Source:** [`lib/src/screens/profile_screen.dart`](../../lib/src/screens/profile_screen.dart) · **Platform:** Shared · **Lines:** 1645 · **Branches on:** isTv, usesTvLayout
+**Source:** [`lib/src/screens/profile_screen.dart`](../../lib/src/screens/profile_screen.dart) · **Platform:** Shared · **Lines:** 1646 · **Branches on:** isTv, usesTvLayout
 
 **Purpose:** The signed-in person's page, in four parts: who they are (avatar, name, badges, and apart from those their viewing at a glance), how Reelish looks for them (profile card, avatar frame, app theme, app icon), their viewing statistics and their account.
 
 **Declares:** `_Counts` (Class), `_CountsBeside` (Widget), `_CountsFoot` (Widget), `_CountsNote` (Widget), `_EditableAvatar` (Widget), `_IdentityCard` (Widget), `_NewDot` (Widget), `ProfileActivity` (Class), `_ProfileName` (Widget), `ProfileScreen` (Widget), `_ProfileScreenState` (Widget state), `_Sheet` (Widget), `_SignedOut` (Widget), `_SignOutTile` (Widget), `_Stat` (Widget), `_StatState` (Widget state), `_TraktBadge` (Widget)
 
-**Imports (project):** `src/account/account_badges.dart`, `src/account/account_controller.dart`, `src/account/avatar_frames.dart`, `src/account/profile_controller.dart`, `src/account/supporter_controller.dart`, `src/messaging/messages_controller.dart`, `src/models/episode_progress.dart`, `src/models/media_item.dart`, `src/models/resume_summary.dart`, `src/navigation/app_transitions.dart`, `src/platform/app_icon.dart`, `src/platform/device_capabilities.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/supporters_screen.dart`, `src/services/accent_settings_controller.dart`, `src/services/storage_service.dart`, `src/social/social_controller.dart`, `src/theme/avatar_frames.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/profile_styles.dart`, `src/theme/reelish_icons.dart`, `src/theme/supporter_themes.dart`, `src/widgets/account_badges.dart`, `src/widgets/avatar_frame.dart`, `src/widgets/profile_avatar.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/profile_card_backdrop.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/sovereign_laurel.dart`, `src/wrapped/wrapped_screen.dart`
+**Imports (project):** `src/account/account_badges.dart`, `src/account/account_controller.dart`, `src/account/avatar_frames.dart`, `src/account/profile_controller.dart`, `src/account/supporter_controller.dart`, `src/messaging/messages_controller.dart`, `src/models/episode_progress.dart`, `src/models/media_item.dart`, `src/models/resume_summary.dart`, `src/navigation/app_transitions.dart`, `src/platform/app_icon.dart`, `src/platform/device_capabilities.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/supporters_screen.dart`, `src/services/accent_settings_controller.dart`, `src/services/storage_service.dart`, `src/social/social_controller.dart`, `src/theme/avatar_frames.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/profile_styles.dart`, `src/theme/reelish_icons.dart`, `src/theme/sovereign_colors.dart`, `src/theme/supporter_themes.dart`, `src/widgets/account_badges.dart`, `src/widgets/avatar_frame.dart`, `src/widgets/profile_avatar.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/profile_card_backdrop.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/sovereign_laurel.dart`, `src/wrapped/wrapped_screen.dart`
 
 **Packages:** `flutter`
 
@@ -2271,7 +2273,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/social/messages_screen.dart
 
-**Source:** [`lib/src/screens/social/messages_screen.dart`](../../lib/src/screens/social/messages_screen.dart) · **Platform:** Shared · **Lines:** 1186 · **Branches on:** isTv, usesTvLayout
+**Source:** [`lib/src/screens/social/messages_screen.dart`](../../lib/src/screens/social/messages_screen.dart) · **Platform:** Shared · **Lines:** 1189 · **Branches on:** isTv, usesTvLayout
 
 **Purpose:** Private messages with friends: the conversation list and a conversation.
 
@@ -2501,13 +2503,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/watch_party/create_party_screen.dart
 
-**Source:** [`lib/src/screens/watch_party/create_party_screen.dart`](../../lib/src/screens/watch_party/create_party_screen.dart) · **Platform:** Shared · **Lines:** 315 · **Branches on:** isTv, isDesktop
+**Source:** [`lib/src/screens/watch_party/create_party_screen.dart`](../../lib/src/screens/watch_party/create_party_screen.dart) · **Platform:** Shared · **Lines:** 311 · **Branches on:** isTv, isDesktop
 
 **Purpose:** Starts a watch party for a movie or episode: the room's settings, then the waiting room with the code to share.
 
 **Declares:** `CreatePartyScreen` (Widget), `_CreatePartyScreenState` (Widget state)
 
-**Imports (project):** `src/navigation/app_transitions.dart`, `src/platform/device_capabilities.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/watch_party/party_models.dart`, `src/watch_party/watch_party_controller.dart`, `src/widgets/glass_button.dart`, `src/widgets/settings/settings_components.dart`
+**Imports (project):** `src/navigation/app_transitions.dart`, `src/platform/device_capabilities.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/watch_party/party_models.dart`, `src/watch_party/watch_party_controller.dart`, `src/widgets/error_line.dart`, `src/widgets/glass_button.dart`, `src/widgets/settings/settings_components.dart`
 
 **Packages:** `flutter`
 
@@ -2517,13 +2519,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/watch_party/join_party_screen.dart
 
-**Source:** [`lib/src/screens/watch_party/join_party_screen.dart`](../../lib/src/screens/watch_party/join_party_screen.dart) · **Platform:** Shared · **Lines:** 460 · **Branches on:** isTv, isDesktop
+**Source:** [`lib/src/screens/watch_party/join_party_screen.dart`](../../lib/src/screens/watch_party/join_party_screen.dart) · **Platform:** Shared · **Lines:** 455 · **Branches on:** isTv, isDesktop
 
 **Purpose:** Joins a watch party by its 8-digit code: typed or pasted, previewed (title, host, how full), then the waiting room.
 
 **Declares:** `JoinPartyScreen` (Widget), `_JoinPartyScreenState` (Widget state)
 
-**Imports (project):** `src/desktop/desktop_widgets.dart`, `src/navigation/app_transitions.dart`, `src/platform/device_capabilities.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/watch_party/party_models.dart`, `src/watch_party/watch_party_controller.dart`, `src/widgets/glass_button.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/tv/tv_focus.dart`
+**Imports (project):** `src/desktop/desktop_widgets.dart`, `src/navigation/app_transitions.dart`, `src/platform/device_capabilities.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/watch_party/party_models.dart`, `src/watch_party/watch_party_controller.dart`, `src/widgets/error_line.dart`, `src/widgets/glass_button.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/tv/tv_focus.dart`
 
 **Packages:** `flutter`
 
@@ -3503,13 +3505,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/theme/avatar_frames.dart
 
-**Source:** [`lib/src/theme/avatar_frames.dart`](../../lib/src/theme/avatar_frames.dart) · **Platform:** Shared · **Lines:** 311
+**Source:** [`lib/src/theme/avatar_frames.dart`](../../lib/src/theme/avatar_frames.dart) · **Platform:** Shared · **Lines:** 313
 
 **Purpose:** The avatar frame collection: how each frame looks, by the stable id the Reelish API stores (backend/src/frames.ts lists the same ids and decides who may wear which).
 
 **Declares:** `AvatarFrameStyle` (Theme), `FrameCollection` (Enum), `FrameMotion` (Enum), `FrameOrnament` (Enum)
 
-**Imports (project):** none
+**Imports (project):** `src/theme/sovereign_colors.dart`
 
 **Packages:** `flutter`
 
@@ -3529,13 +3531,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Packages:** `flutter`
 
-**Imported by:** `src/connect/connect_screen.dart`, `src/connect/share_sheet.dart`, `src/desktop/desktop_collections.dart`, `src/desktop/desktop_plugins_page.dart`, `src/desktop/desktop_settings_page.dart`, `src/desktop/desktop_shell.dart`, `src/desktop/desktop_widgets.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/collections/collection_pages.dart`, `src/screens/genre_onboarding_screen.dart`, `src/screens/home_screen.dart`, `src/screens/installed_provider_screen.dart`, `src/screens/library_screen.dart`, `src/screens/notification_settings_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/plugin_collection_screen.dart`, `src/screens/plugin_details_screen.dart`, `src/screens/plugin_library_screen.dart`, `src/screens/plugins_screen.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/search/search_cards.dart`, `src/screens/search/search_detail_screens.dart`, `src/screens/search/search_filter_bar.dart`, `src/screens/search/source_availability.dart`, `src/screens/search/universal_search_view.dart`, `src/screens/sign_in_screen.dart`, `src/screens/social/conversation_options_screen.dart`, `src/screens/social/friend_collection_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/together_sections.dart`, `src/screens/spotlight_experience_screen.dart`, `src/screens/stremio_addons_screen.dart`, `src/screens/subtitle_addons_screen.dart`, `src/screens/supporters_screen.dart`, `src/screens/tv/tv_details_screen.dart`, `src/screens/watch_party/create_party_screen.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/theme/glass_theme.dart`, `src/theme/supporter_themes.dart`, `src/widgets/account_badges.dart`, `src/widgets/discovery_prompt_card.dart`, `src/widgets/empty_state.dart`, `src/widgets/follow_alert_button.dart`, `src/widgets/media_card.dart`, `src/widgets/notice_card.dart`, `src/widgets/player/content_advisory_overlay.dart`, `src/widgets/player/custom_video_player.dart`, `src/widgets/player/party_activity.dart`, `src/widgets/player/party_badge.dart`, `src/widgets/player/player_settings_sheet.dart`, `src/widgets/player/player_volume_control.dart`, `src/widgets/player/skip_segment_button.dart`, `src/widgets/plugin_library/copy_manifest_button.dart`, `src/widgets/plugin_library/plugin_badges.dart`, `src/widgets/plugin_library/plugin_card.dart`, `src/widgets/plugin_library/plugin_filter_bar.dart`, `src/widgets/plugin_library/plugin_install_button.dart`, `src/widgets/plugin_library/plugin_library_notices.dart`, `src/widgets/plugin_library/plugin_logo.dart`, `src/widgets/plugin_library/plugin_scraper_tile.dart`, `src/widgets/plugin_library/plugin_search_bar.dart`, `src/widgets/plugin_library/plugin_skeleton.dart`, `src/widgets/plugin_library/plugin_stats.dart`, `src/widgets/plugin_manager/plugin_transparency.dart`, `src/widgets/plugin_manager/stremio_addons_entry.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/recommendation_feedback_sheet.dart`, `src/widgets/settings/developer_credit.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/settings/tmdb_attribution.dart`, `src/widgets/social/share_dialog.dart`, `src/widgets/social/social_widgets.dart`, `src/widgets/sovereign_laurel.dart`, `src/widgets/supporter_theme_picker.dart`, `src/widgets/tv/tv_focus.dart`, `src/widgets/watch_party/party_chat_panel.dart`, `src/wrapped/wrapped_screen.dart`
+**Imported by:** `src/connect/connect_screen.dart`, `src/connect/share_sheet.dart`, `src/desktop/desktop_collections.dart`, `src/desktop/desktop_plugins_page.dart`, `src/desktop/desktop_settings_page.dart`, `src/desktop/desktop_shell.dart`, `src/desktop/desktop_widgets.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/collections/collection_pages.dart`, `src/screens/genre_onboarding_screen.dart`, `src/screens/home_screen.dart`, `src/screens/installed_provider_screen.dart`, `src/screens/library_screen.dart`, `src/screens/notification_settings_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/plugin_collection_screen.dart`, `src/screens/plugin_details_screen.dart`, `src/screens/plugin_library_screen.dart`, `src/screens/plugins_screen.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/search/search_cards.dart`, `src/screens/search/search_detail_screens.dart`, `src/screens/search/search_filter_bar.dart`, `src/screens/search/source_availability.dart`, `src/screens/search/universal_search_view.dart`, `src/screens/sign_in_screen.dart`, `src/screens/social/conversation_options_screen.dart`, `src/screens/social/friend_collection_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/together_sections.dart`, `src/screens/spotlight_experience_screen.dart`, `src/screens/stremio_addons_screen.dart`, `src/screens/subtitle_addons_screen.dart`, `src/screens/supporters_screen.dart`, `src/screens/tv/tv_details_screen.dart`, `src/screens/watch_party/create_party_screen.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/theme/glass_theme.dart`, `src/theme/supporter_themes.dart`, `src/widgets/account_badges.dart`, `src/widgets/discovery_prompt_card.dart`, `src/widgets/empty_state.dart`, `src/widgets/error_line.dart`, `src/widgets/follow_alert_button.dart`, `src/widgets/media_card.dart`, `src/widgets/notice_card.dart`, `src/widgets/player/content_advisory_overlay.dart`, `src/widgets/player/custom_video_player.dart`, `src/widgets/player/party_activity.dart`, `src/widgets/player/party_badge.dart`, `src/widgets/player/player_settings_sheet.dart`, `src/widgets/player/player_volume_control.dart`, `src/widgets/player/skip_segment_button.dart`, `src/widgets/plugin_library/copy_manifest_button.dart`, `src/widgets/plugin_library/plugin_badges.dart`, `src/widgets/plugin_library/plugin_card.dart`, `src/widgets/plugin_library/plugin_filter_bar.dart`, `src/widgets/plugin_library/plugin_install_button.dart`, `src/widgets/plugin_library/plugin_library_notices.dart`, `src/widgets/plugin_library/plugin_logo.dart`, `src/widgets/plugin_library/plugin_scraper_tile.dart`, `src/widgets/plugin_library/plugin_search_bar.dart`, `src/widgets/plugin_library/plugin_skeleton.dart`, `src/widgets/plugin_library/plugin_stats.dart`, `src/widgets/plugin_manager/plugin_transparency.dart`, `src/widgets/plugin_manager/stremio_addons_entry.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/recommendation_feedback_sheet.dart`, `src/widgets/settings/developer_credit.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/settings/tmdb_attribution.dart`, `src/widgets/social/share_dialog.dart`, `src/widgets/social/social_widgets.dart`, `src/widgets/sovereign_laurel.dart`, `src/widgets/supporter_theme_picker.dart`, `src/widgets/tv/tv_focus.dart`, `src/widgets/watch_party/party_chat_panel.dart`, `src/wrapped/wrapped_screen.dart`
 
 **Tests importing it:** `test/content_advisory_test.dart`, `test/shared_components_test.dart`
 
 ## lib/src/theme/glass_theme.dart
 
-**Source:** [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) · **Platform:** Shared · **Lines:** 495
+**Source:** [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) · **Platform:** Shared · **Lines:** 528
 
 **Purpose:** Colours, accent palettes, typography and the Material themes for phone and TV/Windows.
 
@@ -3545,23 +3547,23 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Packages:** `flutter`
 
-**Imported by:** `icon_gallery.dart`, `main.dart`, `src/connect/connect_screen.dart`, `src/connect/reelish_qr.dart`, `src/connect/share_sheet.dart`, `src/desktop/desktop_collections.dart`, `src/desktop/desktop_details_screen.dart`, `src/desktop/desktop_hero.dart`, `src/desktop/desktop_pages.dart`, `src/desktop/desktop_plugins_page.dart`, `src/desktop/desktop_provider_search.dart`, `src/desktop/desktop_settings_page.dart`, `src/desktop/desktop_shell.dart`, `src/desktop/desktop_top_ten.dart`, `src/desktop/desktop_update_dialogs.dart`, `src/desktop/desktop_update_section.dart`, `src/desktop/desktop_widgets.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/app_information_screens.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/collections/collection_pages.dart`, `src/screens/credits_screen.dart`, `src/screens/first_run_consent_screen.dart`, `src/screens/genre_onboarding_screen.dart`, `src/screens/help_support_screen.dart`, `src/screens/home_screen.dart`, `src/screens/installed_provider_screen.dart`, `src/screens/library_screen.dart`, `src/screens/media_details_screen.dart`, `src/screens/notification_settings_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/player_screen.dart`, `src/screens/plugin_collection_screen.dart`, `src/screens/plugin_details_screen.dart`, `src/screens/plugin_library_screen.dart`, `src/screens/plugins_screen.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/recommendation_settings_screen.dart`, `src/screens/search/search_cards.dart`, `src/screens/search/search_detail_screens.dart`, `src/screens/search/search_filter_bar.dart`, `src/screens/search/source_availability.dart`, `src/screens/search/universal_search_screen.dart`, `src/screens/search/universal_search_view.dart`, `src/screens/sign_in_screen.dart`, `src/screens/social/conversation_options_screen.dart`, `src/screens/social/friend_collection_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/messages_split_view.dart`, `src/screens/social/together_sections.dart`, `src/screens/splash_screen.dart`, `src/screens/spotlight_experience_screen.dart`, `src/screens/stremio_addons_screen.dart`, `src/screens/subtitle_addons_screen.dart`, `src/screens/supporters_screen.dart`, `src/screens/tv/tv_browse.dart`, `src/screens/tv/tv_collections.dart`, `src/screens/tv/tv_details_screen.dart`, `src/screens/tv/tv_home_shell.dart`, `src/screens/tv/tv_pages.dart`, `src/screens/watch_party/create_party_screen.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/services/accent_settings_controller.dart`, `src/spotlight/spotlight_deck.dart`, `src/theme/profile_styles.dart`, `src/theme/supporter_themes.dart`, `src/widgets/ambient_backdrop.dart`, `src/widgets/brand_logo.dart`, `src/widgets/category_chip.dart`, `src/widgets/collections/collection_actions.dart`, `src/widgets/collections/collection_cover.dart`, `src/widgets/count_badge.dart`, `src/widgets/discovery_prompt_card.dart`, `src/widgets/empty_state.dart`, `src/widgets/glass_button.dart`, `src/widgets/home_profile_button.dart`, `src/widgets/liquid_glass.dart`, `src/widgets/media_card.dart`, `src/widgets/notice_card.dart`, `src/widgets/player/content_advisory_overlay.dart`, `src/widgets/player/custom_video_player.dart`, `src/widgets/player/episode_panel.dart`, `src/widgets/player/party_activity.dart`, `src/widgets/player/party_badge.dart`, `src/widgets/player/paused_overlay.dart`, `src/widgets/player/player_controls.dart`, `src/widgets/player/player_lock_overlay.dart`, `src/widgets/player/player_progress_bar.dart`, `src/widgets/player/player_settings_sheet.dart`, `src/widgets/player/player_sheet.dart`, `src/widgets/player/player_volume_control.dart`, `src/widgets/player/skip_segment_button.dart`, `src/widgets/player/subtitle_picker_sheet.dart`, `src/widgets/player/subtitle_position_panel.dart`, `src/widgets/plugin_library/copy_manifest_button.dart`, `src/widgets/plugin_library/plugin_badges.dart`, `src/widgets/plugin_library/plugin_card.dart`, `src/widgets/plugin_library/plugin_filter_bar.dart`, `src/widgets/plugin_library/plugin_install_button.dart`, `src/widgets/plugin_library/plugin_library_notices.dart`, `src/widgets/plugin_library/plugin_logo.dart`, `src/widgets/plugin_library/plugin_scraper_tile.dart`, `src/widgets/plugin_library/plugin_search_bar.dart`, `src/widgets/plugin_library/plugin_skeleton.dart`, `src/widgets/plugin_library/plugin_stats.dart`, `src/widgets/plugin_manager/plugin_transparency.dart`, `src/widgets/plugin_manager/stremio_addons_entry.dart`, `src/widgets/poster_image.dart`, `src/widgets/profile_avatar.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/provider_installer_modal.dart`, `src/widgets/provider_search_dialog.dart`, `src/widgets/recommendation_feedback_sheet.dart`, `src/widgets/settings/developer_credit.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/settings/tmdb_attribution.dart`, `src/widgets/social/share_dialog.dart`, `src/widgets/social/social_widgets.dart`, `src/widgets/soft_glass_dock.dart`, `src/widgets/supporter_theme_picker.dart`, `src/widgets/tv/tv_focus.dart`, `src/widgets/tv/tv_poster_card.dart`, `src/widgets/update_dialog.dart`, `src/widgets/watch_party/party_chat_panel.dart`, `src/wrapped/wrapped_screen.dart`
+**Imported by:** `icon_gallery.dart`, `main.dart`, `src/connect/connect_screen.dart`, `src/connect/reelish_qr.dart`, `src/connect/share_sheet.dart`, `src/desktop/desktop_collections.dart`, `src/desktop/desktop_details_screen.dart`, `src/desktop/desktop_hero.dart`, `src/desktop/desktop_pages.dart`, `src/desktop/desktop_plugins_page.dart`, `src/desktop/desktop_provider_search.dart`, `src/desktop/desktop_settings_page.dart`, `src/desktop/desktop_shell.dart`, `src/desktop/desktop_top_ten.dart`, `src/desktop/desktop_update_dialogs.dart`, `src/desktop/desktop_update_section.dart`, `src/desktop/desktop_widgets.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/app_information_screens.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/collections/collection_pages.dart`, `src/screens/credits_screen.dart`, `src/screens/first_run_consent_screen.dart`, `src/screens/genre_onboarding_screen.dart`, `src/screens/help_support_screen.dart`, `src/screens/home_screen.dart`, `src/screens/installed_provider_screen.dart`, `src/screens/library_screen.dart`, `src/screens/media_details_screen.dart`, `src/screens/notification_settings_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/player_screen.dart`, `src/screens/plugin_collection_screen.dart`, `src/screens/plugin_details_screen.dart`, `src/screens/plugin_library_screen.dart`, `src/screens/plugins_screen.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/recommendation_settings_screen.dart`, `src/screens/search/search_cards.dart`, `src/screens/search/search_detail_screens.dart`, `src/screens/search/search_filter_bar.dart`, `src/screens/search/source_availability.dart`, `src/screens/search/universal_search_screen.dart`, `src/screens/search/universal_search_view.dart`, `src/screens/sign_in_screen.dart`, `src/screens/social/conversation_options_screen.dart`, `src/screens/social/friend_collection_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/messages_split_view.dart`, `src/screens/social/together_sections.dart`, `src/screens/splash_screen.dart`, `src/screens/spotlight_experience_screen.dart`, `src/screens/stremio_addons_screen.dart`, `src/screens/subtitle_addons_screen.dart`, `src/screens/supporters_screen.dart`, `src/screens/tv/tv_browse.dart`, `src/screens/tv/tv_collections.dart`, `src/screens/tv/tv_details_screen.dart`, `src/screens/tv/tv_home_shell.dart`, `src/screens/tv/tv_pages.dart`, `src/screens/watch_party/create_party_screen.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/services/accent_settings_controller.dart`, `src/spotlight/spotlight_deck.dart`, `src/theme/profile_styles.dart`, `src/theme/supporter_themes.dart`, `src/widgets/ambient_backdrop.dart`, `src/widgets/brand_logo.dart`, `src/widgets/category_chip.dart`, `src/widgets/collections/collection_actions.dart`, `src/widgets/collections/collection_cover.dart`, `src/widgets/count_badge.dart`, `src/widgets/discovery_prompt_card.dart`, `src/widgets/empty_state.dart`, `src/widgets/error_line.dart`, `src/widgets/glass_button.dart`, `src/widgets/home_profile_button.dart`, `src/widgets/liquid_glass.dart`, `src/widgets/media_card.dart`, `src/widgets/notice_card.dart`, `src/widgets/player/content_advisory_overlay.dart`, `src/widgets/player/custom_video_player.dart`, `src/widgets/player/episode_panel.dart`, `src/widgets/player/party_activity.dart`, `src/widgets/player/party_badge.dart`, `src/widgets/player/paused_overlay.dart`, `src/widgets/player/player_controls.dart`, `src/widgets/player/player_lock_overlay.dart`, `src/widgets/player/player_progress_bar.dart`, `src/widgets/player/player_settings_sheet.dart`, `src/widgets/player/player_sheet.dart`, `src/widgets/player/player_volume_control.dart`, `src/widgets/player/skip_segment_button.dart`, `src/widgets/player/subtitle_picker_sheet.dart`, `src/widgets/player/subtitle_position_panel.dart`, `src/widgets/plugin_library/copy_manifest_button.dart`, `src/widgets/plugin_library/plugin_badges.dart`, `src/widgets/plugin_library/plugin_card.dart`, `src/widgets/plugin_library/plugin_filter_bar.dart`, `src/widgets/plugin_library/plugin_install_button.dart`, `src/widgets/plugin_library/plugin_library_notices.dart`, `src/widgets/plugin_library/plugin_logo.dart`, `src/widgets/plugin_library/plugin_scraper_tile.dart`, `src/widgets/plugin_library/plugin_search_bar.dart`, `src/widgets/plugin_library/plugin_skeleton.dart`, `src/widgets/plugin_library/plugin_stats.dart`, `src/widgets/plugin_manager/plugin_transparency.dart`, `src/widgets/plugin_manager/stremio_addons_entry.dart`, `src/widgets/poster_image.dart`, `src/widgets/profile_avatar.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/provider_installer_modal.dart`, `src/widgets/provider_search_dialog.dart`, `src/widgets/recommendation_feedback_sheet.dart`, `src/widgets/settings/developer_credit.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/settings/tmdb_attribution.dart`, `src/widgets/social/share_dialog.dart`, `src/widgets/social/social_widgets.dart`, `src/widgets/soft_glass_dock.dart`, `src/widgets/supporter_theme_picker.dart`, `src/widgets/tv/tv_focus.dart`, `src/widgets/tv/tv_poster_card.dart`, `src/widgets/update_dialog.dart`, `src/widgets/watch_party/party_chat_panel.dart`, `src/wrapped/wrapped_screen.dart`
 
-**Tests importing it:** `integration_test/embedded_subtitles_fallback_test.dart`, `integration_test/onboarding_shots_test.dart`, `integration_test/together_layout_test.dart`, `integration_test/ui_perf_test.dart`, `integration_test/windows_player_ui_test.dart`, `integration_test/windows_soak_test.dart`, `integration_test/windows_torrent_test.dart`, `test/accent_palette_test.dart`, `test/account_badges_test.dart`, `test/account_test.dart`, `test/analytics_test.dart`, `test/app_icon_test.dart`, `test/avatar_frame_test.dart`, `test/brand_assets_test.dart`, `test/content_advisory_test.dart`, `test/crash_reporter_test.dart`, `test/desktop_gamepad_test.dart`, `test/desktop_redesign_test.dart`, `test/desktop_remove_favorites_test.dart`, `test/desktop_settings_plugins_test.dart`, `test/desktop_top_ten_test.dart`, `test/desktop_ui_test.dart`, `test/details_screens_test.dart`, `test/episode_alerts_test.dart`, `test/friends_polish_test.dart`, `test/genre_onboarding_test.dart`, `test/glass_button_test.dart`, `test/help_support_test.dart`, `test/home_profile_button_test.dart`, `test/player_chrome_theme_test.dart`, `test/player_settings_sheet_test.dart`, `test/player_ui_test.dart`, `test/plugin_library_test.dart`, `test/plugin_manager_test.dart`, `test/profile_customization_test.dart`, `test/profile_layout_test.dart`, `test/profile_screen_test.dart`, `test/profile_test.dart`, `test/reelish_connect_test.dart`, `test/search_library_screens_test.dart`, `test/settings_ui_test.dart`, `test/shared_components_test.dart`, `test/smart_alerts_test.dart`, `test/soft_glass_dock_test.dart`, `test/stremio_addons_screen_test.dart`, `test/supporter_themes_test.dart`, `test/supporters_test.dart`, `test/together_screen_test.dart`, `test/trakt_profile_sync_test.dart`, `test/tv_home_test.dart`, `test/tv_layout_test.dart`, `test/tv_meta_line_test.dart`, `test/tv_support_test.dart`, `test/universal_search_screens_test.dart`, `test/ux_journeys_test.dart`, `test/viewing_stats_test.dart`, `test/watch_party_reliability_test.dart`, `test/watch_party_test.dart`, `test/wrapped_test.dart`
+**Tests importing it:** `integration_test/embedded_subtitles_fallback_test.dart`, `integration_test/onboarding_shots_test.dart`, `integration_test/together_layout_test.dart`, `integration_test/ui_perf_test.dart`, `integration_test/windows_player_ui_test.dart`, `integration_test/windows_soak_test.dart`, `integration_test/windows_torrent_test.dart`, `test/accent_ink_test.dart`, `test/accent_palette_test.dart`, `test/account_badges_test.dart`, `test/account_test.dart`, `test/analytics_test.dart`, `test/app_icon_test.dart`, `test/avatar_frame_test.dart`, `test/brand_assets_test.dart`, `test/content_advisory_test.dart`, `test/crash_reporter_test.dart`, `test/desktop_gamepad_test.dart`, `test/desktop_redesign_test.dart`, `test/desktop_remove_favorites_test.dart`, `test/desktop_settings_plugins_test.dart`, `test/desktop_top_ten_test.dart`, `test/desktop_ui_test.dart`, `test/details_screens_test.dart`, `test/episode_alerts_test.dart`, `test/friends_polish_test.dart`, `test/genre_onboarding_test.dart`, `test/glass_button_test.dart`, `test/help_support_test.dart`, `test/home_profile_button_test.dart`, `test/messages_screen_test.dart`, `test/player_chrome_theme_test.dart`, `test/player_settings_sheet_test.dart`, `test/player_ui_test.dart`, `test/plugin_library_test.dart`, `test/plugin_manager_test.dart`, `test/profile_customization_test.dart`, `test/profile_layout_test.dart`, `test/profile_screen_test.dart`, `test/profile_test.dart`, `test/reelish_connect_test.dart`, `test/search_library_screens_test.dart`, `test/settings_ui_test.dart`, `test/shared_components_test.dart`, `test/smart_alerts_test.dart`, `test/soft_glass_dock_test.dart`, `test/stremio_addons_screen_test.dart`, `test/supporter_themes_test.dart`, `test/supporters_test.dart`, `test/together_screen_test.dart`, `test/trakt_profile_sync_test.dart`, `test/tv_home_test.dart`, `test/tv_layout_test.dart`, `test/tv_meta_line_test.dart`, `test/tv_support_test.dart`, `test/universal_search_screens_test.dart`, `test/ux_journeys_test.dart`, `test/viewing_stats_test.dart`, `test/watch_party_reliability_test.dart`, `test/watch_party_test.dart`, `test/wrapped_test.dart`
 
 ## lib/src/theme/profile_styles.dart
 
-**Source:** [`lib/src/theme/profile_styles.dart`](../../lib/src/theme/profile_styles.dart) · **Platform:** Shared · **Lines:** 376
+**Source:** [`lib/src/theme/profile_styles.dart`](../../lib/src/theme/profile_styles.dart) · **Platform:** Shared · **Lines:** 354
 
 **Purpose:** The profile card's own look: a background, a colour and an animated accent, chosen in Profile > Profile card and seen only by the card's owner.
 
-**Declares:** `ProfileBackdropCollection` (Enum), `ProfileBackdropStyle` (Theme), `ProfileEffect` (Enum), `ProfilePattern` (Enum), `ProfileStyle` (Theme), `SovereignColors` (Theme)
+**Declares:** `ProfileBackdropCollection` (Enum), `ProfileBackdropStyle` (Theme), `ProfileEffect` (Enum), `ProfilePattern` (Enum), `ProfileStyle` (Theme)
 
-**Imports (project):** `src/theme/glass_theme.dart`
+**Imports (project):** `src/theme/glass_theme.dart`, `src/theme/sovereign_colors.dart`
 
 **Packages:** `flutter`
 
-**Imported by:** `src/account/profile_controller.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_style_screen.dart`, `src/widgets/profile_card_backdrop.dart`, `src/widgets/sovereign_laurel.dart`
+**Imported by:** `src/account/profile_controller.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_style_screen.dart`, `src/widgets/profile_card_backdrop.dart`
 
 **Tests importing it:** `test/profile_card_effect_test.dart`, `test/profile_customization_test.dart`
 
@@ -3577,9 +3579,25 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Packages:** `flutter`
 
-**Imported by:** `icon_gallery.dart`, `src/connect/connect_screen.dart`, `src/connect/share_sheet.dart`, `src/desktop/desktop_collections.dart`, `src/desktop/desktop_details_screen.dart`, `src/desktop/desktop_hero.dart`, `src/desktop/desktop_pages.dart`, `src/desktop/desktop_plugins_page.dart`, `src/desktop/desktop_provider_search.dart`, `src/desktop/desktop_settings_page.dart`, `src/desktop/desktop_shell.dart`, `src/desktop/desktop_top_ten.dart`, `src/desktop/desktop_update_dialogs.dart`, `src/desktop/desktop_update_section.dart`, `src/desktop/desktop_widgets.dart`, `src/navigation/app_destination.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/app_information_screens.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/collections/collection_pages.dart`, `src/screens/credits_screen.dart`, `src/screens/first_run_consent_screen.dart`, `src/screens/genre_onboarding_screen.dart`, `src/screens/help_support_screen.dart`, `src/screens/home_screen.dart`, `src/screens/installed_provider_screen.dart`, `src/screens/legal_information_screen.dart`, `src/screens/library_screen.dart`, `src/screens/media_details_screen.dart`, `src/screens/notification_settings_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/plugin_collection_screen.dart`, `src/screens/plugin_details_screen.dart`, `src/screens/plugin_library_screen.dart`, `src/screens/plugins_screen.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/recommendation_settings_screen.dart`, `src/screens/search/search_cards.dart`, `src/screens/search/search_detail_screens.dart`, `src/screens/search/search_filter_bar.dart`, `src/screens/search/source_availability.dart`, `src/screens/search/universal_search_screen.dart`, `src/screens/search/universal_search_view.dart`, `src/screens/sign_in_screen.dart`, `src/screens/social/conversation_options_screen.dart`, `src/screens/social/friend_collection_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/messages_split_view.dart`, `src/screens/social/together_sections.dart`, `src/screens/spotlight_experience_screen.dart`, `src/screens/stremio_addons_screen.dart`, `src/screens/subtitle_addons_screen.dart`, `src/screens/supporters_screen.dart`, `src/screens/tv/tv_browse.dart`, `src/screens/tv/tv_collections.dart`, `src/screens/tv/tv_details_screen.dart`, `src/screens/tv/tv_home_shell.dart`, `src/screens/tv/tv_pages.dart`, `src/screens/watch_party/create_party_screen.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/widgets/account_badges.dart`, `src/widgets/analytics_consent_dialog.dart`, `src/widgets/app_update_flow.dart`, `src/widgets/collections/collection_actions.dart`, `src/widgets/collections/collection_cover.dart`, `src/widgets/crash_report_consent_dialog.dart`, `src/widgets/discovery_prompt_card.dart`, `src/widgets/follow_alert_button.dart`, `src/widgets/media_card.dart`, `src/widgets/player/audio_track_sheet.dart`, `src/widgets/player/episode_panel.dart`, `src/widgets/player/party_activity.dart`, `src/widgets/player/party_badge.dart`, `src/widgets/player/paused_overlay.dart`, `src/widgets/player/player_controls.dart`, `src/widgets/player/player_lock_overlay.dart`, `src/widgets/player/player_settings_sheet.dart`, `src/widgets/player/player_sheet.dart`, `src/widgets/player/player_volume_control.dart`, `src/widgets/player/skip_segment_button.dart`, `src/widgets/player/stream_selector_sheet.dart`, `src/widgets/player/subtitle_picker_sheet.dart`, `src/widgets/player/subtitle_position_panel.dart`, `src/widgets/plugin_library/copy_manifest_button.dart`, `src/widgets/plugin_library/plugin_badges.dart`, `src/widgets/plugin_library/plugin_card.dart`, `src/widgets/plugin_library/plugin_filter_bar.dart`, `src/widgets/plugin_library/plugin_install_button.dart`, `src/widgets/plugin_library/plugin_library_notices.dart`, `src/widgets/plugin_library/plugin_logo.dart`, `src/widgets/plugin_library/plugin_search_bar.dart`, `src/widgets/plugin_manager/plugin_transparency.dart`, `src/widgets/plugin_manager/stremio_addons_entry.dart`, `src/widgets/poster_image.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/provider_installer_modal.dart`, `src/widgets/recommendation_feedback_sheet.dart`, `src/widgets/settings/addon_settings_tile.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/social/social_widgets.dart`, `src/widgets/soft_glass_dock.dart`, `src/widgets/supporter_theme_picker.dart`, `src/widgets/tv/tv_focus.dart`, `src/widgets/tv/tv_poster_card.dart`, `src/widgets/update_dialog.dart`, `src/widgets/watch_party/party_chat_panel.dart`, `src/wrapped/wrapped_screen.dart`
+**Imported by:** `icon_gallery.dart`, `src/connect/connect_screen.dart`, `src/connect/share_sheet.dart`, `src/desktop/desktop_collections.dart`, `src/desktop/desktop_details_screen.dart`, `src/desktop/desktop_hero.dart`, `src/desktop/desktop_pages.dart`, `src/desktop/desktop_plugins_page.dart`, `src/desktop/desktop_provider_search.dart`, `src/desktop/desktop_settings_page.dart`, `src/desktop/desktop_shell.dart`, `src/desktop/desktop_top_ten.dart`, `src/desktop/desktop_update_dialogs.dart`, `src/desktop/desktop_update_section.dart`, `src/desktop/desktop_widgets.dart`, `src/navigation/app_destination.dart`, `src/screens/account_settings_screen.dart`, `src/screens/app_icon_settings_screen.dart`, `src/screens/app_information_screens.dart`, `src/screens/avatar_frames_screen.dart`, `src/screens/collections/collection_pages.dart`, `src/screens/credits_screen.dart`, `src/screens/first_run_consent_screen.dart`, `src/screens/genre_onboarding_screen.dart`, `src/screens/help_support_screen.dart`, `src/screens/home_screen.dart`, `src/screens/installed_provider_screen.dart`, `src/screens/legal_information_screen.dart`, `src/screens/library_screen.dart`, `src/screens/media_details_screen.dart`, `src/screens/notification_settings_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/screens/plugin_collection_screen.dart`, `src/screens/plugin_details_screen.dart`, `src/screens/plugin_library_screen.dart`, `src/screens/plugins_screen.dart`, `src/screens/profile_screen.dart`, `src/screens/profile_stats_screen.dart`, `src/screens/profile_style_screen.dart`, `src/screens/recommendation_settings_screen.dart`, `src/screens/search/search_cards.dart`, `src/screens/search/search_detail_screens.dart`, `src/screens/search/search_filter_bar.dart`, `src/screens/search/source_availability.dart`, `src/screens/search/universal_search_screen.dart`, `src/screens/search/universal_search_view.dart`, `src/screens/sign_in_screen.dart`, `src/screens/social/conversation_options_screen.dart`, `src/screens/social/friend_collection_screen.dart`, `src/screens/social/friends_privacy_screen.dart`, `src/screens/social/friends_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/messages_split_view.dart`, `src/screens/social/together_sections.dart`, `src/screens/spotlight_experience_screen.dart`, `src/screens/stremio_addons_screen.dart`, `src/screens/subtitle_addons_screen.dart`, `src/screens/supporters_screen.dart`, `src/screens/tv/tv_browse.dart`, `src/screens/tv/tv_collections.dart`, `src/screens/tv/tv_details_screen.dart`, `src/screens/tv/tv_home_shell.dart`, `src/screens/tv/tv_pages.dart`, `src/screens/watch_party/create_party_screen.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/screens/watch_party/party_desktop.dart`, `src/screens/watch_party/party_widgets.dart`, `src/screens/watch_party/waiting_room_screen.dart`, `src/widgets/account_badges.dart`, `src/widgets/analytics_consent_dialog.dart`, `src/widgets/app_update_flow.dart`, `src/widgets/collections/collection_actions.dart`, `src/widgets/collections/collection_cover.dart`, `src/widgets/crash_report_consent_dialog.dart`, `src/widgets/discovery_prompt_card.dart`, `src/widgets/error_line.dart`, `src/widgets/follow_alert_button.dart`, `src/widgets/media_card.dart`, `src/widgets/player/audio_track_sheet.dart`, `src/widgets/player/episode_panel.dart`, `src/widgets/player/party_activity.dart`, `src/widgets/player/party_badge.dart`, `src/widgets/player/paused_overlay.dart`, `src/widgets/player/player_controls.dart`, `src/widgets/player/player_lock_overlay.dart`, `src/widgets/player/player_settings_sheet.dart`, `src/widgets/player/player_sheet.dart`, `src/widgets/player/player_volume_control.dart`, `src/widgets/player/skip_segment_button.dart`, `src/widgets/player/stream_selector_sheet.dart`, `src/widgets/player/subtitle_picker_sheet.dart`, `src/widgets/player/subtitle_position_panel.dart`, `src/widgets/plugin_library/copy_manifest_button.dart`, `src/widgets/plugin_library/plugin_badges.dart`, `src/widgets/plugin_library/plugin_card.dart`, `src/widgets/plugin_library/plugin_filter_bar.dart`, `src/widgets/plugin_library/plugin_install_button.dart`, `src/widgets/plugin_library/plugin_library_notices.dart`, `src/widgets/plugin_library/plugin_logo.dart`, `src/widgets/plugin_library/plugin_search_bar.dart`, `src/widgets/plugin_manager/plugin_transparency.dart`, `src/widgets/plugin_manager/stremio_addons_entry.dart`, `src/widgets/poster_image.dart`, `src/widgets/profile_avatar_picker.dart`, `src/widgets/provider_installer_modal.dart`, `src/widgets/recommendation_feedback_sheet.dart`, `src/widgets/settings/addon_settings_tile.dart`, `src/widgets/settings/settings_components.dart`, `src/widgets/social/social_widgets.dart`, `src/widgets/soft_glass_dock.dart`, `src/widgets/supporter_theme_picker.dart`, `src/widgets/tv/tv_focus.dart`, `src/widgets/tv/tv_poster_card.dart`, `src/widgets/update_dialog.dart`, `src/widgets/watch_party/party_chat_panel.dart`, `src/wrapped/wrapped_screen.dart`
 
-**Tests importing it:** `test/desktop_redesign_test.dart`, `test/details_screens_test.dart`, `test/home_startup_budget_test.dart`, `test/media_card_test.dart`, `test/messages_screen_test.dart`, `test/player_ui_test.dart`, `test/reelish_icons_test.dart`, `test/settings_ui_test.dart`, `test/shared_collections_test.dart`, `test/shared_components_test.dart`, `test/spotlight_motion_test.dart`, `test/stremio_addons_screen_test.dart`, `test/tv_meta_line_test.dart`
+**Tests importing it:** `test/accent_ink_test.dart`, `test/desktop_redesign_test.dart`, `test/details_screens_test.dart`, `test/home_startup_budget_test.dart`, `test/media_card_test.dart`, `test/messages_screen_test.dart`, `test/player_ui_test.dart`, `test/reelish_icons_test.dart`, `test/settings_ui_test.dart`, `test/shared_collections_test.dart`, `test/shared_components_test.dart`, `test/spotlight_motion_test.dart`, `test/stremio_addons_screen_test.dart`, `test/tv_meta_line_test.dart`
+
+## lib/src/theme/sovereign_colors.dart
+
+**Source:** [`lib/src/theme/sovereign_colors.dart`](../../lib/src/theme/sovereign_colors.dart) · **Platform:** Shared · **Lines:** 50
+
+**Purpose:** Imperial Garnet: the one palette of the Founder's Sovereign treatments.
+
+**Declares:** `SovereignColors` (Theme)
+
+**Imports (project):** none
+
+**Packages:** `flutter`
+
+**Imported by:** `src/screens/profile_screen.dart`, `src/theme/avatar_frames.dart`, `src/theme/profile_styles.dart`, `src/theme/supporter_themes.dart`, `src/widgets/account_badges.dart`, `src/widgets/avatar_frame.dart`, `src/widgets/profile_card_backdrop.dart`, `src/widgets/sovereign_laurel.dart`, `src/widgets/supporter_theme_picker.dart`
+
+**Tests importing it:** `test/sovereign_colors_test.dart`, `test/supporter_themes_test.dart`
 
 ## lib/src/theme/supporter_themes.dart
 
@@ -3589,7 +3607,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Declares:** `_BackdropPainter` (Painter), `SupporterAvatarRing` (Widget), `SupporterTheme` (Theme), `SupporterThemeBackdrop` (Widget), `ThemeCollection` (Enum), `ThemeOrnament` (Enum)
 
-**Imports (project):** `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/theme_tokens.dart`
+**Imports (project):** `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/sovereign_colors.dart`, `src/theme/theme_tokens.dart`
 
 **Packages:** `flutter`
 
@@ -3761,13 +3779,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/widgets/account_badges.dart
 
-**Source:** [`lib/src/widgets/account_badges.dart`](../../lib/src/widgets/account_badges.dart) · **Platform:** Shared · **Lines:** 256
+**Source:** [`lib/src/widgets/account_badges.dart`](../../lib/src/widgets/account_badges.dart) · **Platform:** Shared · **Lines:** 263
 
 **Purpose:** The badges an account can carry, as identity capsules.
 
 **Declares:** `_Capsule` (Widget), `CapsuleMetrics` (Class), `_Emblem` (Widget), `FounderBadge` (Widget), `FounderEmblem` (Widget), `SupporterBadge` (Widget), `SupporterEmblem` (Widget)
 
-**Imports (project):** `src/theme/design_tokens.dart`, `src/theme/reelish_icons.dart`
+**Imports (project):** `src/theme/design_tokens.dart`, `src/theme/reelish_icons.dart`, `src/theme/sovereign_colors.dart`
 
 **Packages:** `flutter`
 
@@ -3843,15 +3861,15 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/widgets/avatar_frame.dart
 
-**Source:** [`lib/src/widgets/avatar_frame.dart`](../../lib/src/widgets/avatar_frame.dart) · **Platform:** Shared · **Lines:** 1009
+**Source:** [`lib/src/widgets/avatar_frame.dart`](../../lib/src/widgets/avatar_frame.dart) · **Platform:** Shared · **Lines:** 1000
 
 **Purpose:** Draws an avatar frame (lib/src/theme/avatar_frames.dart) around any avatar: a Trakt picture, a photo, a preset or the initial, at any size, all in code.
 
-**Declares:** `AvatarFrame` (Widget), `AvatarFrameRim` (Widget), `_AvatarFrameState` (Widget state), `_BackPainter` (Painter), `FounderRingColors` (Class), `_FrontPainter` (Painter), `_LaurelPainter` (Painter), `_LaurelShape` (Typedef), `_LightPainter` (Painter), `_SheenPainter` (Painter)
+**Declares:** `AvatarFrame` (Widget), `AvatarFrameRim` (Widget), `_AvatarFrameState` (Widget state), `_BackPainter` (Painter), `_FrontPainter` (Painter), `_LaurelPainter` (Painter), `_LaurelShape` (Typedef), `_LightPainter` (Painter), `_SheenPainter` (Painter)
 
 **Top-level functions:** `_ringShader`
 
-**Imports (project):** `src/account/avatar_frames.dart`, `src/theme/avatar_frames.dart`
+**Imports (project):** `src/account/avatar_frames.dart`, `src/theme/avatar_frames.dart`, `src/theme/sovereign_colors.dart`
 
 **Packages:** `flutter`
 
@@ -3937,7 +3955,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Imported by:** `src/desktop/desktop_shell.dart`, `src/screens/social/together_sections.dart`, `src/screens/tv/tv_home_shell.dart`, `src/widgets/soft_glass_dock.dart`
 
-**Tests importing it:** `test/shared_components_test.dart`
+**Tests importing it:** `test/accent_ink_test.dart`, `test/shared_components_test.dart`
 
 ## lib/src/widgets/crash_report_consent_dialog.dart
 
@@ -3986,6 +4004,22 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 **Imported by:** `src/screens/collections/collection_pages.dart`, `src/screens/home_screen.dart`, `src/screens/social/messages_screen.dart`, `src/screens/social/messages_split_view.dart`
 
 **Tests importing it:** `test/shared_components_test.dart`
+
+## lib/src/widgets/error_line.dart
+
+**Source:** [`lib/src/widgets/error_line.dart`](../../lib/src/widgets/error_line.dart) · **Platform:** Shared · **Lines:** 44
+
+**Purpose:** A short error under a form or beside the button that failed.
+
+**Declares:** `ErrorLine` (Widget)
+
+**Imports (project):** `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`
+
+**Packages:** `flutter`
+
+**Imported by:** `src/connect/share_sheet.dart`, `src/screens/watch_party/create_party_screen.dart`, `src/screens/watch_party/join_party_screen.dart`, `src/widgets/provider_installer_modal.dart`, `src/widgets/social/share_dialog.dart`
+
+**Tests importing it:** `test/accent_ink_test.dart`
 
 ## lib/src/widgets/follow_alert_button.dart
 
@@ -4749,13 +4783,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/widgets/profile_card_backdrop.dart
 
-**Source:** [`lib/src/widgets/profile_card_backdrop.dart`](../../lib/src/widgets/profile_card_backdrop.dart) · **Platform:** Shared · **Lines:** 523 · **Branches on:** isTv
+**Source:** [`lib/src/widgets/profile_card_backdrop.dart`](../../lib/src/widgets/profile_card_backdrop.dart) · **Platform:** Shared · **Lines:** 524 · **Branches on:** isTv
 
 **Purpose:** Draws the profile card's chosen background and its animated accent (lib/src/theme/profile_styles.dart), all in code: no images, nothing to download or cache.
 
 **Declares:** `_BackdropPainter` (Painter), `_EffectPainter` (Painter), `ProfileCardBackdrop` (Widget), `ProfileCardEffect` (Widget), `_ProfileCardEffectState` (Widget state)
 
-**Imports (project):** `src/platform/device_capabilities.dart`, `src/theme/profile_styles.dart`, `src/widgets/sovereign_laurel.dart`
+**Imports (project):** `src/platform/device_capabilities.dart`, `src/theme/profile_styles.dart`, `src/theme/sovereign_colors.dart`, `src/widgets/sovereign_laurel.dart`
 
 **Packages:** `flutter`
 
@@ -4765,13 +4799,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/widgets/provider_installer_modal.dart
 
-**Source:** [`lib/src/widgets/provider_installer_modal.dart`](../../lib/src/widgets/provider_installer_modal.dart) · **Platform:** Shared · **Lines:** 183 · **Branches on:** usesTvLayout
+**Source:** [`lib/src/widgets/provider_installer_modal.dart`](../../lib/src/widgets/provider_installer_modal.dart) · **Platform:** Shared · **Lines:** 184 · **Branches on:** usesTvLayout
 
 **Purpose:** The sheet for installing a provider repository from a manifest URL.
 
 **Declares:** `ProviderInstallerModal` (Widget), `_ProviderInstallerModalState` (Widget state)
 
-**Imports (project):** `src/platform/device_capabilities.dart`, `src/services/provider_plugin_service.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/widgets/glass_box.dart`, `src/widgets/glass_button.dart`, `src/widgets/tv/tv_focus.dart`
+**Imports (project):** `src/platform/device_capabilities.dart`, `src/services/provider_plugin_service.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/widgets/error_line.dart`, `src/widgets/glass_box.dart`, `src/widgets/glass_button.dart`, `src/widgets/tv/tv_focus.dart`
 
 **Packages:** `flutter`
 
@@ -4893,7 +4927,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/widgets/social/share_dialog.dart
 
-**Source:** [`lib/src/widgets/social/share_dialog.dart`](../../lib/src/widgets/social/share_dialog.dart) · **Platform:** Shared · **Lines:** 231 · **Branches on:** isTv
+**Source:** [`lib/src/widgets/social/share_dialog.dart`](../../lib/src/widgets/social/share_dialog.dart) · **Platform:** Shared · **Lines:** 229 · **Branches on:** isTv
 
 **Purpose:** Share with friends: pick up to ten friends, add a short note (not on TV, where typing is awkward) and send a title from its details page.
 
@@ -4901,7 +4935,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Top-level functions:** `shareSummary`, `shareWithFriends`
 
-**Imports (project):** `src/models/media_item.dart`, `src/platform/device_capabilities.dart`, `src/social/friends_controller.dart`, `src/social/recommendations_controller.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/widgets/social/social_widgets.dart`
+**Imports (project):** `src/models/media_item.dart`, `src/platform/device_capabilities.dart`, `src/social/friends_controller.dart`, `src/social/recommendations_controller.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/widgets/error_line.dart`, `src/widgets/social/social_widgets.dart`
 
 **Packages:** `flutter`
 
@@ -4949,13 +4983,13 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Source:** [`lib/src/widgets/sovereign_laurel.dart`](../../lib/src/widgets/sovereign_laurel.dart) · **Platform:** Shared · **Lines:** 214
 
-**Purpose:** The golden laurel of Sovereign Edition, the Founder's own profile card (FounderPerk.founderProfileCard): the branch geometry, the engraved seal the card's background carries, and the "Sovereign Edition" designation by the name.
+**Purpose:** The platinum laurel of Sovereign Edition, the Founder's own profile card (FounderPerk.founderProfileCard): the branch geometry, the engraved seal the card's background carries, and the "Sovereign Edition" designation by the name.
 
 **Declares:** `SovereignEditionMark` (Widget), `_SprigPainter` (Painter)
 
 **Top-level functions:** `_leaf`, `paintSovereignSeal`
 
-**Imports (project):** `src/theme/design_tokens.dart`, `src/theme/profile_styles.dart`
+**Imports (project):** `src/theme/design_tokens.dart`, `src/theme/sovereign_colors.dart`
 
 **Packages:** `flutter`
 
@@ -4973,7 +5007,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Top-level functions:** `_ambient`
 
-**Imports (project):** `src/platform/device_capabilities.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/theme/supporter_themes.dart`, `src/theme/theme_tokens.dart`, `src/widgets/tv/tv_focus.dart`
+**Imports (project):** `src/platform/device_capabilities.dart`, `src/theme/design_tokens.dart`, `src/theme/glass_theme.dart`, `src/theme/reelish_icons.dart`, `src/theme/sovereign_colors.dart`, `src/theme/supporter_themes.dart`, `src/theme/theme_tokens.dart`, `src/widgets/tv/tv_focus.dart`
 
 **Packages:** `flutter`
 

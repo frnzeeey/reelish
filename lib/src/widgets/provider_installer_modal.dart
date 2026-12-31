@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../platform/device_capabilities.dart';
 import '../services/provider_plugin_service.dart';
 import '../theme/glass_theme.dart';
+import 'error_line.dart';
 import 'glass_box.dart';
 import 'tv/tv_focus.dart';
 import 'glass_button.dart';
@@ -157,7 +158,7 @@ class _ProviderInstallerModalState extends State<ProviderInstallerModal> {
                 ),
               if (_error != null) ...[
                 const SizedBox(height: 10),
-                Text(_error!, style: const TextStyle(color: GlassTheme.danger)),
+                ErrorLine(_error!),
               ],
               if (_success != null) ...[
                 const SizedBox(height: 10),

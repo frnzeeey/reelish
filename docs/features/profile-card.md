@@ -73,16 +73,16 @@ unchanged.
 
 The Founder's own card, in the Founder Collection with the Sovereign Edition
 theme, the Sovereign Crest icon and the Sovereign frame. Its signature is the
-golden laurel; the gold is in fine lines, never in fills.
+platinum laurel; the platinum is in fine lines, never in fills.
 
-- **Look:** Golden Wine (`SovereignColors` in `profile_styles.dart`): deep wine
-  rising from a warm charcoal, a soft royal-wine light behind the avatar, a
-  champagne light along the top edge, a champagne hairline frame inset from the
+- **Look:** Imperial Garnet (`SovereignColors` in `sovereign_colors.dart`, shared
+  with the theme): garnet lacquer rising from near-black, a soft garnet light
+  behind the avatar, a platinum light along the top edge, a platinum hairline frame inset from the
   card's edge, and a faint engraved laurel seal to the right. Above the name,
   "SOVEREIGN EDITION" between two laurel sprigs (`SovereignEditionMark`,
   `lib/src/widgets/sovereign_laurel.dart`). The card's colour defaults to
-  champagne (ring, edit button, counts), the Founder badge takes its champagne
-  finish, and the card's border is champagne. A chosen preset colour or effect
+  platinum (ring, edit button, counts), the Founder badge takes its garnet
+  finish, and the card's border is platinum. A chosen preset colour or effect
   still applies over it; the theme, the avatar and the avatar frame are
   untouched. The leaves follow the Sovereign frame's laurel.
 - **Layouts:** stacked on phones (the mark above the avatar, with room for the

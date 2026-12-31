@@ -424,10 +424,10 @@ class _IconChoiceState extends State<_IconChoice> {
                                 width: 2,
                               ),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               ReelishIcons.check,
                               size: 14,
-                              color: Colors.white,
+                              color: GlassTheme.onPrimary,
                             ),
                           ),
                         ),

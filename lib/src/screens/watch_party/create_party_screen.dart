@@ -13,6 +13,7 @@ import '../../theme/design_tokens.dart';
 import '../../theme/glass_theme.dart';
 import '../../watch_party/party_models.dart';
 import '../../watch_party/watch_party_controller.dart';
+import '../../widgets/error_line.dart';
 import '../../widgets/settings/settings_components.dart';
 import 'party_desktop.dart';
 import 'party_widgets.dart';
@@ -218,10 +219,9 @@ class _CreatePartyScreenState extends State<CreatePartyScreen> {
                                     fontSize: AppTextSize.bodySmall,
                                   ),
                                 )
-                              : Text(
+                              : ErrorLine(
                                   _error!,
                                   style: const TextStyle(
-                                    color: GlassTheme.danger,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -269,11 +269,7 @@ class _CreatePartyScreenState extends State<CreatePartyScreen> {
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpace.sm),
-                child: Text(
-                  _error!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: GlassTheme.danger),
-                ),
+                child: ErrorLine(_error!, centered: true),
               ),
             SizedBox(
               height: 54,

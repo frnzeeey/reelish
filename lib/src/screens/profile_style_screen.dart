@@ -213,8 +213,8 @@ class _ProfileStyleScreenState extends State<ProfileStyleScreen> {
               ProfileBackdropCollection.sovereign,
               label: 'FOUNDER COLLECTION',
               description:
-                  'Yours alone, as the creator of Reelish: golden laurel on '
-                  'deep wine. Your colour and effect still apply.',
+                  'Yours alone, as the creator of Reelish: platinum laurel '
+                  'on garnet lacquer. Your colour and effect still apply.',
               perk: perk,
             ),
           for (final collection in ProfileBackdropCollection.values)

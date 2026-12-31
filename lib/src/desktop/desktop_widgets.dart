@@ -517,9 +517,13 @@ class _HoverShade extends StatelessWidget {
               color: GlassTheme.primary,
               shape: BoxShape.circle,
             ),
-            child: const Padding(
-              padding: EdgeInsets.all(7),
-              child: Icon(ReelishIcons.play, size: 18, color: Colors.white),
+            child: Padding(
+              padding: const EdgeInsets.all(7),
+              child: Icon(
+                ReelishIcons.play,
+                size: 18,
+                color: GlassTheme.onPrimary,
+              ),
             ),
           ),
         ],
@@ -575,9 +579,13 @@ class _ResumeOverlay extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Padding(
-              padding: EdgeInsets.all(12),
-              child: Icon(ReelishIcons.play, size: 26, color: Colors.white),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Icon(
+                ReelishIcons.play,
+                size: 26,
+                color: GlassTheme.onPrimary,
+              ),
             ),
           ),
         ),

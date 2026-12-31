@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import 'design_tokens.dart';
 import 'glass_theme.dart';
+import 'sovereign_colors.dart';
 import 'theme_tokens.dart';
 
 /// The ornament a theme adds to its backdrop, drawn once and cheaply.
@@ -289,33 +290,32 @@ class SupporterTheme {
     ornament: ThemeOrnament.sheen,
   );
 
-  /// Sovereign Edition, the Founder Collection's theme: obsidian pages lit
-  /// in midnight violet, with champagne gold kept for the accent, the
-  /// hairlines and the profile. Distinct from Obsidian Gold, whose light is
-  /// gold too: here the pages glow violet and the gold is the detail.
+  /// Sovereign Edition, the Founder Collection's theme, in Imperial Garnet
+  /// ([SovereignColors]): near-black wine pages, garnet lacquer for what can
+  /// be pressed, and pale platinum for hairlines and fine marks. Kept apart
+  /// from Rosé Noir, whose pink sits on plum, by its redder accent, neutral
+  /// platinum and darker, quieter page light.
   static const sovereign = SupporterTheme(
     id: 'sovereign',
     name: 'Sovereign Edition',
-    description: 'Obsidian black, champagne gold and midnight violet',
+    description: 'Imperial Garnet: garnet lacquer and pale platinum',
     surfaces: ThemeSurfaces(
-      background: Color(0xFF090A12),
-      surface: Color(0xFF151326),
-      raised: Color(0xFF1D1A33),
-      textPrimary: Color(0xFFE8E4F0),
-      textSecondary: Color(0xFFA7A0B8),
-      // Champagne hairlines, kept quiet so they read as a finish.
-      borderOverride: Color(0x24D6B779),
-      // Translucent charcoal glass, tinted toward the night.
-      glassTintOverride: Color(0xFF100F1C),
-      ambient: Color(0xFFA78BFA),
+      background: SovereignColors.background,
+      surface: SovereignColors.surface,
+      raised: SovereignColors.raised,
+      textPrimary: SovereignColors.text,
+      textSecondary: SovereignColors.textSecondary,
+      // Platinum hairlines, kept quiet so they read as a finish.
+      borderOverride: Color(0x24E5D7D9),
+      ambient: SovereignColors.wine,
     ),
-    primary: Color(0xFFD6B779),
-    light: Color(0xFFEAD7A8),
-    deepAccent: Color(0xFFB0904F),
-    glow: Color(0xFFD6B779),
-    second: Color(0xFFA78BFA),
-    deep: Color(0xFF110F20),
-    ink: Color(0xFFEAD7A8),
+    primary: SovereignColors.garnet,
+    light: SovereignColors.garnetLight,
+    deepAccent: SovereignColors.garnetDeep,
+    glow: SovereignColors.garnet,
+    second: SovereignColors.wine,
+    deep: Color(0xFF1B1018),
+    ink: SovereignColors.platinum,
     ornament: ThemeOrnament.crest,
     collection: ThemeCollection.founder,
   );
@@ -377,6 +377,9 @@ class _BackdropPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
+    // Sovereign keeps its garnet for details: its broad lights are the deep
+    // wine, which needs more strength than the other themes' bright ones.
+    final crest = theme.ornament == ThemeOrnament.crest;
     canvas.drawRect(
       rect,
       Paint()
@@ -386,22 +389,19 @@ class _BackdropPainter extends CustomPainter {
           colors: [
             Color.lerp(theme.deep, theme.second, .18)!,
             theme.deep,
-            const Color(0xFF101015),
+            crest ? theme.surfaces.background : const Color(0xFF101015),
           ],
           stops: const [0, .55, 1],
         ).createShader(rect),
     );
     final longest = math.max(size.width, size.height);
-    // Sovereign keeps its gold for details: a broad gold light reads as
-    // brown on its violet night, so the night's violet leads instead.
-    final crest = theme.ornament == ThemeOrnament.crest;
     _light(
       canvas,
       rect,
       const Alignment(-.85, -.9),
       longest * .75,
       crest
-          ? theme.second.withValues(alpha: .22)
+          ? theme.second.withValues(alpha: .46)
           : theme.glow.withValues(alpha: .34),
     );
     _light(
@@ -409,7 +409,7 @@ class _BackdropPainter extends CustomPainter {
       rect,
       const Alignment(1.05, 1.1),
       longest * .7,
-      theme.second.withValues(alpha: crest ? .18 : .26),
+      theme.second.withValues(alpha: crest ? .36 : .26),
     );
 
     switch (theme.ornament) {
@@ -436,8 +436,8 @@ class _BackdropPainter extends CustomPainter {
             ).createShader(rect),
         );
       case ThemeOrnament.crest:
-        // Sovereign: a band of midnight violet across the card, a soft
-        // champagne light along the top edge, and one fine champagne sheen.
+        // Sovereign: a band of garnet lacquer across the card, a soft
+        // garnet light along the top edge, and one fine platinum sheen.
         // Painted once; no animation.
         canvas.drawRect(
           rect,
@@ -446,7 +446,7 @@ class _BackdropPainter extends CustomPainter {
               center: const Alignment(0, -1.4),
               radius: .9,
               colors: [
-                theme.glow.withValues(alpha: .16),
+                theme.glow.withValues(alpha: .12),
                 theme.glow.withValues(alpha: 0),
               ],
             ).createShader(rect),
@@ -476,9 +476,9 @@ class _BackdropPainter extends CustomPainter {
           Paint()
             ..shader = LinearGradient(
               colors: [
-                theme.second.withValues(alpha: 0),
-                theme.second.withValues(alpha: .14),
-                theme.second.withValues(alpha: 0),
+                theme.deepAccent.withValues(alpha: 0),
+                theme.deepAccent.withValues(alpha: .16),
+                theme.deepAccent.withValues(alpha: 0),
               ],
             ).createShader(rect)
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
@@ -592,8 +592,8 @@ class SupporterAvatarRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Sovereign's ring is all champagne, catching the light like metal,
-    // over a faint violet halo; the other themes ring in both their lights.
+    // Sovereign's ring is garnet lacquer with a platinum glint, over a
+    // faint wine halo; the other themes ring in both their lights.
     final crest = theme.ornament == ThemeOrnament.crest;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -607,7 +607,7 @@ class SupporterAvatarRing extends StatelessWidget {
         boxShadow: [
           if (crest)
             BoxShadow(
-              color: theme.second.withValues(alpha: .30),
+              color: theme.second.withValues(alpha: .45),
               blurRadius: 30,
             ),
           BoxShadow(

@@ -78,11 +78,12 @@ Sovereign Crest (`sovereign_crest`, group `AppIconGroup.founder`) is the
 Founder's own icon, the launcher companion of the Sovereign Edition
 [theme](supporter-themes.md#the-founder-collection). It is the Reelish emblem
 (`assets/icons/reelish_app_emblem.png`, filled through
-`tool/branding/emblem_clean.png`) in champagne gold (`#D6B779`, highlights in
-pale platinum `#F3DCA7`), wearing the Founder Collection's crown,
-on obsidian (`#090A12`) with a restrained midnight-violet glow (`#A78BFA`). The
-crown is the same one that tops the Founder's profile frame, and a champagne
-laurel wreath, drawn with that frame's leaves, encircles both.
+`tool/branding/emblem_clean.png`) in garnet lacquer (`#E47C88`), wearing the
+Founder Collection's crown in platinum (`#E5D7D9`), on near-black wine
+(`#100B10`) with a restrained garnet glow (`#A9475B`): Imperial Garnet, the
+theme's palette. The crown is the same one that tops the Founder's profile
+frame, and a platinum laurel wreath, drawn with that frame's leaves, encircles
+both.
 
 Windows and Android TV cannot switch launcher icons (see the top of this page),
 so the App icon page, and with it Sovereign Crest, appears on Android phones and
@@ -119,10 +120,12 @@ Previews for the screen are 192 px PNGs in `assets/images/app_icons/`.
   it.
 
 - Sovereign Crest: `tool/branding/generate_sovereign_crest.mjs`, also with
-  CanvasKit. The gold fills the clean mark
+  CanvasKit. The garnet fills the clean mark
   (`tool/branding/launcher_monochrome.png`, the logo without its shadow), with
   `logo_icon.png`'s own shadow underneath in dark ink, and the crown from
-  `tool/branding/sovereign_shared.mjs` above, inside a laurel wreath. Its layers
+  `tool/branding/sovereign_shared.mjs` above, inside a laurel wreath. That file
+  holds the palette, a copy of `SovereignColors` which `sovereign_colors_test`
+  keeps in step. Its layers
   are 432 px PNGs in
   `drawable-nodpi/`: the foreground, the monochrome silhouette and the
   background. The script sizes the wreath by measuring its rendered pixels, so

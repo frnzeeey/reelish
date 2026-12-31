@@ -5,6 +5,8 @@
 // entries here and in frames.ts; never rename an id.
 import 'package:flutter/material.dart';
 
+import 'sovereign_colors.dart';
+
 /// The shelf a frame sits on in the collection.
 enum FrameCollection {
   elegant('Elegant'),
@@ -265,19 +267,19 @@ class AvatarFrameStyle {
     limitedUntil: DateTime.utc(2027, 1, 31),
   );
 
-  /// The Founder's frame, Sovereign: champagne gold, laurel and crown. Its id
-  /// stays 'founder', as the Reelish API stores it.
+  /// The Founder's frame, Sovereign: a platinum laurel and crown over a
+  /// garnet light. Its id stays 'founder', as the Reelish API stores it.
   static const founder = AvatarFrameStyle(
     id: 'founder',
     name: 'Sovereign',
-    description: 'Champagne laurel and crown, for the creator of Reelish',
+    description: 'Platinum laurel and crown, for the creator of Reelish',
     collection: FrameCollection.special,
     colors: [
-      Color(0xFFD6B779),
-      Color(0xFFB08D50),
-      Color(0xFFD6B779),
-      Color(0xFFF3DCA7),
-      Color(0xFFD6B779),
+      SovereignColors.platinum,
+      SovereignColors.platinumShade,
+      SovereignColors.platinum,
+      SovereignColors.platinumLight,
+      SovereignColors.platinum,
     ],
     ornament: FrameOrnament.laurel,
     motion: FrameMotion.sheen,

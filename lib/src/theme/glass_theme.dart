@@ -108,6 +108,26 @@ abstract final class GlassTheme {
   static void setAccent(AccentPalette value) => _accent = value;
 
   static Color get primary => _accent.primary;
+
+  /// Text and icons on an accent fill (chat bubbles, count badges, check
+  /// marks). White is too faint on every accent Reelish offers.
+  static Color get onPrimary => inkOn(_accent.primary);
+
+  /// [onPrimary] for another [fill]: whichever of the page and its text
+  /// colour, one always dark and the other light, reads better on it.
+  static Color inkOn(Color fill, [ThemeSurfaces? surfaces]) {
+    final s = surfaces ?? _surfaces;
+    double contrast(Color ink) {
+      final a = ink.computeLuminance() + .05;
+      final b = fill.computeLuminance() + .05;
+      return a > b ? a / b : b / a;
+    }
+
+    return contrast(s.background) >= contrast(s.textPrimary)
+        ? s.background
+        : s.textPrimary;
+  }
+
   static Color get coralBright => _accent.bright;
   static Color get coralDark => _accent.dark;
   static Color get coralGlow => _accent.primary.withValues(alpha: .2);
@@ -186,6 +206,11 @@ abstract final class GlassTheme {
   /// with an icon or words, never colour alone.
   static const warning = Color(0xFFFFB547);
   static const danger = Color(0xFFFF5252);
+
+  /// [danger] as small text, readable on every page and card: a little
+  /// lighter in the dark themes, much deeper in a light one.
+  static Color get dangerText =>
+      isLight ? const Color(0xFFB23939) : const Color(0xFFFF6666);
   static const success = Color(0xFF4ADE80);
   static const info = Color(0xFF60A5FA);
   static LinearGradient get gradient =>
@@ -208,6 +233,14 @@ abstract final class GlassTheme {
   static ThemeData build(AccentPalette accent, ThemeSurfaces s) {
     final primary = accent.primary;
     final radius = BorderRadius.circular(AppRadius.lg);
+    // The accent as text on its own tint (a selected chip), where the accent
+    // itself falls under AA: its partner further from the page, a little
+    // toward the text colour.
+    final onTint = Color.lerp(
+      s.brightness == Brightness.dark ? accent.bright : accent.dark,
+      s.textPrimary,
+      .1,
+    )!;
     return ThemeData(
       brightness: s.brightness,
       fontFamily: fontFamily,
@@ -220,7 +253,7 @@ abstract final class GlassTheme {
             brightness: s.brightness,
           ).copyWith(
             primary: primary,
-            onPrimary: s.background,
+            onPrimary: inkOn(primary, s),
             primaryContainer: primary.withValues(alpha: .22),
             onPrimaryContainer: s.textPrimary,
             secondary: accent.bright,
@@ -314,8 +347,8 @@ abstract final class GlassTheme {
         selectedColor: primary.withValues(alpha: .22),
         side: BorderSide(color: s.border),
         labelStyle: TextStyle(color: s.textPrimary, fontFamily: fontFamily),
-        secondaryLabelStyle: TextStyle(color: primary, fontFamily: fontFamily),
-        checkmarkColor: primary,
+        secondaryLabelStyle: TextStyle(color: onTint, fontFamily: fontFamily),
+        checkmarkColor: onTint,
         shape: const StadiumBorder(),
       ),
       tooltipTheme: TooltipThemeData(

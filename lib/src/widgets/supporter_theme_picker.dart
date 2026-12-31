@@ -13,6 +13,7 @@ import '../platform/device_capabilities.dart';
 import '../theme/design_tokens.dart';
 import '../theme/glass_theme.dart';
 import '../theme/reelish_icons.dart';
+import '../theme/sovereign_colors.dart';
 import '../theme/supporter_themes.dart';
 import '../theme/theme_tokens.dart';
 import 'tv/tv_focus.dart';
@@ -605,9 +606,9 @@ class _ThemeCard extends StatelessWidget {
                 border: Border.all(
                   color: selected
                       ? accent.primary
-                      // The Founder Collection's card keeps a champagne rim.
+                      // The Founder Collection's card keeps a platinum rim.
                       : theme?.collection == ThemeCollection.founder
-                      ? accent.primary.withValues(alpha: .4)
+                      ? SovereignColors.platinum.withValues(alpha: .4)
                       : GlassTheme.textPrimary.withValues(alpha: .12),
                   width: selected ? 2 : 1,
                 ),
@@ -786,7 +787,7 @@ class _MiniPage extends StatelessWidget {
 }
 
 /// The collection's mark, never a prompt: a small gold Supporters capsule,
-/// or the Founder's crown in champagne.
+/// or the Founder's crown in platinum.
 class _CollectionBadge extends StatelessWidget {
   const _CollectionBadge(this.collection, {this.compact = false});
 
@@ -794,12 +795,11 @@ class _CollectionBadge extends StatelessWidget {
   final bool compact;
 
   static const _gold = Color(0xFFFFD98A);
-  static const _champagne = Color(0xFFEAD7A8);
 
   @override
   Widget build(BuildContext context) {
     final founder = collection == ThemeCollection.founder;
-    final ink = founder ? _champagne : _gold;
+    final ink = founder ? SovereignColors.platinum : _gold;
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: compact ? 5 : AppSpace.xs,
@@ -809,7 +809,7 @@ class _CollectionBadge extends StatelessWidget {
         color: Colors.black.withValues(alpha: .45),
         borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(
-          color: founder ? const Color(0x80D6B779) : const Color(0x66F5B942),
+          color: founder ? const Color(0x80E5D7D9) : const Color(0x66F5B942),
         ),
       ),
       child: Row(

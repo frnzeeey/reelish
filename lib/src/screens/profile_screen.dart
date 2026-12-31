@@ -28,6 +28,7 @@ import '../social/social_controller.dart';
 import '../theme/design_tokens.dart';
 import '../theme/glass_theme.dart';
 import '../theme/profile_styles.dart';
+import '../theme/sovereign_colors.dart';
 import '../theme/supporter_themes.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/profile_card_backdrop.dart';
@@ -760,9 +761,9 @@ class _IdentityCard extends StatelessWidget {
   bool get _sovereign => style.backdropStyle?.forFounder ?? false;
 
   /// The card's own colour: the one chosen, else Sovereign Edition's
-  /// champagne; it lights this card only.
+  /// platinum; it lights this card only.
   Color? get _cardColor =>
-      style.palette?.primary ?? (_sovereign ? SovereignColors.champagne : null);
+      style.palette?.primary ?? (_sovereign ? SovereignColors.platinum : null);
 
   @override
   Widget build(BuildContext context) {
@@ -775,7 +776,7 @@ class _IdentityCard extends StatelessWidget {
         ? ProfileCardBackdrop(
             key: ValueKey('card:${backdrop.id}'),
             style: backdrop,
-            // Only a chosen colour glows; Sovereign Edition keeps its wine.
+            // Only a chosen colour glows; Sovereign Edition keeps its garnet.
             glow: style.palette?.primary,
           )
         : theme == null
@@ -809,7 +810,7 @@ class _IdentityCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(SettingsMetrics.sectionRadius),
           border: Border.all(
             color: _sovereign
-                ? SovereignColors.champagne.withValues(alpha: .5)
+                ? SovereignColors.platinum.withValues(alpha: .5)
                 : backdrop != null
                 ? (cardColor ?? backdrop.colors.last).withValues(alpha: .28)
                 : theme == null
@@ -1122,7 +1123,7 @@ class _EditableAvatar extends StatelessWidget {
           );
     final visual = DeviceCapabilities.isTv ? 38.0 : 30.0;
     final fill = atFoot
-        ? FounderRingColors.platinum
+        ? SovereignColors.platinum
         : color ?? theme?.ink ?? GlassTheme.coralBright;
     // The tap target is 48 or more around the smaller disc, and the disc is
     // ringed in the card's colour so it reads as cut out of the frame.
@@ -1210,7 +1211,7 @@ class _ProfileName extends StatelessWidget {
   final bool supporter;
   final VoidCallback onOpenSupporters;
 
-  /// Sovereign Edition is on: the Founder badge takes its champagne finish.
+  /// Sovereign Edition is on: the Founder badge takes its garnet finish.
   final bool sovereign;
 
   @override

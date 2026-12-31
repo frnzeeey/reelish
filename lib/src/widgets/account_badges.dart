@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/design_tokens.dart';
 import '../theme/reelish_icons.dart';
+import '../theme/sovereign_colors.dart';
 
 /// An emblem drawn in its badge's gradient.
 class _Emblem extends StatelessWidget {
@@ -128,7 +129,7 @@ class _Capsule extends StatelessWidget {
   }
 }
 
-/// The Reelish crown, in violet, or in champagne for the Sovereign finish.
+/// The Reelish crown, in violet, or in platinum for the Sovereign finish.
 class FounderEmblem extends StatelessWidget {
   const FounderEmblem({super.key, this.size = 20, this.sovereign = false});
 
@@ -141,11 +142,15 @@ class FounderEmblem extends StatelessWidget {
     colors: [Color(0xFFE6DBFF), Color(0xFFB79CF7), Color(0xFF8460E8)],
   );
 
-  /// Champagne gold, lit from the upper left.
+  /// Platinum, lit from the upper left.
   static const sovereignGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF7E9C4), Color(0xFFD6B779), Color(0xFFAF8D52)],
+    colors: [
+      SovereignColors.platinumLight,
+      SovereignColors.platinum,
+      SovereignColors.platinumShade,
+    ],
   );
 
   @override
@@ -170,8 +175,8 @@ class FounderBadge extends StatelessWidget {
   final VoidCallback? onTap;
 
   /// The Sovereign finish, for the Founder's own profile under Sovereign
-  /// Edition: the same violet capsule, with its crown, name and rim in
-  /// champagne. Everywhere else, and to everyone else, the badge is as it is.
+  /// Edition: the same capsule in garnet, with its crown, name and rim in
+  /// platinum. Everywhere else, and to everyone else, the badge is as it is.
   final bool sovereign;
 
   static const label = 'REELISH FOUNDER';
@@ -190,15 +195,17 @@ class FounderBadge extends StatelessWidget {
         sovereign: sovereign,
       ),
       label: title,
-      ink: sovereign ? const Color(0xFFF1E3BE) : const Color(0xFFE6DCFF),
+      ink: sovereign ? SovereignColors.platinum : const Color(0xFFE6DCFF),
       // Deep violet into a lighter one: the Founder's finish, which no other
-      // badge has.
-      fill: const LinearGradient(
+      // badge has. Garnet in the Sovereign finish.
+      fill: LinearGradient(
         begin: Alignment.centerLeft,
         end: Alignment.centerRight,
-        colors: [Color(0x528460E8), Color(0x249B7BEF)],
+        colors: sovereign
+            ? const [Color(0x66A9475B), Color(0x2EA9475B)]
+            : const [Color(0x528460E8), Color(0x249B7BEF)],
       ),
-      outline: sovereign ? const Color(0x99D6B779) : const Color(0x80B79CF7),
+      outline: sovereign ? const Color(0x80E5D7D9) : const Color(0x80B79CF7),
       tv: tv,
       semantics: '$title. $description',
       onTap: onTap,

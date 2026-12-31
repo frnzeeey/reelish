@@ -1,4 +1,4 @@
-// The golden laurel of Sovereign Edition, the Founder's own profile card
+// The platinum laurel of Sovereign Edition, the Founder's own profile card
 // (FounderPerk.founderProfileCard): the branch geometry, the engraved seal the
 // card's background carries, and the "Sovereign Edition" designation by the
 // name. All drawn in code and painted once; nothing here moves. The leaves
@@ -9,7 +9,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/design_tokens.dart';
-import '../theme/profile_styles.dart';
+import '../theme/sovereign_colors.dart';
 
 /// One laurel branch along an arc of [radius] round [center], from [from] to
 /// [to] degrees (clockwise, 0 to the right); the tip is at [to]. [leaf] is
@@ -88,9 +88,9 @@ Path _leaf(Offset base, double direction, double length, double width) {
 }
 
 /// The engraved seal on the card's background: an open laurel wreath, tied
-/// at the foot, in faint champagne, as if pressed into the card.
+/// at the foot, in faint platinum, as if pressed into the card.
 void paintSovereignSeal(Canvas canvas, Offset center, double radius) {
-  final ink = SovereignColors.champagne.withValues(alpha: .075);
+  final ink = SovereignColors.platinum.withValues(alpha: .075);
   final leaf = radius * .3;
   final stemWidth = math.max(1.0, radius * .018);
   for (final (from, to) in [(104.0, 252.0), (76.0, -72.0)]) {
@@ -120,11 +120,11 @@ void paintSovereignSeal(Canvas canvas, Offset center, double radius) {
     Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = math.max(.8, radius * .008)
-      ..color = SovereignColors.champagne.withValues(alpha: .05),
+      ..color = SovereignColors.platinum.withValues(alpha: .05),
   );
 }
 
-/// "Sovereign Edition" between two laurel sprigs, in champagne gold: the
+/// "Sovereign Edition" between two laurel sprigs, in platinum: the
 /// card's designation, set above the name. Quiet beside the name, which
 /// stays the card's first line to read.
 class SovereignEditionMark extends StatelessWidget {
@@ -151,7 +151,7 @@ class SovereignEditionMark extends StatelessWidget {
               label,
               maxLines: 1,
               style: TextStyle(
-                color: SovereignColors.champagne,
+                color: SovereignColors.platinum,
                 fontSize: tv ? AppTextSize.label : 10.5,
                 fontWeight: FontWeight.w600,
                 letterSpacing: tv ? 3.2 : 2.6,

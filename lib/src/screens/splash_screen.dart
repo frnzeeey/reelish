@@ -32,8 +32,8 @@ abstract final class SplashSpec {
     SplashArt.sovereignCrest => crestAsset,
   };
 
-  /// The light that blooms behind [art]: terracotta for the logo, champagne
-  /// over midnight violet for the crest (the Sovereign Edition's colours).
+  /// The light that blooms behind [art]: terracotta for the logo, garnet
+  /// into wine for the crest (SovereignColors).
   static List<Color> glowFor(SplashArt art) => switch (art) {
     SplashArt.reelish => const [
       Color(0x47BA725A),
@@ -41,9 +41,9 @@ abstract final class SplashSpec {
       Color(0x00BA725A),
     ],
     SplashArt.sovereignCrest => const [
-      Color(0x38D6B779),
-      Color(0x1AA78BFA),
-      Color(0x00A78BFA),
+      Color(0x40A9475B),
+      Color(0x26713447),
+      Color(0x00713447),
     ],
   };
 }

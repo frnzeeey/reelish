@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 
 import '../platform/device_capabilities.dart';
 import '../theme/profile_styles.dart';
+import '../theme/sovereign_colors.dart';
 import 'sovereign_laurel.dart';
 
 /// [style] filling its box. [glow], the card's colour, lights it softly from
@@ -209,11 +210,11 @@ class _BackdropPainter extends CustomPainter {
     }
   }
 
-  /// Sovereign Edition: deep wine rising from charcoal, a soft royal-wine
+  /// Sovereign Edition: garnet lacquer rising from near-black, a soft garnet
   /// light behind the avatar, the engraved laurel seal to the right, a
-  /// champagne light along the top and a champagne hairline frame inset from
+  /// platinum light along the top and a platinum hairline frame inset from
   /// the edge, like a membership card's border. Restraint is the point: the
-  /// gold is in fine lines, never in fills.
+  /// platinum is in fine lines, never in fills.
   static void _sovereign(Canvas canvas, Rect rect, double longest) {
     final size = rect.size;
     canvas.drawRect(
@@ -223,9 +224,9 @@ class _BackdropPainter extends CustomPainter {
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
           colors: [
-            SovereignColors.charcoal,
-            SovereignColors.ink,
-            SovereignColors.wine,
+            SovereignColors.background,
+            SovereignColors.surface,
+            SovereignColors.wineDeep,
           ],
           stops: [.2, .62, 1],
         ).createShader(rect),
@@ -235,7 +236,7 @@ class _BackdropPainter extends CustomPainter {
       rect,
       const Alignment(-.1, -1.1),
       longest * .7,
-      SovereignColors.royalWine.withValues(alpha: .4),
+      SovereignColors.garnetDeep.withValues(alpha: .34),
     );
     // Deeper at the foot, where the counts sit.
     canvas.drawRect(
@@ -245,8 +246,8 @@ class _BackdropPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            SovereignColors.charcoal.withValues(alpha: 0),
-            SovereignColors.charcoal.withValues(alpha: .55),
+            SovereignColors.background.withValues(alpha: 0),
+            SovereignColors.background.withValues(alpha: .55),
           ],
           stops: const [.55, 1],
         ).createShader(rect),
@@ -257,15 +258,15 @@ class _BackdropPainter extends CustomPainter {
       Offset(size.width - shortest * .2, size.height * .56),
       shortest * .44,
     );
-    // The champagne light along the top edge.
+    // The platinum light along the top edge.
     canvas.drawRect(
       Rect.fromLTWH(0, 0, size.width, math.max(1.0, shortest * .006)),
       Paint()
         ..shader = LinearGradient(
           colors: [
-            SovereignColors.highlight.withValues(alpha: 0),
-            SovereignColors.highlight.withValues(alpha: .7),
-            SovereignColors.highlight.withValues(alpha: 0),
+            SovereignColors.platinumLight.withValues(alpha: 0),
+            SovereignColors.platinumLight.withValues(alpha: .7),
+            SovereignColors.platinumLight.withValues(alpha: 0),
           ],
         ).createShader(rect),
     );
@@ -284,9 +285,9 @@ class _BackdropPainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            SovereignColors.highlight.withValues(alpha: .42),
-            SovereignColors.antique.withValues(alpha: .18),
-            SovereignColors.champagne.withValues(alpha: .34),
+            SovereignColors.platinumLight.withValues(alpha: .42),
+            SovereignColors.platinumShade.withValues(alpha: .18),
+            SovereignColors.platinum.withValues(alpha: .34),
           ],
         ).createShader(rect),
     );

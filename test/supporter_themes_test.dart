@@ -18,6 +18,7 @@ import 'package:onfeed/src/screens/profile_screen.dart';
 import 'package:onfeed/src/services/accent_settings_controller.dart';
 import 'package:onfeed/src/services/storage_service.dart';
 import 'package:onfeed/src/theme/glass_theme.dart';
+import 'package:onfeed/src/theme/sovereign_colors.dart';
 import 'package:onfeed/src/theme/supporter_themes.dart';
 import 'package:onfeed/src/theme/theme_tokens.dart';
 import 'package:onfeed/src/widgets/supporter_theme_picker.dart';
@@ -121,17 +122,90 @@ void main() {
       final sovereign = SupporterTheme.sovereign;
       expect(sovereign.collection, ThemeCollection.founder);
       expect(SupporterTheme.byId('sovereign'), sovereign);
-      // Champagne for the accent, midnight violet for the light.
-      expect(sovereign.primary, const Color(0xFFD6B779));
-      expect(sovereign.second, const Color(0xFFA78BFA));
-      expect(sovereign.ambient, const Color(0xFFA78BFA));
-      expect(sovereign.surfaces.textPrimary, const Color(0xFFE8E4F0));
-      // Not a copy of Obsidian Gold, the supporters' gold theme.
-      expect(sovereign.ambient, isNot(SupporterTheme.obsidianGold.ambient));
+      // Garnet for the accent, platinum for fine marks, wine for the light.
+      expect(sovereign.primary, const Color(0xFFE47C88));
+      expect(sovereign.deepAccent, const Color(0xFFA9475B));
+      expect(sovereign.ink, const Color(0xFFE5D7D9));
+      expect(sovereign.second, const Color(0xFF713447));
+      expect(sovereign.ambient, const Color(0xFF713447));
+      expect(sovereign.surfaces.textPrimary, const Color(0xFFF4EDF1));
+      expect(sovereign.surfaces.textSecondary, const Color(0xFFB9A8B2));
+    });
+
+    test('text on an accent fill, and a selected chip, read in every theme '
+        'and accent', () {
+      void check(AccentPalette accent, ThemeSurfaces s, String name) {
+        expect(
+          _contrast(GlassTheme.inkOn(accent.primary, s), accent.primary),
+          greaterThan(4.5),
+          reason: name,
+        );
+        // The filled button's label is the same ink.
+        final data = GlassTheme.build(accent, s);
+        expect(
+          data.colorScheme.onPrimary,
+          GlassTheme.inkOn(accent.primary, s),
+          reason: name,
+        );
+        final label = data.chipTheme.secondaryLabelStyle!.color!;
+        GlassTheme.setSurfaces(s);
+        for (final base in [s.background, s.surface, s.raised]) {
+          // An error line's red.
+          expect(
+            _contrast(GlassTheme.dangerText, base),
+            greaterThan(4.5),
+            reason: name,
+          );
+          final tint = Color.alphaBlend(data.chipTheme.selectedColor!, base);
+          expect(_contrast(label, tint), greaterThan(4.5), reason: name);
+        }
+      }
+
+      addTearDown(() => GlassTheme.setSurfaces(ThemeSurfaces.classic));
+      for (final accent in GlassTheme.accents) {
+        check(accent, ThemeSurfaces.classic, accent.label);
+      }
+      for (final theme in SupporterTheme.offered) {
+        check(theme.accent, theme.surfaces, theme.name);
+      }
+    });
+
+    test('Sovereign Edition reads where garnet meets its surfaces', () {
+      final sovereign = SupporterTheme.sovereign;
+      final s = sovereign.surfaces;
+      Color tinted(Color base) =>
+          Color.alphaBlend(sovereign.primary.withValues(alpha: .22), base);
+      for (final base in [s.background, s.surface, s.raised]) {
+        expect(_contrast(sovereign.primary, base), greaterThan(4.5));
+        expect(_contrast(s.textSecondary, base), greaterThan(4.5));
+        // Selected and focused labels, on the accent's own tint.
+        expect(_contrast(sovereign.light, tinted(base)), greaterThan(4.5));
+        // A focus ring is seen against every surface: 3 : 1.
+        expect(_contrast(sovereign.light, base), greaterThan(3));
+      }
+      // A selected chip, whose label is the accent itself.
       expect(
-        sovereign.surfaces.background,
-        isNot(SupporterTheme.obsidianGold.surfaces.background),
+        _contrast(sovereign.primary, tinted(s.background)),
+        greaterThan(4.5),
       );
+      expect(_contrast(sovereign.primary, tinted(s.surface)), greaterThan(4.5));
+      // The dark label at the shaded foot of a glass button.
+      final foot = Color.alphaBlend(
+        Colors.black.withValues(alpha: .16),
+        sovereign.primary,
+      );
+      expect(_contrast(s.background, foot), greaterThan(4.5));
+      // Lettering on the lacquer card.
+      expect(
+        _contrast(SovereignColors.platinum, SovereignColors.garnetDeep),
+        greaterThan(3),
+      );
+      expect(
+        _contrast(SovereignColors.platinum, SovereignColors.wineDeep),
+        greaterThan(7),
+      );
+      // Selected text must not pass for ordinary text.
+      expect(sovereign.light, isNot(sovereign.ink));
     });
 
     test('Ivory Studio is a light theme in the palette given', () {
@@ -205,7 +279,7 @@ void main() {
         'arctic': (0xFF8CCBFF, 0xFF08111C, 0xFF111E2D, 0xFF192A3C),
         'rose_noir': (0xFFF18EB5, 0xFF140D14, 0xFF211622, 0xFF302033),
         'ivory_studio': (0xFF856D4C, 0xFFFAF8F3, 0xFFFFFFFF, 0xFFF4F0E8),
-        'sovereign': (0xFFD6B779, 0xFF090A12, 0xFF151326, 0xFF1D1A33),
+        'sovereign': (0xFFE47C88, 0xFF100B10, 0xFF1A121A, 0xFF261922),
       };
       for (final theme in SupporterTheme.offered) {
         final (primary, page, surface, raised) = spec[theme.id]!;
@@ -414,7 +488,7 @@ void main() {
         GlassTheme.background,
         SupporterTheme.sovereign.surfaces.background,
       );
-      expect(GlassTheme.ambient, const Color(0xFFA78BFA));
+      expect(GlassTheme.ambient, SupporterTheme.sovereign.ambient);
       final (again, _) = await _appearance(['founder']);
       expect(again.theme, SupporterTheme.sovereign);
       // Never mandatory: Classic, or any other theme.
