@@ -58,6 +58,10 @@ class TorrentSourcePreparer {
   }) : _storage = storage,
        _destinations = destinations ?? NetworkDestinationValidator();
 
+  /// Stands in for the native torrent engine in player tests.
+  @visibleForTesting
+  static Future<StreamSource> Function(StreamSource source)? debugPrepare;
+
   final StorageService _storage;
   final NetworkDestinationValidator _destinations;
 
@@ -99,6 +103,15 @@ class TorrentSourcePreparer {
     required bool Function() superseded,
     required void Function(TorrentStreamSession session) onSession,
   }) async {
+    if (debugPrepare case final prepare?) return prepare(source);
+    // Windows plays torrents only when its engine DLL loaded (see
+    // TorrentSupport); Android keeps its own checks.
+    final windowsTorrents =
+        defaultTargetPlatform == TargetPlatform.windows &&
+        TorrentSupport.available;
+    if (defaultTargetPlatform != TargetPlatform.android && !windowsTorrents) {
+      throw UnsupportedError('Torrent streaming is not available here.');
+    }
     final topic = topicOf(source);
     if (topic == null) {
       throw Exception('Torrent source has no valid info hash.');

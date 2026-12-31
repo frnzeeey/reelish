@@ -135,6 +135,29 @@ class MediaKitVideoPlayer extends VideoPlayerPlatform {
   /// sends https through it too, as an encrypted tunnel.
   static Future<String?> Function(Uri uri)? proxyFor;
 
+  /// How long libmpv may wait for data from a stream, by its address; null
+  /// keeps media_kit's default (5 s).
+  static Duration? Function(Uri uri)? networkTimeoutFor;
+
+  static Future<void> _useNetworkTimeout(Player player, String? uri) async {
+    final platform = player.platform;
+    final parsed = uri == null ? null : Uri.tryParse(uri);
+    if (platform is! NativePlayer || parsed == null) return;
+    final timeout = networkTimeoutFor?.call(parsed);
+    if (timeout == null) return;
+    try {
+      await platform.setProperty('network-timeout', '${timeout.inSeconds}');
+      if (kDebugMode) {
+        debugPrint(
+          '[MPV] network-timeout='
+          '${await platform.getProperty('network-timeout')}',
+        );
+      }
+    } catch (error) {
+      debugPrint('[MPV] network timeout not set: ${error.runtimeType}');
+    }
+  }
+
   static Future<void> _useProxy(Player player, String? uri) async {
     final platform = player.platform;
     final proxyFor = MediaKitVideoPlayer.proxyFor;
@@ -176,6 +199,7 @@ class MediaKitVideoPlayer extends VideoPlayerPlatform {
     await _restrictProtocols(player);
     if (dataSource.sourceType == DataSourceType.network) {
       await _useProxy(player, dataSource.uri);
+      await _useNetworkTimeout(player, dataSource.uri);
     }
     final completer = Completer();
     final videoController = VideoController(

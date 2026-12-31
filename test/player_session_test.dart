@@ -30,6 +30,7 @@ import 'package:onfeed/src/services/playback_coordinator.dart';
 import 'package:onfeed/src/services/playback_settings_controller.dart';
 import 'package:onfeed/src/services/storage_service.dart';
 import 'package:onfeed/src/services/stream_discovery.dart';
+import 'package:onfeed/src/services/torrent_source_preparer.dart';
 import 'package:onfeed/src/watch_party/watch_party_controller.dart';
 import 'package:onfeed/src/widgets/player/custom_video_player.dart'
     show EpisodeHandOff, EpisodeSwitch;
@@ -55,6 +56,20 @@ const _second = StreamSource(
   name: 'Second',
   url: 'https://8.8.4.4/second.m3u8',
   providerName: 'B',
+);
+
+const _torrent = StreamSource(
+  name: 'Torrent',
+  url: '',
+  infoHash: '0123456789abcdef0123456789abcdef01234567',
+  providerName: 'A',
+);
+
+/// What the torrent streamer turns [_torrent] into.
+const _torrentStream = StreamSource(
+  name: 'Torrent',
+  url: 'http://127.0.0.1:9/stream',
+  providerName: 'A',
 );
 
 /// Records what the player saves, without the file writes.
@@ -316,6 +331,66 @@ void main() {
 
     expect(engine.live, isEmpty);
     expect(engine.players, hasLength(1));
+  });
+
+  // The torrent streamer hands the player a plain loopback URL, so the player
+  // must remember that the source was a torrent.
+  group('torrents wait longer for data', () {
+    setUp(
+      () => TorrentSourcePreparer.debugPrepare = (_) async => _torrentStream,
+    );
+    tearDown(() => TorrentSourcePreparer.debugPrepare = null);
+
+    Future<void> openTorrent(WidgetTester tester) async {
+      await openPlayer(tester, sources: const [_torrent, _second]);
+      await advance(tester);
+      expect(engine.players.single.uri, _torrentStream.url);
+    }
+
+    _testSession('a torrent may buffer for 60 s before it reconnects', (
+      tester,
+    ) async {
+      engine.onCreate = (player) => player.initialize();
+      await openTorrent(tester);
+      await playFor(tester);
+      engine.players.single.reportBuffering();
+
+      await advance(tester, const Duration(seconds: 50));
+      expect(engine.players, hasLength(1), reason: 'not before the limit');
+
+      await advance(tester, const Duration(seconds: 12));
+      expect(engine.players, hasLength(2));
+      expect(engine.players.last.uri, _torrentStream.url);
+      await closePlayer(tester);
+      await advance(tester, const Duration(seconds: 60));
+    });
+
+    _testSession('a torrent may take 60 s to open', (tester) async {
+      engine.onCreate = (player) {
+        if (player.uri != _torrentStream.url) player.initialize();
+      };
+      await openTorrent(tester);
+
+      await advance(tester, const Duration(seconds: 50));
+      expect(engine.players, hasLength(1), reason: 'not before the limit');
+
+      await advance(tester, const Duration(seconds: 12));
+      expect(engine.players.last.uri, _second.url);
+      await closePlayer(tester);
+    });
+
+    _testSession('other streams still reconnect after 25 s', (tester) async {
+      engine.onCreate = (player) => player.initialize();
+      await openPlayer(tester);
+      await advance(tester);
+      await playFor(tester);
+      engine.players.single.reportBuffering();
+
+      await advance(tester, const Duration(seconds: 27));
+      expect(engine.players, hasLength(2));
+      expect(engine.players.last.uri, _first.url);
+      await closePlayer(tester);
+    });
   });
 
   // Starts that never played (playback audit of 27 November 2026,

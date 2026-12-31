@@ -48,7 +48,7 @@ skill for one provider at a time.
 link → discovery → first source (`startingSource` waits up to 2 s for a
 direct stream when the first is a torrent) → with automatic selection off,
 waits for all providers or the selection timeout → `prepareAndOpen`
-(startup timeout 20 s) → track queries (≤ 2 s) → resume seek (≤ 2 s) →
+(startup timeout 20 s, 60 s for a torrent) → track queries (≤ 2 s) → resume seek (≤ 2 s) →
 `play()` (≤ 10 s).
 
 **Potential failure points:** slow providers before the first source;

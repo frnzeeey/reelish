@@ -476,6 +476,18 @@ void main() {
       );
     });
 
+    test('libmpv waits longer for torrent data, and only for that', () {
+      Duration? timeout(String url) =>
+          MpvPlayerEngine.networkTimeoutFor(Uri.parse(url));
+      final torrent = timeout('http://127.0.0.1:8080/stream')!;
+      // An index took up to 14 s to arrive; opening is limited to 60 s and
+      // may wait twice for pieces that never come.
+      expect(torrent, greaterThanOrEqualTo(const Duration(seconds: 20)));
+      expect(torrent * 2, lessThan(const Duration(seconds: 60)));
+      expect(timeout('http://cdn.example/video.mkv'), isNull);
+      expect(timeout('https://cdn.example/127.0.0.1/a.m3u8'), isNull);
+    });
+
     test('a session preference for libmpv is kept for HTTPS too', () {
       expect(
         PlayerEngineFactory.forSource(

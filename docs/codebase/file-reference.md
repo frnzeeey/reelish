@@ -169,7 +169,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/services/playback_quality_policy.dart`](#libsrcservicesplayback_quality_policydart) | Shared | 100 | Turns the Preferred video quality setting into a QualityTarget for this device and connection (docs/playback/quality-prioritization.md). |
 | [`lib/src/services/playback_settings_controller.dart`](#libsrcservicesplayback_settings_controllerdart) | Shared | 51 | Loads, holds and saves the playback settings. |
 | [`lib/src/services/playback_source_policy.dart`](#libsrcservicesplayback_source_policydart) | Shared | 11 | Applies provider and torrent playback preferences to a returned source. |
-| [`lib/src/services/player_engine.dart`](#libsrcservicesplayer_enginedart) | Shared | 329 | Common controller boundary. |
+| [`lib/src/services/player_engine.dart`](#libsrcservicesplayer_enginedart) | Shared | 347 | Common controller boundary. |
 | [`lib/src/services/plugin_compatibility.dart`](#libsrcservicesplugin_compatibilitydart) | Shared | 176 | Whether an installed provider can work on this device, judged only from what its manifest declares and what Reelish's runtime does. |
 | [`lib/src/services/plugin_library_query.dart`](#libsrcservicesplugin_library_querydart) | Shared | 308 | The search, filters and sort chosen in the Plugin Library. |
 | [`lib/src/services/plugin_library_repository.dart`](#libsrcservicesplugin_library_repositorydart) | Shared | 167 | Holds the Plugin Library catalog for the UI. |
@@ -196,7 +196,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/services/subtitle_loader.dart`](#libsrcservicessubtitle_loaderdart) | Shared | 308 | Downloads and parses subtitle files for the player's own renderer, which works the same on every engine and never interrupts playback. |
 | [`lib/src/services/tmdb_response_cache.dart`](#libsrcservicestmdb_response_cachedart) | Shared | 369 | Small bounded disk cache. |
 | [`lib/src/services/tmdb_service.dart`](#libsrcservicestmdb_servicedart) | Shared | 1387 | TMDB API client: catalog pages, search, details, seasons, episodes, images and recommendations, with a request limiter, retries and the disk cache. |
-| [`lib/src/services/torrent_source_preparer.dart`](#libsrcservicestorrent_source_preparerdart) | Shared | 206 | Turns a torrent source into a playable loopback stream: validates its info hash and trackers, starts a streaming session, waits for the torrent's metadata and selects the video file to play. |
+| [`lib/src/services/torrent_source_preparer.dart`](#libsrcservicestorrent_source_preparerdart) | Shared | 219 | Turns a torrent source into a playable loopback stream: validates its info hash and trackers, starts a streaming session, waits for the torrent's metadata and selects the video file to play. |
 | [`lib/src/services/update_config.dart`](#libsrcservicesupdate_configdart) | Shared | 119 | Settings for the GitHub Releases based Android updater. |
 | [`lib/src/services/video_quality_selector.dart`](#libsrcservicesvideo_quality_selectordart) | Shared | 14 | Chooses the best available video height for a preferred resolution. |
 | [`lib/src/services/windows_update_controller.dart`](#libsrcserviceswindows_update_controllerdart) | Windows | 445 | Checks, downloads, verifies and hands over Windows updates. |
@@ -250,7 +250,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/widgets/player/audio_switch_check.dart`](#libsrcwidgetsplayeraudio_switch_checkdart) | Shared | 76 | Confirms that playback goes on after libmpv switches the audio track. |
 | [`lib/src/widgets/player/audio_track_sheet.dart`](#libsrcwidgetsplayeraudio_track_sheetdart) | Shared | 283 | Picks an audio track. |
 | [`lib/src/widgets/player/content_advisory_overlay.dart`](#libsrcwidgetsplayercontent_advisory_overlaydart) | Shared | 246 | The age rating and content advisory shown briefly when a title starts. |
-| [`lib/src/widgets/player/custom_video_player.dart`](#libsrcwidgetsplayercustom_video_playerdart) | Shared | 4403 | The player session for every platform: engine and source attempts, controls, subtitles, audio and video tracks, resume and progress saving, and episode switching. |
+| [`lib/src/widgets/player/custom_video_player.dart`](#libsrcwidgetsplayercustom_video_playerdart) | Shared | 4392 | The player session for every platform: engine and source attempts, controls, subtitles, audio and video tracks, resume and progress saving, and episode switching. |
 | [`lib/src/widgets/player/episode_panel.dart`](#libsrcwidgetsplayerepisode_paneldart) | Shared | 839 | Lists a series' episodes by season, with thumbnails, runtimes, synopses and the viewer's progress. |
 | [`lib/src/widgets/player/external_cue_clock.dart`](#libsrcwidgetsplayerexternal_cue_clockdart) | Shared | 199 | The text of the downloaded subtitle cue that should be on screen, kept in step with the player's own clock. |
 | [`lib/src/widgets/player/gesture_touch_layer.dart`](#libsrcwidgetsplayergesture_touch_layerdart) | Shared | 100 | Touch handling for the video area. |
@@ -2863,7 +2863,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/services/player_engine.dart
 
-**Source:** [`lib/src/services/player_engine.dart`](../../lib/src/services/player_engine.dart) · **Platform:** Shared · **Lines:** 329 · **Branches on:** TargetPlatform.windows, TargetPlatform.android
+**Source:** [`lib/src/services/player_engine.dart`](../../lib/src/services/player_engine.dart) · **Platform:** Shared · **Lines:** 347 · **Branches on:** TargetPlatform.windows, TargetPlatform.android
 
 **Purpose:** Common controller boundary.
 
@@ -3277,7 +3277,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/services/torrent_source_preparer.dart
 
-**Source:** [`lib/src/services/torrent_source_preparer.dart`](../../lib/src/services/torrent_source_preparer.dart) · **Platform:** Shared · **Lines:** 206 · **Branches on:** Platform.isWindows, Platform.isAndroid, TargetPlatform.windows, TargetPlatform.android, TorrentSupport
+**Source:** [`lib/src/services/torrent_source_preparer.dart`](../../lib/src/services/torrent_source_preparer.dart) · **Platform:** Shared · **Lines:** 219 · **Branches on:** Platform.isWindows, Platform.isAndroid, TargetPlatform.windows, TargetPlatform.android, TorrentSupport
 
 **Purpose:** Turns a torrent source into a playable loopback stream: validates its info hash and trackers, starts a streaming session, waits for the torrent's metadata and selects the video file to play.
 
@@ -3289,7 +3289,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 **Imported by:** `src/screens/home_screen.dart`, `src/screens/playback_settings_screen.dart`, `src/services/provider_plugin_service.dart`, `src/services/stremio_addon_service.dart`, `src/services/stremio_stream_parser.dart`, `src/widgets/player/custom_video_player.dart`
 
-**Tests importing it:** `integration_test/windows_torrent_test.dart`, `test/torrent_source_preparer_test.dart`, `test/windows_torrent_support_test.dart`
+**Tests importing it:** `integration_test/windows_torrent_test.dart`, `test/player_session_test.dart`, `test/torrent_source_preparer_test.dart`, `test/windows_torrent_support_test.dart`
 
 ## lib/src/services/update_config.dart
 
@@ -4149,7 +4149,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/widgets/player/custom_video_player.dart
 
-**Source:** [`lib/src/widgets/player/custom_video_player.dart`](../../lib/src/widgets/player/custom_video_player.dart) · **Platform:** Shared · **Lines:** 4403 · **Branches on:** isTv, isDesktop, usesTvLayout, TargetPlatform.windows, TargetPlatform.android, TorrentSupport
+**Source:** [`lib/src/widgets/player/custom_video_player.dart`](../../lib/src/widgets/player/custom_video_player.dart) · **Platform:** Shared · **Lines:** 4392 · **Branches on:** isTv, isDesktop, usesTvLayout, TargetPlatform.windows, TargetPlatform.android, TorrentSupport
 
 **Purpose:** The player session for every platform: engine and source attempts, controls, subtitles, audio and video tracks, resume and progress saving, and episode switching.
 

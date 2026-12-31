@@ -40,7 +40,7 @@ stateDiagram-v2
 4. **Prepare and open.** `PlaybackCoordinator.prepareAndOpen`: validate
    (`SourcePreparer`), wait for the engine gate, create the controller,
    `initialize()` within the startup timeout (20 s; 7 s for a reused cached
-   link), cancellable.
+   link; 60 s for a torrent), cancellable.
 5. **Tracks.** Video and audio tracks are queried together, waited for at
    most 2 s; the preferred video height (`selectPreferredVideoHeight` in
    [`video_quality_selector.dart`](../../lib/src/services/video_quality_selector.dart)),

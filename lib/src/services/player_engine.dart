@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show InternetAddress;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -78,8 +79,25 @@ class MpvPlayerEngine implements PlayerEngine {
     VideoPlayerMediaKit.ensureInitialized(android: true, windows: true);
     // Every address a stream leads libmpv to is checked, not only the first.
     MediaKitVideoPlayer.proxyFor = StreamRequestGuard.proxyFor;
+    MediaKitVideoPlayer.networkTimeoutFor = networkTimeoutFor;
     VideoPlayerMediaKit.registerWith();
   }
+
+  /// How long libmpv waits for data from [uri]; null for its usual 5 s.
+  ///
+  /// The torrent streamer, the only loopback address the player opens, sends
+  /// nothing until peers deliver the piece asked for. An MKV's index is often
+  /// at the end of the file, and libmpv gives up on it at the timeout: the
+  /// video then plays, but seeking ahead reads through the whole file.
+  ///
+  /// Not longer: libmpv ends the wait it is in before it follows a new seek,
+  /// and an open that waits twice (index, then tags) for pieces nobody has
+  /// must still fit the player's 60 s limit for opening a torrent.
+  @visibleForTesting
+  static Duration? networkTimeoutFor(Uri uri) =>
+      uri.host == InternetAddress.loopbackIPv4.address
+      ? const Duration(seconds: 25)
+      : null;
 
   @override
   VideoPlayerController createController(PlayableSource source) {

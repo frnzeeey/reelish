@@ -85,6 +85,12 @@ Compatible providers may return torrent (magnet / info hash) sources:
   ([`packages/flutter_go_torrent_streamer`](../../packages/flutter_go_torrent_streamer)),
   waits for metadata, picks the video file and returns a loopback URL,
   which libmpv plays (it is not `https`).
+- libmpv waits 25 s for data from that URL instead of its usual 5 s
+  (`MpvPlayerEngine.networkTimeoutFor`), and the player gives a torrent 60 s
+  to open. An MKV's index is often at the end of the file: if libmpv gives up
+  on it, the video plays but seeking ahead reads through the whole file.
+  The wait is no longer because libmpv finishes it before following a new
+  seek, and two in a row must fit in the 60 s to open.
 - Torrent data lives in the app's cache, capped at 5 GiB and cleaned at
   startup when a clear is pending (`StorageService.cleanTorrentDataAtStartup`).
 

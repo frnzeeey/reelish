@@ -65,6 +65,12 @@ class FakePlayer {
     );
   }
 
+  /// The engine ran out of data and waits for more.
+  void reportBuffering() {
+    if (disposed) return;
+    _events.add(VideoEvent(eventType: VideoEventType.bufferingStart));
+  }
+
   Future<void> _close() async {
     disposed = true;
     playing = false;

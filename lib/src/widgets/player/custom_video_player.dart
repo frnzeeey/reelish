@@ -494,7 +494,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
   static const _recoverStalls = true;
 
   /// How long playback may buffer without moving before it counts as a
-  /// failure. Torrents wait for peers, so they get longer.
+  /// failure. Torrents wait for peers, so they get longer, to open as well.
   static const _stallLimit = Duration(seconds: 25);
   static const _torrentStallLimit = Duration(seconds: 60);
 
@@ -752,7 +752,9 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     _syncExternalCue();
     _unbindEmbeddedSubtitles();
     try {
+      // Read before the torrent becomes a plain loopback stream below.
       final isTorrent = source.isTorrent;
+      final stallLimit = isTorrent ? _torrentStallLimit : _stallLimit;
       if (isTorrent) source = await _prepareTorrent(source, generation);
       // MediaKit/libmpv performs native media requests, so source preparation
       // preflights public hosts before the URL crosses into the native engine.
@@ -764,11 +766,13 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
         allowLoopback: isTorrent,
         startupTimeout:
             startupTimeout ??
-            Duration(
-              seconds: widget.sourceFromCache && !_cachedRefreshAttempted
-                  ? 7
-                  : 20,
-            ),
+            (isTorrent
+                ? _torrentStallLimit
+                : Duration(
+                    seconds: widget.sourceFromCache && !_cachedRefreshAttempted
+                        ? 7
+                        : 20,
+                  )),
         cancellation: cancellation.future,
       );
       final playable = opened.source;
@@ -793,9 +797,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
             'target=${_playbackCoordinator.quality?.height ?? '?'}p',
       );
       _metrics.opened(attemptClock.elapsed, prepared: opened.preparation);
-      _metrics.sourceType(
-        source.isTorrent ? 'torrent' : playable.streamType.name,
-      );
+      _metrics.sourceType(isTorrent ? 'torrent' : playable.streamType.name);
       CrashReporter.instance
         ..setContext(CrashContext.playbackState, 'opening')
         ..setContext(CrashContext.playbackEngine, attemptEngine.id.name);
@@ -847,7 +849,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       _stallWatchdog?.dispose();
       _stallWatchdog = _recoverStalls
           ? StallWatchdog(
-              limit: source.isTorrent ? _torrentStallLimit : _stallLimit,
+              limit: stallLimit,
               onStall: () => _onStall(generation),
             )
           : null;
@@ -910,12 +912,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
         _awaitFirstFrame(c, generation, attemptClock, attemptEngine);
         _watchForPicture(c, generation, attemptEngine, failedCandidate);
         if (_party?.holdOpening != true) {
-          _armFirstFrameDeadline(
-            c,
-            generation,
-            failedCandidate,
-            failedCandidate.isTorrent ? _torrentStallLimit : _stallLimit,
-          );
+          _armFirstFrameDeadline(c, generation, failedCandidate, stallLimit);
         }
         // The other engine started what the preferred one could not. It is
         // tried first for the rest of the session once it shows a picture
@@ -1755,14 +1752,6 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
   );
 
   Future<StreamSource> _prepareTorrent(StreamSource source, int generation) {
-    final platform = Theme.of(context).platform;
-    // Windows plays torrents only when its engine DLL loaded (see
-    // TorrentSupport); Android keeps its own checks.
-    final windowsTorrents =
-        platform == TargetPlatform.windows && TorrentSupport.available;
-    if (!platform.toString().contains('android') && !windowsTorrents) {
-      throw UnsupportedError('Torrent streaming is not available here.');
-    }
     return _torrents.prepare(
       source,
       // The viewer may close the player or pick another source while the
