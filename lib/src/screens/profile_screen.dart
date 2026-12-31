@@ -1600,18 +1600,18 @@ class _SignOutTile extends StatelessWidget {
               color: GlassTheme.danger.withValues(alpha: .14),
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
-            child: const Icon(
+            child: Icon(
               ReelishIcons.logout,
-              color: GlassTheme.danger,
+              color: GlassTheme.dangerText,
               size: 20,
             ),
           ),
           const SizedBox(width: AppSpace.md),
-          const Expanded(
+          Expanded(
             child: Text(
               'Sign out',
               style: TextStyle(
-                color: GlassTheme.danger,
+                color: GlassTheme.dangerText,
                 fontWeight: FontWeight.w700,
               ),
             ),

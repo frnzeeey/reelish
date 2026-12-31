@@ -27,16 +27,16 @@ class PluginStatusBadges extends StatelessWidget {
           color: GlassTheme.primary,
         ),
       if (plugin.verified)
-        const _Badge(
+        _Badge(
           icon: ReelishIcons.verified,
           label: 'Verified',
-          color: Color(0xFF4DA3FF),
+          color: GlassTheme.info,
         ),
       if (plugin.featured)
-        const _Badge(
+        _Badge(
           icon: ReelishIcons.star,
           label: 'Featured',
-          color: Color(0xFFFFB547),
+          color: GlassTheme.warning,
         ),
     ];
     if (badges.isEmpty) return const SizedBox.shrink();

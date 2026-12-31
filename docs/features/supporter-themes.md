@@ -120,10 +120,13 @@ Every colour a theme changes is a token, so no screen names a theme:
   getters (`GlassTheme.background`, `.surface`, `.elevatedSurface`,
   `.textPrimary`, `.muted`, `.border`, `.glassTint`, ...) beside the accent
   (`primary`, `coralBright`, `coralDark`). Status colours (`warning`, `danger`,
-  `success`, `info`) stay fixed whatever the theme. Some accents (coral, Sovereign's garnet)
-  are close to `danger`, so an error always carries an icon too: `ErrorLine`
+  `success`, `info`) are the same in every dark theme; `warning`, `success` and
+  `info` turn deeper in a light one, so they read on ivory. Some accents (coral,
+  Sovereign's garnet) are close to `danger`, so an error always carries an icon too: `ErrorLine`
   (`lib/src/widgets/error_line.dart`) for a line under a form,
   drawn in `GlassTheme.dangerText`, a red that reads on every page and card.
+  All red text uses `dangerText`; a button that confirms something destructive
+  uses `GlassTheme.dangerButton`, white on a deeper red.
 - Text and icons on an accent fill are `GlassTheme.onPrimary` (`inkOn` for
   another fill), never white, which is under 4:1 on every accent. A selected
   chip's label is the accent's partner further from the page, a little toward

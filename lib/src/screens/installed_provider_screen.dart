@@ -72,13 +72,13 @@ class InstalledProviderScreen extends StatelessWidget {
           slivers: [
             SliverToBoxAdapter(
               child: PluginManagerPage.constrained(
-                const Padding(
-                  padding: EdgeInsets.all(20),
+                Padding(
+                  padding: const EdgeInsets.all(20),
                   child: PluginInfoCard(
                     icon: ReelishIcons.info,
                     color: GlassTheme.warning,
                     title: 'This provider is no longer listed',
-                    children: [
+                    children: const [
                       PluginInfoText(
                         'Its collection was removed, or its manifest no longer '
                         'lists it.',
@@ -190,7 +190,7 @@ class _Body extends StatelessWidget {
           const SizedBox(height: 12),
           PluginInfoCard(
             icon: ReelishIcons.error,
-            color: GlassTheme.danger,
+            color: GlassTheme.dangerText,
             title: 'Last search failed',
             actions: [
               TextButton(
@@ -206,11 +206,11 @@ class _Body extends StatelessWidget {
             !plugin.defaultEnabled &&
             !service.hasEnabledChoice(repository, plugin)) ...[
           const SizedBox(height: 12),
-          const PluginInfoCard(
+          PluginInfoCard(
             icon: ReelishIcons.info,
             color: GlassTheme.info,
             title: 'Off by default',
-            children: [
+            children: const [
               PluginInfoText(
                 'Its manifest ships it switched off. Switch it on to include '
                 'it in searches.',

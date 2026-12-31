@@ -81,7 +81,7 @@ class SourceAvailabilityPanel extends StatelessWidget {
         case AvailabilityState.failed:
           headline = _Line(
             icon: ReelishIcons.warning,
-            color: GlassTheme.danger,
+            color: GlassTheme.dangerText,
             text: 'Couldn’t ask your providers.',
           );
       }

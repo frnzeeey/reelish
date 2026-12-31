@@ -171,12 +171,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
               child: const Text('Cancel'),
             ),
             FilledButton(
-              style: destructive
-                  ? FilledButton.styleFrom(
-                      backgroundColor: GlassTheme.danger,
-                      foregroundColor: Colors.white,
-                    )
-                  : null,
+              style: destructive ? GlassTheme.dangerButton : null,
               onPressed: () => Navigator.pop(context, true),
               child: Text(action),
             ),
@@ -582,7 +577,7 @@ class _DangerTile extends StatelessWidget {
                     color: GlassTheme.danger.withValues(alpha: .22),
                   ),
                 ),
-                child: Icon(icon, color: GlassTheme.danger, size: 36 * .52),
+                child: Icon(icon, color: GlassTheme.dangerText, size: 36 * .52),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -591,8 +586,8 @@ class _DangerTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
-                        color: GlassTheme.danger,
+                      style: TextStyle(
+                        color: GlassTheme.dangerText,
                         fontSize: AppTextSize.titleSmall,
                         fontWeight: FontWeight.w600,
                       ),

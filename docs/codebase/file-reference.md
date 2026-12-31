@@ -41,7 +41,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/desktop/desktop_details_screen.dart`](#libsrcdesktopdesktop_details_screendart) | Windows | 1381 | A movie or series on Windows, full-bleed over the whole window: the backdrop with the title, details and actions, then cast and related titles. |
 | [`lib/src/desktop/desktop_hero.dart`](#libsrcdesktopdesktop_herodart) | Windows | 1269 | The featured titles at the top of desktop Home: one full-bleed backdrop with the title, synopsis and actions on its left, and every Spotlight title in a rail along its foot, the one shown first and widest. |
 | [`lib/src/desktop/desktop_pages.dart`](#libsrcdesktopdesktop_pagesdart) | Windows | 859 | The Windows Home, Movies/Series catalog, Search and My library pages shown inside `DesktopShell`. |
-| [`lib/src/desktop/desktop_plugins_page.dart`](#libsrcdesktopdesktop_plugins_pagedart) | Windows | 997 | Plugins on Windows: the installed repositories and their providers at a desktop width, with the same actions as the phone and TV screen (add from the library or a manifest URL, refresh, switch providers on and off, remove, allow changed provider code) through the same `ProviderPluginService`, so what is installed and enabled is shared. |
+| [`lib/src/desktop/desktop_plugins_page.dart`](#libsrcdesktopdesktop_plugins_pagedart) | Windows | 994 | Plugins on Windows: the installed repositories and their providers at a desktop width, with the same actions as the phone and TV screen (add from the library or a manifest URL, refresh, switch providers on and off, remove, allow changed provider code) through the same `ProviderPluginService`, so what is installed and enabled is shared. |
 | [`lib/src/desktop/desktop_provider_search.dart`](#libsrcdesktopdesktop_provider_searchdart) | Windows | 253 | "Searching providers…" over the Windows interface while a play request from Home looks for a stream: a frosted card on the dimmed page, with what is being looked for and a way to stop. |
 | [`lib/src/desktop/desktop_settings_page.dart`](#libsrcdesktopdesktop_settings_pagedart) | Windows | 389 | Settings on Windows: the categories of the phone and TV Settings list on the left, the chosen one beside them, so a change and its effect are on screen together. |
 | [`lib/src/desktop/desktop_shell.dart`](#libsrcdesktopdesktop_shelldart) | Windows | 776 | The Windows interface's frame: a floating navigation rail on the left and the selected page beside it. |
@@ -96,7 +96,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/platform/device_capabilities.dart`](#libsrcplatformdevice_capabilitiesdart) | Shared | 153 | What kind of device Reelish is running on, read once during startup. |
 | [`lib/src/platform/splash_art.dart`](#libsrcplatformsplash_artdart) | Shared | 148 | The launch screen's artwork: the Reelish logo, or for the Founder the Sovereign Crest (FounderPerk.founderSplash). |
 | [`lib/src/platform/windows_installation.dart`](#libsrcplatformwindows_installationdart) | Windows | 102 | How the running Windows copy of Reelish was installed. |
-| [`lib/src/screens/account_settings_screen.dart`](#libsrcscreensaccount_settings_screendart) | Shared | 676 | The signed-in Trakt account in Settings: the profile (display name and avatar, kept on this device), sign out here or everywhere, and delete the Reelish account. |
+| [`lib/src/screens/account_settings_screen.dart`](#libsrcscreensaccount_settings_screendart) | Shared | 671 | The signed-in Trakt account in Settings: the profile (display name and avatar, kept on this device), sign out here or everywhere, and delete the Reelish account. |
 | [`lib/src/screens/app_icon_settings_screen.dart`](#libsrcscreensapp_icon_settings_screendart) | Shared | 578 | Settings → Appearance → App icon: the launcher icon presets in a grid. |
 | [`lib/src/screens/app_information_screens.dart`](#libsrcscreensapp_information_screensdart) | Shared | 163 | About and Support screens, and the Reelish name, icon and tagline used where the app identifies itself. |
 | [`lib/src/screens/avatar_frames_screen.dart`](#libsrcscreensavatar_frames_screendart) | Shared | 530 | Profile > Avatar frame: the collection of avatar frames, with a live preview of the person's own avatar in the frame they are looking at. |
@@ -127,10 +127,10 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/screens/search/source_availability.dart`](#libsrcscreenssearchsource_availabilitydart) | Shared | 166 | Whether the viewer's enabled providers list sources for a movie, shown under Universal Search's top result. |
 | [`lib/src/screens/search/universal_search_screen.dart`](#libsrcscreenssearchuniversal_search_screendart) | Shared | 41 | Universal Search as a full-screen page, opened from the phone's Home header. |
 | [`lib/src/screens/search/universal_search_view.dart`](#libsrcscreenssearchuniversal_search_viewdart) | Shared | 857 | Universal Search: one place to find movies, series, people and movie collections, with genre, year and rating filters and, for the best match, whether the viewer's providers list sources. |
-| [`lib/src/screens/sign_in_screen.dart`](#libsrcscreenssign_in_screendart) | Shared | 805 | Trakt sign-in, shown before Home whenever no session is stored. |
+| [`lib/src/screens/sign_in_screen.dart`](#libsrcscreenssign_in_screendart) | Shared | 801 | Trakt sign-in, shown before Home whenever no session is stored. |
 | [`lib/src/screens/social/conversation_options_screen.dart`](#libsrcscreenssocialconversation_options_screendart) | Shared | 326 | One conversation's options for the signed-in account: a nickname for the friend, mute, and deleting the conversation. |
 | [`lib/src/screens/social/friend_collection_screen.dart`](#libsrcscreenssocialfriend_collection_screendart) | Shared | 323 | A friend's shared collection, read-only: its titles as poster cards that open the title's details. |
-| [`lib/src/screens/social/friends_privacy_screen.dart`](#libsrcscreenssocialfriends_privacy_screendart) | Shared | 643 | Friends & privacy: turning Friends on or off, the handle and friend code, what friends see and who can find the account. |
+| [`lib/src/screens/social/friends_privacy_screen.dart`](#libsrcscreenssocialfriends_privacy_screendart) | Shared | 638 | Friends & privacy: turning Friends on or off, the handle and friend code, what friends see and who can find the account. |
 | [`lib/src/screens/social/friends_screen.dart`](#libsrcscreenssocialfriends_screendart) | Shared | 1355 | Friends, the body of Together: your people as faces and a list, requests waiting both ways, messages, what friends sent, a friend's page and the people blocked (docs/features/together.md). |
 | [`lib/src/screens/social/messages_screen.dart`](#libsrcscreenssocialmessages_screendart) | Shared | 1189 | Private messages with friends: the conversation list and a conversation. |
 | [`lib/src/screens/social/messages_split_view.dart`](#libsrcscreenssocialmessages_split_viewdart) | Shared | 152 | Messages on Windows with room for both: the conversation list on the left and the open conversation beside it, instead of one replacing the other. |
@@ -212,7 +212,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/support/support_service.dart`](#libsrcsupportsupport_servicedart) | Shared | 234 | Help & Support plumbing: where to reach the developer, the diagnostic summary a report carries (shown to the viewer before sending), and the submission to the Reelish API. |
 | [`lib/src/theme/avatar_frames.dart`](#libsrcthemeavatar_framesdart) | Shared | 313 | The avatar frame collection: how each frame looks, by the stable id the Reelish API stores (backend/src/frames.ts lists the same ids and decides who may wear which). |
 | [`lib/src/theme/design_tokens.dart`](#libsrcthemedesign_tokensdart) | Shared | 208 | Reelish's design tokens: the spacing, radius, type, icon and motion steps every interface draws from. |
-| [`lib/src/theme/glass_theme.dart`](#libsrcthemeglass_themedart) | Shared | 528 | Colours, accent palettes, typography and the Material themes for phone and TV/Windows. |
+| [`lib/src/theme/glass_theme.dart`](#libsrcthemeglass_themedart) | Shared | 541 | Colours, accent palettes, typography and the Material themes for phone and TV/Windows. |
 | [`lib/src/theme/profile_styles.dart`](#libsrcthemeprofile_stylesdart) | Shared | 354 | The profile card's own look: a background, a colour and an animated accent, chosen in Profile > Profile card and seen only by the card's owner. |
 | [`lib/src/theme/reelish_icons.dart`](#libsrcthemereelish_iconsdart) | Shared | 457 | GENERATED by tool/icons/build.mjs from tool/icons/icons.mjs. |
 | [`lib/src/theme/sovereign_colors.dart`](#libsrcthemesovereign_colorsdart) | Shared | 50 | Imperial Garnet: the one palette of the Founder's Sovereign treatments. |
@@ -299,7 +299,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 | [`lib/src/widgets/settings/settings_components.dart`](#libsrcwidgetssettingssettings_componentsdart) | Shared | 718 | Shared settings layout: page scaffold, header, sections, rows and metrics. |
 | [`lib/src/widgets/settings/tmdb_attribution.dart`](#libsrcwidgetssettingstmdb_attributiondart) | Shared | 78 | TMDB attribution wording and assets, per https://developer.themoviedb.org/docs/faq and https://www.themoviedb.org/about/logos-attribution. |
 | [`lib/src/widgets/social/share_dialog.dart`](#libsrcwidgetssocialshare_dialogdart) | Shared | 229 | Share with friends: pick up to ten friends, add a short note (not on TV, where typing is awkward) and send a title from its details page. |
-| [`lib/src/widgets/social/social_widgets.dart`](#libsrcwidgetssocialsocial_widgetsdart) | Shared | 534 | People in Friends: the avatar friends chose (a built-in preset or an initial), a person row for lists, a recommendation card, and the Add friend and Report dialogs. |
+| [`lib/src/widgets/social/social_widgets.dart`](#libsrcwidgetssocialsocial_widgetsdart) | Shared | 529 | People in Friends: the avatar friends chose (a built-in preset or an initial), a person row for lists, a recommendation card, and the Add friend and Report dialogs. |
 | [`lib/src/widgets/soft_glass_dock.dart`](#libsrcwidgetssoft_glass_dockdart) | Shared | 302 | The phone and tablet bottom navigation dock. |
 | [`lib/src/widgets/sovereign_laurel.dart`](#libsrcwidgetssovereign_laureldart) | Shared | 214 | The platinum laurel of Sovereign Edition, the Founder's own profile card (FounderPerk.founderProfileCard): the branch geometry, the engraved seal the card's background carries, and the "Sovereign Edition" designation by the name. |
 | [`lib/src/widgets/supporter_theme_picker.dart`](#libsrcwidgetssupporter_theme_pickerdart) | Shared | 838 | Chooses an app theme. |
@@ -839,7 +839,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/desktop/desktop_plugins_page.dart
 
-**Source:** [`lib/src/desktop/desktop_plugins_page.dart`](../../lib/src/desktop/desktop_plugins_page.dart) · **Platform:** Windows · **Lines:** 997
+**Source:** [`lib/src/desktop/desktop_plugins_page.dart`](../../lib/src/desktop/desktop_plugins_page.dart) · **Platform:** Windows · **Lines:** 994
 
 **Purpose:** Plugins on Windows: the installed repositories and their providers at a desktop width, with the same actions as the phone and TV screen (add from the library or a manifest URL, refresh, switch providers on and off, remove, allow changed provider code) through the same `ProviderPluginService`, so what is installed and enabled is shared.
 
@@ -1685,7 +1685,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/account_settings_screen.dart
 
-**Source:** [`lib/src/screens/account_settings_screen.dart`](../../lib/src/screens/account_settings_screen.dart) · **Platform:** Shared · **Lines:** 676 · **Branches on:** isTv
+**Source:** [`lib/src/screens/account_settings_screen.dart`](../../lib/src/screens/account_settings_screen.dart) · **Platform:** Shared · **Lines:** 671 · **Branches on:** isTv
 
 **Purpose:** The signed-in Trakt account in Settings: the profile (display name and avatar, kept on this device), sign out here or everywhere, and delete the Reelish account.
 
@@ -2191,7 +2191,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/sign_in_screen.dart
 
-**Source:** [`lib/src/screens/sign_in_screen.dart`](../../lib/src/screens/sign_in_screen.dart) · **Platform:** Shared · **Lines:** 805 · **Branches on:** isDesktop, usesTvLayout
+**Source:** [`lib/src/screens/sign_in_screen.dart`](../../lib/src/screens/sign_in_screen.dart) · **Platform:** Shared · **Lines:** 801 · **Branches on:** isDesktop, usesTvLayout
 
 **Purpose:** Trakt sign-in, shown before Home whenever no session is stored.
 
@@ -2239,7 +2239,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/screens/social/friends_privacy_screen.dart
 
-**Source:** [`lib/src/screens/social/friends_privacy_screen.dart`](../../lib/src/screens/social/friends_privacy_screen.dart) · **Platform:** Shared · **Lines:** 643 · **Branches on:** isTv
+**Source:** [`lib/src/screens/social/friends_privacy_screen.dart`](../../lib/src/screens/social/friends_privacy_screen.dart) · **Platform:** Shared · **Lines:** 638 · **Branches on:** isTv
 
 **Purpose:** Friends & privacy: turning Friends on or off, the handle and friend code, what friends see and who can find the account.
 
@@ -3537,7 +3537,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/theme/glass_theme.dart
 
-**Source:** [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) · **Platform:** Shared · **Lines:** 528
+**Source:** [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) · **Platform:** Shared · **Lines:** 541
 
 **Purpose:** Colours, accent palettes, typography and the Material themes for phone and TV/Windows.
 
@@ -4945,7 +4945,7 @@ Every Dart file in `lib/`, sorted by path. For each: its purpose (the file's lea
 
 ## lib/src/widgets/social/social_widgets.dart
 
-**Source:** [`lib/src/widgets/social/social_widgets.dart`](../../lib/src/widgets/social/social_widgets.dart) · **Platform:** Shared · **Lines:** 534 · **Branches on:** isTv
+**Source:** [`lib/src/widgets/social/social_widgets.dart`](../../lib/src/widgets/social/social_widgets.dart) · **Platform:** Shared · **Lines:** 529 · **Branches on:** isTv
 
 **Purpose:** People in Friends: the avatar friends chose (a built-in preset or an initial), a person row for lists, a recommendation card, and the Add friend and Report dialogs.
 

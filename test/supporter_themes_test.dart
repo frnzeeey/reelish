@@ -149,7 +149,33 @@ void main() {
         );
         final label = data.chipTheme.secondaryLabelStyle!.color!;
         GlassTheme.setSurfaces(s);
+        // Material's own errors (a field's message) use the same red.
+        expect(data.colorScheme.error, GlassTheme.dangerText, reason: name);
+        expect(
+          _contrast(data.colorScheme.onError, data.colorScheme.error),
+          greaterThan(4.5),
+          reason: name,
+        );
+        final confirm = GlassTheme.dangerButton;
+        expect(
+          _contrast(
+            confirm.foregroundColor!.resolve({})!,
+            confirm.backgroundColor!.resolve({})!,
+          ),
+          greaterThan(4.5),
+          reason: name,
+        );
         for (final base in [s.background, s.surface, s.raised]) {
+          // The status colours, on the page and on their own tint (a badge).
+          for (final color in [
+            GlassTheme.warning,
+            GlassTheme.success,
+            GlassTheme.info,
+          ]) {
+            final tint = Color.alphaBlend(color.withValues(alpha: .12), base);
+            expect(_contrast(color, base), greaterThan(4.5), reason: name);
+            expect(_contrast(color, tint), greaterThan(4.5), reason: name);
+          }
           // An error line's red.
           expect(
             _contrast(GlassTheme.dangerText, base),

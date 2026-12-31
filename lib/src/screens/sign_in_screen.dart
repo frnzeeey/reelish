@@ -786,11 +786,7 @@ class _Notice extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            ReelishIcons.info,
-            size: AppIcon.md,
-            color: GlassTheme.warning,
-          ),
+          Icon(ReelishIcons.info, size: AppIcon.md, color: GlassTheme.warning),
           const SizedBox(width: AppSpace.xs),
           Expanded(
             child: Text(

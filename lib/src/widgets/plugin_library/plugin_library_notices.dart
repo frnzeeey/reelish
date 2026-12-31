@@ -5,7 +5,7 @@ import '../../theme/design_tokens.dart';
 import '../../theme/glass_theme.dart';
 import '../glass_button.dart';
 
-const _warning = GlassTheme.warning;
+Color get _warning => GlassTheme.warning;
 
 /// The quiet community/third-party notice shown with the catalog.
 class PluginSafetyNotice extends StatelessWidget {
@@ -74,7 +74,7 @@ class PluginOfflineBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(ReelishIcons.offline, size: 18, color: _warning),
+          Icon(ReelishIcons.offline, size: 18, color: _warning),
           const SizedBox(width: 10),
           Expanded(
             child: Text(

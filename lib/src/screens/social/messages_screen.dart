@@ -558,7 +558,7 @@ class _ChatScreenState extends State<ChatScreen> with _Attached<ChatScreen> {
                     icon,
                     color: id == 'copy'
                         ? GlassTheme.primary
-                        : GlassTheme.danger,
+                        : GlassTheme.dangerText,
                   ),
                   title: Text(label),
                   onTap: () => Navigator.pop(context, id),

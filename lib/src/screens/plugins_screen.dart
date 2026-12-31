@@ -807,7 +807,7 @@ class _NoticeCard extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const Icon(ReelishIcons.power, color: GlassTheme.warning, size: 20),
+        Icon(ReelishIcons.power, color: GlassTheme.warning, size: 20),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -815,7 +815,7 @@ class _NoticeCard extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GlassTheme.warning,
                   fontWeight: FontWeight.w700,
                   fontSize: AppTextSize.label,
@@ -898,7 +898,7 @@ class _RepositoryError extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const Icon(ReelishIcons.warning, color: GlassTheme.warning, size: 20),
+        Icon(ReelishIcons.warning, color: GlassTheme.warning, size: 20),
         const SizedBox(width: 11),
         Expanded(
           child: Column(

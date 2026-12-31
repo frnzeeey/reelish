@@ -201,18 +201,31 @@ abstract final class GlassTheme {
       ? buildTv(playerAccent, playerSurfaces)
       : build(playerAccent, playerSurfaces);
 
-  /// Status colours, fixed whatever the theme: cautions and pending
-  /// approvals, failures, completed actions and neutral notes. Pair them
-  /// with an icon or words, never colour alone.
-  static const warning = Color(0xFFFFB547);
+  /// Status colours: cautions and pending approvals, failures, completed
+  /// actions and neutral notes. The same in every dark theme, and deeper in
+  /// a light one, where the bright shades are under 3:1. Pair them with an
+  /// icon or words, never colour alone.
+  static Color get warning =>
+      isLight ? const Color(0xFF855200) : const Color(0xFFFFB547);
   static const danger = Color(0xFFFF5252);
 
   /// [danger] as small text, readable on every page and card: a little
   /// lighter in the dark themes, much deeper in a light one.
-  static Color get dangerText =>
-      isLight ? const Color(0xFFB23939) : const Color(0xFFFF6666);
-  static const success = Color(0xFF4ADE80);
-  static const info = Color(0xFF60A5FA);
+  static Color get dangerText => _dangerTextOn(_surfaces);
+  static Color _dangerTextOn(ThemeSurfaces s) =>
+      s.brightness == Brightness.light ? _deepRed : const Color(0xFFFF6666);
+  static const _deepRed = Color(0xFFB23939);
+
+  /// The button that confirms something destructive: white on a red deep
+  /// enough to read ([danger] is only 3:1 under white).
+  static ButtonStyle get dangerButton => FilledButton.styleFrom(
+    backgroundColor: _deepRed,
+    foregroundColor: Colors.white,
+  );
+  static Color get success =>
+      isLight ? const Color(0xFF19713A) : const Color(0xFF4ADE80);
+  static Color get info =>
+      isLight ? const Color(0xFF1F5FAE) : const Color(0xFF60A5FA);
   static LinearGradient get gradient =>
       LinearGradient(colors: [coralBright, primary]);
 
@@ -272,8 +285,8 @@ abstract final class GlassTheme {
             surfaceTint: Colors.transparent,
             outline: s.textPrimary.withValues(alpha: .22),
             outlineVariant: s.border,
-            error: danger,
-            onError: Colors.white,
+            error: _dangerTextOn(s),
+            onError: inkOn(_dangerTextOn(s), s),
             inverseSurface: s.textPrimary,
             onInverseSurface: s.background,
             shadow: Colors.black,

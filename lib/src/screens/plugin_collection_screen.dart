@@ -777,7 +777,7 @@ class _ProviderRow extends StatelessWidget {
                             PluginStatusChip(
                               icon: ReelishIcons.error,
                               label: 'Last search failed',
-                              color: GlassTheme.danger,
+                              color: GlassTheme.dangerText,
                             ),
                           if (compatibility.level !=
                               PluginCompatibilityLevel.compatible)

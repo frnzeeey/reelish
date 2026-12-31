@@ -230,12 +230,7 @@ class _FriendsPrivacyScreenState extends State<FriendsPrivacyScreen> {
               child: const Text('Cancel'),
             ),
             FilledButton(
-              style: destructive
-                  ? FilledButton.styleFrom(
-                      backgroundColor: GlassTheme.danger,
-                      foregroundColor: Colors.white,
-                    )
-                  : null,
+              style: destructive ? GlassTheme.dangerButton : null,
               onPressed: () => Navigator.pop(context, true),
               child: Text(action),
             ),

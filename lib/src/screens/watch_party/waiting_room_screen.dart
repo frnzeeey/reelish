@@ -352,7 +352,7 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                           if (_party.isHost)
                             TextButton.icon(
                               style: TextButton.styleFrom(
-                                foregroundColor: GlassTheme.danger,
+                                foregroundColor: GlassTheme.dangerText,
                               ),
                               onPressed: _end,
                               icon: const Icon(ReelishIcons.closeCircle),
@@ -569,9 +569,9 @@ class _EndPartyTile extends StatelessWidget {
               color: GlassTheme.danger.withValues(alpha: .14),
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
-            child: const Icon(
+            child: Icon(
               ReelishIcons.closeCircle,
-              color: GlassTheme.danger,
+              color: GlassTheme.dangerText,
               size: 20,
             ),
           ),
@@ -583,7 +583,7 @@ class _EndPartyTile extends StatelessWidget {
                 Text(
                   'End party',
                   style: TextStyle(
-                    color: GlassTheme.danger,
+                    color: GlassTheme.dangerText,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -644,7 +644,7 @@ class _Banner extends StatelessWidget {
         Icon(icon, color: GlassTheme.warning, size: 20),
         const SizedBox(width: AppSpace.sm),
         Expanded(
-          child: Text(text, style: const TextStyle(color: GlassTheme.warning)),
+          child: Text(text, style: TextStyle(color: GlassTheme.warning)),
         ),
       ],
     ),

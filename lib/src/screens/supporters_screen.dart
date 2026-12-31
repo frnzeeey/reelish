@@ -549,7 +549,7 @@ class _ReviewEmailDialogState extends State<_ReviewEmailDialog> {
             _EmailDetail(label: 'Subject', value: _subject),
             if (_noEmailApp) ...[
               const SizedBox(height: AppSpace.xs),
-              const Text(
+              Text(
                 'No email app was found here. Copy the details and send them '
                 'from any email account.',
                 style: TextStyle(color: GlassTheme.warning, height: 1.4),

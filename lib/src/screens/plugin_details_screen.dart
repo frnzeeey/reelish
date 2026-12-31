@@ -612,7 +612,7 @@ class _Note extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(ReelishIcons.info, size: 18, color: GlassTheme.warning),
+        Icon(ReelishIcons.info, size: 18, color: GlassTheme.warning),
         const SizedBox(width: 10),
         Expanded(
           child: Text(

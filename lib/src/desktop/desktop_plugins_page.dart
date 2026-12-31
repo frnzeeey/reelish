@@ -33,7 +33,7 @@ class DesktopPluginsPage extends StatefulWidget {
   final PluginLibraryRepository pluginLibrary;
   final StremioAddonService stremioAddons;
 
-  static const _warning = GlassTheme.warning;
+  static Color get _warning => GlassTheme.warning;
 
   static final _filled = FilledButton.styleFrom(
     backgroundColor: GlassTheme.primary,
@@ -567,7 +567,7 @@ class _Warning extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const warning = DesktopPluginsPage._warning;
+    final warning = DesktopPluginsPage._warning;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 14, 12, 14),
       decoration: BoxDecoration(
@@ -587,10 +587,7 @@ class _Warning extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: warning,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: TextStyle(color: warning, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 3),
                 Text(
