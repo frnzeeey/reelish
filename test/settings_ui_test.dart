@@ -1,5 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:onfeed/src/models/subtitle_addon.dart';
+import 'package:onfeed/src/platform/device_capabilities.dart';
 import 'package:onfeed/src/widgets/reelish_slider.dart';
 import 'package:onfeed/src/screens/app_information_screens.dart';
 import 'package:onfeed/src/screens/credits_screen.dart';
@@ -9,7 +14,9 @@ import 'package:onfeed/src/screens/playback_settings_screen.dart';
 import 'package:onfeed/src/screens/subtitle_addons_screen.dart';
 import 'package:onfeed/src/services/accent_settings_controller.dart';
 import 'package:onfeed/src/services/playback_settings_controller.dart';
+import 'package:onfeed/src/services/subtitle_addon_service.dart';
 import 'package:onfeed/src/theme/glass_theme.dart';
+import 'package:onfeed/src/theme/reelish_icons.dart';
 import 'package:onfeed/src/widgets/settings/settings_components.dart';
 import 'package:onfeed/src/widgets/settings/tmdb_attribution.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -265,6 +272,84 @@ void main() {
       expect(find.text(_disclaimer), findsOneWidget, reason: entry.key);
       expect(tester.takeException(), isNull, reason: entry.key);
     }
+  });
+
+  testWidgets('on TV the remote reaches every subtitle addon control', (
+    tester,
+  ) async {
+    DeviceCapabilities.debugOverride = const DeviceCapabilities(
+      isTelevision: true,
+      hasTouchscreen: false,
+    );
+    addTearDown(
+      () => DeviceCapabilities.debugOverride = const DeviceCapabilities(),
+    );
+    const second = SubtitleAddon(
+      id: 'org.example',
+      name: 'Example',
+      manifestUrl: 'https://addon.example.com/manifest.json',
+    );
+    SharedPreferences.setMockInitialValues({
+      'onfeed.subtitleAddons.v1': jsonEncode([
+        SubtitleAddon.openSubtitlesV3.toJson(),
+        second.toJson(),
+      ]),
+    });
+    final service = SubtitleAddonService();
+    await _pump(
+      tester,
+      SubtitleAddonsScreen(service: service),
+      size: const Size(960, 1400),
+    );
+    Future<void> press(LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pumpAndSettle();
+    }
+
+    bool focusHas(Finder finder) => find
+        .descendant(
+          of: find.byElementPredicate(
+            (element) => element == FocusManager.instance.primaryFocus?.context,
+          ),
+          matching: finder,
+        )
+        .evaluate()
+        .isNotEmpty;
+
+    Focus.of(tester.element(find.byIcon(ReelishIcons.back))).requestFocus();
+    await tester.pumpAndSettle();
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusHas(find.text(SubtitleAddon.openSubtitlesV3.name)), isTrue);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusHas(find.text('Example')), isTrue);
+    await press(LogicalKeyboardKey.select);
+    expect(
+      [for (final addon in await service.addons()) addon.enabled],
+      [true, false],
+    );
+    await press(LogicalKeyboardKey.arrowRight);
+    expect(focusHas(find.byIcon(ReelishIcons.trash)), isTrue);
+    await press(LogicalKeyboardKey.arrowLeft);
+    expect(focusHas(find.text('Example')), isTrue);
+
+    // Through the link field, which must not trap the remote, and back.
+    expect(find.byType(TextField), findsNothing);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusHas(find.text('https://…/manifest.json')), isTrue);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusHas(find.text('Add addon')), isTrue);
+    await press(LogicalKeyboardKey.arrowUp);
+    await press(LogicalKeyboardKey.arrowUp);
+    expect(focusHas(find.text('Example')), isTrue);
+
+    // A link typed in the dialog is installed, or refused with the reason.
+    await press(LogicalKeyboardKey.arrowDown);
+    await press(LogicalKeyboardKey.select);
+    await tester.enterText(find.byType(TextField), 'http://example.com');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(find.text('Use an HTTPS addon manifest link.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('hold speed marks the saved value and follows hold to speed', (

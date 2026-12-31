@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import '../theme/reelish_icons.dart';
 
 import '../models/subtitle_addon.dart';
+import '../platform/device_capabilities.dart';
 import '../services/subtitle_addon_service.dart';
 import '../theme/design_tokens.dart';
 import '../theme/glass_theme.dart';
 import '../widgets/glass_button.dart';
+import '../widgets/settings/addon_settings_tile.dart';
 import '../widgets/settings/settings_components.dart';
+import '../widgets/tv/tv_focus.dart';
 
 /// Stremio subtitle addons the player searches while you watch.
 /// OpenSubtitles v3 is preinstalled.
@@ -98,6 +101,45 @@ class _SubtitleAddonsScreenState extends State<SubtitleAddonsScreen> {
     await _reload();
   }
 
+  /// The TV keyboard edits the link in a dialog, so the remote is never
+  /// trapped in the field.
+  Widget _field() => DeviceCapabilities.isTv
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TvTextField(
+              value: _url.text,
+              hint: 'https://…/manifest.json',
+              title: 'Manifest URL',
+              icon: ReelishIcons.link,
+              keyboardType: TextInputType.url,
+              onChanged: (value) => setState(() => _url.text = value),
+              onSubmitted: (_) => _install(),
+            ),
+            if (_error case final error?)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  error,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+          ],
+        )
+      : TextField(
+          controller: _url,
+          keyboardType: TextInputType.url,
+          autocorrect: false,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _install(),
+          decoration: InputDecoration(
+            hintText: 'https://…/manifest.json',
+            labelText: 'Manifest URL',
+            errorText: _error,
+            fillColor: GlassTheme.elevatedSurface,
+          ),
+        );
+
   @override
   Widget build(BuildContext context) => SettingsScaffold(
     title: 'Subtitle addons',
@@ -120,8 +162,12 @@ class _SubtitleAddonsScreenState extends State<SubtitleAddonsScreen> {
               'and episode.',
           children: [
             for (final addon in _addons)
-              _AddonTile(
-                addon: addon,
+              AddonSettingsTile(
+                icon: ReelishIcons.subtitles,
+                name: addon.name,
+                // Host only: configured addon URLs can contain tokens.
+                description: Uri.tryParse(addon.manifestUrl)?.host ?? '',
+                enabled: addon.enabled,
                 onToggle: (enabled) async {
                   await _service.setEnabled(addon, enabled);
                   await _reload();
@@ -144,19 +190,7 @@ class _SubtitleAddonsScreenState extends State<SubtitleAddonsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  TextField(
-                    controller: _url,
-                    keyboardType: TextInputType.url,
-                    autocorrect: false,
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _install(),
-                    decoration: InputDecoration(
-                      hintText: 'https://…/manifest.json',
-                      labelText: 'Manifest URL',
-                      errorText: _error,
-                      fillColor: GlassTheme.elevatedSurface,
-                    ),
-                  ),
+                  _field(),
                   const SizedBox(height: 12),
                   SizedBox(
                     height: 50,
@@ -201,37 +235,5 @@ class _SubtitleAddonsScreenState extends State<SubtitleAddonsScreen> {
         ),
       ],
     ],
-  );
-}
-
-class _AddonTile extends StatelessWidget {
-  const _AddonTile({
-    required this.addon,
-    required this.onToggle,
-    required this.onRemove,
-  });
-
-  final SubtitleAddon addon;
-  final ValueChanged<bool> onToggle;
-  final VoidCallback onRemove;
-
-  @override
-  Widget build(BuildContext context) => SettingsTile(
-    icon: ReelishIcons.subtitles,
-    title: addon.name,
-    // Host only: configured addon URLs can contain tokens.
-    description: Uri.tryParse(addon.manifestUrl)?.host ?? '',
-    mergeSemantics: false,
-    trailing: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Switch.adaptive(value: addon.enabled, onChanged: onToggle),
-        IconButton(
-          tooltip: 'Remove ${addon.name}',
-          onPressed: onRemove,
-          icon: const Icon(ReelishIcons.trash),
-        ),
-      ],
-    ),
   );
 }

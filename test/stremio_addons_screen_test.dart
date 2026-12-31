@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -18,6 +19,7 @@ import 'package:onfeed/src/services/provider_plugin_service.dart';
 import 'package:onfeed/src/services/stremio_addon_service.dart';
 import 'package:onfeed/src/services/stremio_addon_store.dart';
 import 'package:onfeed/src/theme/glass_theme.dart';
+import 'package:onfeed/src/theme/reelish_icons.dart';
 import 'package:onfeed/src/widgets/player/stream_selector_sheet.dart';
 import 'package:onfeed/src/widgets/tv/tv_focus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -172,6 +174,59 @@ void main() {
     await tester.tap(find.text('Add add-on'));
     await tester.pumpAndSettle();
     expect(find.text('Enter the add-on’s manifest link.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('on TV the remote stops at every add-on', (tester) async {
+    DeviceCapabilities.debugOverride = const DeviceCapabilities(
+      isTelevision: true,
+      hasTouchscreen: false,
+    );
+    final service = _service();
+    await tester.runAsync(() => service.install(_link));
+    await tester.runAsync(() => service.install('$_link?setup=2'));
+    await _pump(
+      tester,
+      StremioAddonsScreen(service: service),
+      size: const Size(960, 1400),
+    );
+    Future<void> press(LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pumpAndSettle();
+    }
+
+    bool focusHas(Finder finder) => find
+        .descendant(
+          of: find.byElementPredicate(
+            (element) => element == FocusManager.instance.primaryFocus?.context,
+          ),
+          matching: finder,
+        )
+        .evaluate()
+        .isNotEmpty;
+
+    Focus.of(tester.element(find.byIcon(ReelishIcons.back))).requestFocus();
+    await tester.pumpAndSettle();
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusHas(find.text('Example')), isTrue);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusHas(find.text('Example (2)')), isTrue);
+    await press(LogicalKeyboardKey.select);
+    await _answered(tester);
+    expect([for (final addon in service.addons) addon.enabled], [true, false]);
+
+    await press(LogicalKeyboardKey.arrowRight);
+    expect(focusHas(find.byIcon(ReelishIcons.trash)), isTrue);
+    await press(LogicalKeyboardKey.arrowLeft);
+    expect(focusHas(find.text('Example (2)')), isTrue);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusHas(find.text('Check for updates')), isTrue);
+    await press(LogicalKeyboardKey.arrowUp);
+    expect(focusHas(find.text('Example (2)')), isTrue);
+
+    await press(LogicalKeyboardKey.arrowRight);
+    await press(LogicalKeyboardKey.select);
+    expect(find.text('Remove Example (2)?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

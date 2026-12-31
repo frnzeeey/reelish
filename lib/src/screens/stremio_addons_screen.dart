@@ -8,6 +8,7 @@ import '../theme/design_tokens.dart';
 import '../theme/glass_theme.dart';
 import '../theme/reelish_icons.dart';
 import '../widgets/glass_button.dart';
+import '../widgets/settings/addon_settings_tile.dart';
 import '../widgets/settings/settings_components.dart';
 import '../widgets/tv/tv_focus.dart';
 
@@ -309,9 +310,9 @@ class _AddonTile extends StatelessWidget {
   final VoidCallback onRemove;
 
   @override
-  Widget build(BuildContext context) => SettingsTile(
+  Widget build(BuildContext context) => AddonSettingsTile(
     icon: error == null ? ReelishIcons.cloud : ReelishIcons.warning,
-    title: addon.displayName,
+    name: addon.displayName,
     // The host only: the rest of the link can hold tokens.
     description: [
       [
@@ -320,20 +321,8 @@ class _AddonTile extends StatelessWidget {
       ].join(' · '),
       ?error,
     ].join('\n'),
-    mergeSemantics: false,
-    trailing: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Semantics(
-          label: 'Search ${addon.displayName}',
-          child: Switch.adaptive(value: addon.enabled, onChanged: onToggle),
-        ),
-        IconButton(
-          tooltip: 'Remove ${addon.displayName}',
-          onPressed: onRemove,
-          icon: const Icon(ReelishIcons.trash),
-        ),
-      ],
-    ),
+    enabled: addon.enabled,
+    onToggle: onToggle,
+    onRemove: onRemove,
   );
 }
