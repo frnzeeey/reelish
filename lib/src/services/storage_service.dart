@@ -246,8 +246,14 @@ class StorageService {
   /// one is signed in. When [ownsDeviceHistory] resolves true, the history
   /// this device kept before accounts were separated becomes this
   /// account's (merged under what it already has), and the device-wide
-  /// copy is removed so no other account can read it.
-  static void useAccount(String? userId, {Future<bool>? ownsDeviceHistory}) {
+  /// copy is removed so no other account can read it. A position left by a
+  /// playback that never closed ([checkpointProgress]) is recovered then
+  /// too, before anything reads the history. [files] is for tests.
+  static void useAccount(
+    String? userId, {
+    Future<bool>? ownsDeviceHistory,
+    StorageService? files,
+  }) {
     if (userId == _account) return;
     _account = userId;
     if (userId == null || ownsDeviceHistory == null) return;
@@ -255,10 +261,20 @@ class StorageService {
     late final Future<void> move;
     move = _serialized(() async {
       try {
-        if (!await ownsDeviceHistory) return;
-        await StorageService()._adoptDeviceHistory(historyKey, episodesKey);
+        if (await ownsDeviceHistory) {
+          await StorageService()._adoptDeviceHistory(historyKey, episodesKey);
+        }
       } catch (_) {
         // Left for the next launch; the account's own history still works.
+      }
+      try {
+        await (files ?? StorageService())._recoverCheckpoint(
+          userId,
+          historyKey,
+          episodesKey,
+        );
+      } catch (_) {
+        // The progress saved before it still stands.
       } finally {
         if (identical(_adopting, move)) _adopting = null;
       }
@@ -270,6 +286,7 @@ class StorageService {
   static void debugResetAccount() {
     _account = null;
     _adopting = null;
+    _checkpointWritten = false;
   }
 
   /// Inside the write queue. Safe to repeat: entries already in the
@@ -346,6 +363,8 @@ class StorageService {
         ),
       );
       await _saveItems(key, all.take(50).toList());
+      // A series keeps its checkpoint until its episode is saved as well.
+      if (item.type != 'series') await _clearCheckpoint();
       _tellProgressSaved(item, positionMs, durationMs, null);
       _tellChanged(account, '${item.type}:${item.id}', at);
     });
@@ -474,12 +493,159 @@ class StorageService {
         storeKey,
         jsonEncode(all),
       );
+      await _clearCheckpoint();
       _tellProgressSaved(series, positionMs, durationMs, (
         season: season,
         episode: episode,
       ));
       _tellChanged(account, 'episode:${series.id}:$season:$episode', at);
     });
+  }
+
+  // Progress between saves -------------------------------------------------
+
+  static const _checkpointFileName = 'progress_checkpoint.v1.json';
+
+  /// Whether this launch wrote a checkpoint no save has replaced yet.
+  static bool _checkpointWritten = false;
+
+  Future<File> _checkpointFile() async =>
+      File('${(await _filesDirectory()).path}/$_checkpointFileName');
+
+  /// Notes the position of a running playback between two full saves, in one
+  /// small file of its own: a save rewrites the whole history, too much to
+  /// do every few seconds. Only a playback that ended without a save (the
+  /// app was killed) leaves one behind, which [useAccount] recovers at the
+  /// next launch. It is no change to the history yet, so neither sync nor
+  /// discovery is told. Nothing is kept while no one is signed in.
+  Future<void> checkpointProgress(
+    MediaItem item,
+    int positionMs, {
+    int durationMs = 0,
+    ({int season, int episode})? episode,
+    ({int season, int episode})? next,
+  }) async {
+    final account = _account;
+    if (account == null) return;
+    return _serialized(() async {
+      try {
+        final file = await _checkpointFile();
+        await file.parent.create(recursive: true);
+        final temporary = File('${file.path}.tmp');
+        await temporary.writeAsString(
+          jsonEncode({
+            'account': account,
+            'item': item.toJson(),
+            'positionMs': positionMs,
+            'durationMs': durationMs,
+            'at': clock(),
+            'episode': ?(episode == null
+                ? null
+                : [episode.season, episode.episode]),
+            'next': ?(next == null ? null : [next.season, next.episode]),
+          }),
+        );
+        await temporary.rename(file.path);
+        _checkpointWritten = true;
+      } catch (_) {
+        // The next full save covers it.
+      }
+    });
+  }
+
+  Future<void> _clearCheckpoint() async {
+    if (!_checkpointWritten) return;
+    try {
+      await (await _checkpointFile()).delete();
+      _checkpointWritten = false;
+    } catch (_) {
+      // Older than what was just saved, so recovery ignores it.
+    }
+  }
+
+  /// Inside the write queue. Applies a checkpoint of [account] only where it
+  /// is newer than the saved progress, dated when it was made, so another
+  /// device's later progress still wins in sync.
+  Future<void> _recoverCheckpoint(
+    String account,
+    String historyKey,
+    String episodesKey,
+  ) async {
+    // This launch's own playback; saving it is that player's job.
+    if (_checkpointWritten) return;
+    final file = await _checkpointFile();
+    if (!await file.exists()) return;
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(await file.readAsString());
+    } on FormatException {
+      await file.delete();
+      return;
+    }
+    // Another account's waits for its own sign-in.
+    if (decoded is Map && decoded['account'] != account) return;
+    if (decoded case {
+      'item': final Map<dynamic, dynamic> json,
+      'positionMs': final int positionMs,
+      'durationMs': final int durationMs,
+      'at': final int at,
+    }) {
+      final item = MediaItem.fromStorage(Map<String, dynamic>.from(json));
+      ({int season, int episode})? pair(Object? value) => switch (value) {
+        [final int season, final int episode] => (
+          season: season,
+          episode: episode,
+        ),
+        _ => null,
+      };
+      final titleKey = '${item.type}:${item.id}';
+      final history = await _items(historyKey);
+      final index = history.indexWhere(
+        (e) => e.id == item.id && e.type == item.type,
+      );
+      if (index < 0 || history[index].progressAt < at) {
+        if (index >= 0) history.removeAt(index);
+        history.insert(
+          0,
+          item.copyWith(
+            resumeMs: positionMs,
+            durationMs: durationMs,
+            progressAt: at,
+          ),
+        );
+        await _saveItems(historyKey, history.take(50).toList());
+        _tellChanged(account, titleKey, at);
+      }
+      final episode = pair(decoded['episode']);
+      if (item.type == 'series' && episode != null) {
+        final key = 'episode:${item.id}:${episode.season}:${episode.episode}';
+        final store = await _episodeProgressStore(episodesKey);
+        final change = SyncedProgress(
+          key: key,
+          positionMs: positionMs,
+          durationMs: durationMs,
+          at: at,
+          next: pair(decoded['next']),
+        );
+        if (_applyEpisode(
+          store,
+          item.id,
+          episode.season,
+          episode.episode,
+          change,
+        )) {
+          while (store.length > _maxSeriesWithProgress) {
+            store.remove(store.keys.first);
+          }
+          await (await SharedPreferences.getInstance()).setString(
+            episodesKey,
+            jsonEncode(store),
+          );
+          _tellChanged(account, key, at);
+        }
+      }
+    }
+    await file.delete();
   }
 
   /// Every series' per-episode progress, by `series:<id>`, for sync.
@@ -658,6 +824,7 @@ class StorageService {
       final all = await _items(key)
         ..removeWhere((e) => e.id == item.id && e.type == item.type);
       await _saveItems(key, all);
+      await _clearCheckpoint(); // Or the next launch would bring it back.
       _tellChanged(account, '${item.type}:${item.id}', clock());
     });
   }

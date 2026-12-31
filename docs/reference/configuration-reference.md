@@ -97,6 +97,7 @@ Files in the app's files folder (`path_provider`):
 |---|---|
 | `provider_manifests.v1.json` | Last downloaded manifest per repository, with HTTP validators (≤ 1 MiB each) |
 | `last_streams.v1.json` | Last working stream per title or episode, for "Reuse last link" |
+| `progress_checkpoint.v1.json` | Position of the title playing now, between two saves; removed by the next save, recovered at launch |
 | `updates/` | Downloaded update files |
 | Torrent cache folder | Torrent data, capped at 5 GiB |
 

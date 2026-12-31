@@ -72,7 +72,8 @@ Notes:
   cancelled search never opens the player, even when it was cancelled during
   a step that does not watch for it (the check after the source is chosen).
 - **Torrents** are requested only when P2P streaming is on and
-  `TorrentSupport.available` (64-bit Android). See
+  `TorrentSupport.available` (64-bit Android, and Windows with its engine
+  DLL). See
   [player engines](platform-player-engines.md#torrents).
 
 ## Recovery policy
@@ -136,8 +137,10 @@ receives them, `SourcePreparer` drops hop-by-hop headers, validates the
 rest, and resolves the host through `NetworkDestinationValidator`, which
 rejects private, loopback and special-use addresses. The only loopback URL
 allowed is the one Reelish's own torrent streamer creates. Native engines
-then do their own networking; that accepted risk (SEC-01) is described in
-[`docs/streaming_security.md`](../streaming_security.md).
+then do their own networking, and each http(s) destination is checked again,
+redirects included: libmpv's by `StreamRequestGuard`, Media3's by
+`PrivateAddressGuard` (SEC-01,
+[`docs/streaming_security.md`](../streaming_security.md)).
 
 Diagnostics go through `PlaybackLog`, which only logs in debug builds and
 never includes URLs, query strings, header values or cookies.

@@ -223,7 +223,7 @@ graph LR
   widgets_player["widgets/player"] -->|4| intro_skip["intro_skip"]
   widgets_player["widgets/player"] -->|20| models["models"]
   widgets_player["widgets/player"] -->|9| platform["platform"]
-  widgets_player["widgets/player"] -->|17| services["services"]
+  widgets_player["widgets/player"] -->|18| services["services"]
   widgets_player["widgets/player"] -->|1| social["social"]
   widgets_player["widgets/player"] -->|36| theme["theme"]
   widgets_player["widgets/player"] -->|5| watch_party["watch_party"]
@@ -300,7 +300,7 @@ graph LR
 | `watch_party` | `account` (4), `analytics` (2), `connect` (1), `diagnostics` (1), `models` (1) |
 | `widgets` | `account` (5), `analytics` (4), `desktop` (1), `diagnostics` (1), `discovery` (2), `models` (4), `notifications` (2), `platform` (6), `services` (4), `theme` (51), `widgets/settings` (1), `widgets/tv` (2) |
 | `widgets/collections` | `collections` (2), `models` (1), `platform` (1), `social` (1), `theme` (4), `widgets` (1) |
-| `widgets/player` | `account` (1), `diagnostics` (2), `intro_skip` (4), `models` (20), `platform` (9), `services` (17), `social` (1), `theme` (36), `watch_party` (5), `widgets` (8), `widgets/tv` (1), `widgets/watch_party` (1) |
+| `widgets/player` | `account` (1), `diagnostics` (2), `intro_skip` (4), `models` (20), `platform` (9), `services` (18), `social` (1), `theme` (36), `watch_party` (5), `widgets` (8), `widgets/tv` (1), `widgets/watch_party` (1) |
 | `widgets/plugin_library` | `models` (4), `platform` (1), `services` (5), `theme` (30), `widgets` (3) |
 | `widgets/plugin_manager` | `models` (1), `platform` (1), `services` (3), `theme` (3) |
 | `widgets/settings` | `platform` (1), `theme` (7), `widgets` (2), `widgets/tv` (1) |
@@ -315,19 +315,19 @@ The files imported by the most other `lib/` files. A change to one of these reac
 
 | File | Imported by (lib files) | Imported by (tests) |
 |---|---|---|
-| [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) | 131 | 56 |
+| [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) | 131 | 57 |
 | [`lib/src/theme/reelish_icons.dart`](../../lib/src/theme/reelish_icons.dart) | 112 | 11 |
 | [`lib/src/theme/design_tokens.dart`](../../lib/src/theme/design_tokens.dart) | 84 | 2 |
-| [`lib/src/platform/device_capabilities.dart`](../../lib/src/platform/device_capabilities.dart) | 64 | 34 |
-| [`lib/src/models/media_item.dart`](../../lib/src/models/media_item.dart) | 59 | 61 |
+| [`lib/src/platform/device_capabilities.dart`](../../lib/src/platform/device_capabilities.dart) | 64 | 35 |
+| [`lib/src/models/media_item.dart`](../../lib/src/models/media_item.dart) | 59 | 63 |
 | [`lib/src/account/account_controller.dart`](../../lib/src/account/account_controller.dart) | 31 | 38 |
 | [`lib/src/widgets/settings/settings_components.dart`](../../lib/src/widgets/settings/settings_components.dart) | 31 | 3 |
-| [`lib/src/services/storage_service.dart`](../../lib/src/services/storage_service.dart) | 30 | 43 |
+| [`lib/src/services/storage_service.dart`](../../lib/src/services/storage_service.dart) | 30 | 45 |
 | [`lib/src/widgets/tv/tv_focus.dart`](../../lib/src/widgets/tv/tv_focus.dart) | 29 | 8 |
 | [`lib/src/account/account_api.dart`](../../lib/src/account/account_api.dart) | 23 | 36 |
 | [`lib/src/navigation/app_transitions.dart`](../../lib/src/navigation/app_transitions.dart) | 21 | 1 |
 | [`lib/src/account/backend_config.dart`](../../lib/src/account/backend_config.dart) | 20 | 2 |
-| [`lib/src/models/stream_source.dart`](../../lib/src/models/stream_source.dart) | 20 | 28 |
+| [`lib/src/models/stream_source.dart`](../../lib/src/models/stream_source.dart) | 20 | 31 |
 | [`lib/src/widgets/artwork_image.dart`](../../lib/src/widgets/artwork_image.dart) | 20 | 6 |
 | [`lib/src/watch_party/party_models.dart`](../../lib/src/watch_party/party_models.dart) | 17 | 6 |
 | [`lib/src/account/profile_controller.dart`](../../lib/src/account/profile_controller.dart) | 15 | 12 |
@@ -348,7 +348,7 @@ Each third-party package imported by `lib/`, A–Z, with the files that import i
 | Package | Imported by |
 |---|---|
 | `crypto` | `src/account/profile_controller.dart`, `src/services/github_update_service.dart`, `src/services/provider_plugin_service.dart` |
-| `flutter` | 227 files, including `icon_gallery.dart`, `main.dart`, `src/account/account_badges.dart`, `src/account/account_controller.dart`, `src/account/avatar_frames.dart`, `src/account/avatar_image.dart` |
+| `flutter` | 228 files, including `icon_gallery.dart`, `main.dart`, `src/account/account_badges.dart`, `src/account/account_controller.dart`, `src/account/avatar_frames.dart`, `src/account/avatar_image.dart` |
 | `flutter_cache_manager` | `src/widgets/artwork_image.dart` |
 | `flutter_go_torrent_streamer` | `src/services/torrent_source_preparer.dart`, `src/widgets/player/custom_video_player.dart` |
 | `flutter_js` | `src/services/provider_fetch_bridge.dart`, `src/services/provider_runner.dart` |

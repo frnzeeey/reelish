@@ -54,6 +54,26 @@ class NetworkDestinationValidator {
     return List.unmodifiable(addresses);
   }
 
+  /// The public addresses [host] resolves to, for a connection made straight
+  /// to one of them; throws a [FormatException] when it has none.
+  ///
+  /// Only the address decides, not how the name is spelled: hosts a stream
+  /// redirects to may use names [resolveDestination] refuses (an underscore,
+  /// for one), and a local name can only lead to an address refused here.
+  Future<List<InternetAddress>> publicAddresses(String host) async {
+    final literal = InternetAddress.tryParse(host);
+    final addresses = literal == null
+        ? await _lookup(host).timeout(dnsTimeout)
+        : [literal];
+    final public = addresses.where(_isPublic).toList();
+    if (public.isEmpty) {
+      throw const FormatException(
+        'Network destination resolved to a non-public address.',
+      );
+    }
+    return public;
+  }
+
   /// Validates each redirect as a new destination. Callers must disable the
   /// HTTP library's automatic redirects and use this before following one.
   Future<Uri> validateRedirect(

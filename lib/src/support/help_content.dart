@@ -102,8 +102,9 @@ const faqEntries = <FaqEntry>[
     FaqCategory.playback,
     'What is P2P streaming?',
     'Some providers return torrent sources. With P2P streaming turned on in '
-        'Playback settings, Reelish plays them on 64-bit Android phones and '
-        'TVs; Windows cannot. Torrent data is deleted automatically once it '
+        'Playback settings, Reelish plays them on Windows and on 64-bit '
+        'Android. Many TVs and streaming sticks run 32-bit Android, where '
+        'they cannot play. Torrent data is deleted automatically once it '
         'passes 5 GB, or right away with Clear torrent cache.',
   ),
   FaqEntry(
@@ -240,7 +241,8 @@ const troubleshootingArticles = <TroubleshootingArticle>[
     ],
     moreSteps: [
       'Check Playback settings › Allowed plugins does not exclude the providers you want.',
-      'Torrent sources play only on 64-bit Android with P2P streaming on.',
+      'On Android, torrent sources need a 64-bit system and P2P streaming on. '
+          'Many TVs and streaming sticks run 32-bit Android and cannot play them.',
     ],
     reportCategory: 'sources',
   ),

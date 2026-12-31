@@ -129,6 +129,27 @@ class MediaKitVideoPlayer extends VideoPlayerPlatform {
     }
   }
 
+  /// The HTTP proxy for a stream, by its address; null for a direct
+  /// connection. libmpv follows redirects and playlist entries itself, so
+  /// this is how the app gets to check each of those destinations. FFmpeg
+  /// sends https through it too, as an encrypted tunnel.
+  static Future<String?> Function(Uri uri)? proxyFor;
+
+  static Future<void> _useProxy(Player player, String? uri) async {
+    final platform = player.platform;
+    final proxyFor = MediaKitVideoPlayer.proxyFor;
+    final parsed = uri == null ? null : Uri.tryParse(uri);
+    if (platform is! NativePlayer || proxyFor == null || parsed == null) {
+      return;
+    }
+    try {
+      final proxy = await proxyFor(parsed);
+      if (proxy != null) await platform.setProperty('http-proxy', proxy);
+    } catch (error) {
+      debugPrint('[MPV] stream proxy not set: ${error.runtimeType}');
+    }
+  }
+
   /// How far before the end of a title an end of file still counts as the
   /// real end: durations are estimates (an HLS length is the sum of rounded
   /// segment times), and a loss this close to the end costs only the credits.
@@ -153,6 +174,9 @@ class MediaKitVideoPlayer extends VideoPlayerPlatform {
   Future<int?> create(DataSource dataSource) async {
     final player = Player();
     await _restrictProtocols(player);
+    if (dataSource.sourceType == DataSourceType.network) {
+      await _useProxy(player, dataSource.uri);
+    }
     final completer = Completer();
     final videoController = VideoController(
       player,

@@ -70,4 +70,4 @@ Reelish.
 
 See [known issues](../maintenance/known-issues.md). Platform-specific:
 torrents need a 64-bit process; embedded subtitle tracks are only available
-when libmpv plays the stream.
+when libmpv plays the stream (the subtitle menu offers to switch).

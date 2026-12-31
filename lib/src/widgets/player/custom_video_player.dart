@@ -426,6 +426,7 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
   int _initializationGeneration = 0;
   Completer<void>? _openCancellation;
   int _lastProgressSaveBucket = -1;
+  int _lastCheckpointBucket = -1;
   bool _wasPlaying = false;
   final PlaybackCoordinator _playbackCoordinator = PlaybackCoordinator();
 
@@ -2605,7 +2606,9 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     return position.inMilliseconds / duration.inMilliseconds;
   }
 
-  Future<void> _saveProgress() {
+  /// Saves where the viewer is. A [checkpoint] only notes it in case the app
+  /// is killed before the next save.
+  Future<void> _saveProgress({bool checkpoint = false}) {
     final c = _controller;
     // While a failed source is being replaced there is no controller; keep
     // the last position the viewer reached.
@@ -2625,6 +2628,19 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       durationMs: duration.inMilliseconds,
     ).isWatched;
     final next = watched ? _episodes?.next : null;
+    if (checkpoint) {
+      return widget.storage.checkpointProgress(
+        widget.item,
+        position.inMilliseconds,
+        durationMs: duration.inMilliseconds,
+        episode: season == null || episode == null
+            ? null
+            : (season: season, episode: episode),
+        next: next == null
+            ? null
+            : (season: next.season, episode: next.episode),
+      );
+    }
     return Future.wait([
       widget.storage.saveProgress(
         widget.item,
@@ -2877,6 +2893,11 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       selectedKey: subtitle?.key,
       clearSelection: subtitle == null,
       preferredLanguages: _preferredSubtitleLanguages,
+      inVideo: InVideoSubtitles.of(
+        _engine.id,
+        canSwitch: _alternateEngine != null,
+        searched: _lookedInVideo,
+      ),
     );
   }
 
@@ -3238,6 +3259,10 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       ),
     );
     if (selected == null || !mounted) return;
+    if (identical(selected, SubtitlePickerSheet.lookInVideo)) {
+      await _lookInVideo();
+      return;
+    }
     _userChoseSubtitle = true;
     final turnedOff =
         selected.url.isEmpty && selected.source != SubtitleSource.embedded;
@@ -3248,6 +3273,22 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       await _selectSubtitle(selected);
     }
     _show();
+  }
+
+  /// Whether the viewer switched player to find subtitles in this video.
+  bool _lookedInVideo = false;
+
+  /// Moves playback to libmpv, the engine that can read subtitles inside the
+  /// video, and opens the menu again for the viewer to pick from them.
+  Future<void> _lookInVideo() async {
+    final alternate = _alternateEngine;
+    if (alternate == null) return;
+    _lookedInVideo = true;
+    await _switchEngine(alternate);
+    // The sheet follows the tracks as libmpv lists them. Nothing opens over
+    // an error, or when libmpv could not play the video after all.
+    if (!mounted || !_ready || _engine.id != PlayerEngineId.mediaKit) return;
+    await _pickSubtitles();
   }
 
   /// Looks up OpenSubtitles results for the playing title in the background,
@@ -3706,11 +3747,21 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
     } else if (resumed) {
       _scheduleHide();
     }
+    // Between saves a small file keeps the position every 5 s, for an app
+    // killed while it plays.
     final progressBucket = c.value.position.inSeconds ~/ 15;
+    final checkpointBucket = c.value.position.inSeconds ~/ 5;
     if (paused || progressBucket != _lastProgressSaveBucket) {
       _lastProgressSaveBucket = progressBucket;
+      _lastCheckpointBucket = checkpointBucket;
       _save?.cancel();
       _save = Timer(const Duration(milliseconds: 300), _saveProgress);
+    } else if (playing &&
+        _ready &&
+        !_progressHandedOff &&
+        checkpointBucket != _lastCheckpointBucket) {
+      _lastCheckpointBucket = checkpointBucket;
+      unawaited(_saveProgress(checkpoint: true));
     }
     _party?.playerChanged();
   }

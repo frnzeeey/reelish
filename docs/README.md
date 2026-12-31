@@ -180,7 +180,7 @@ Playback audit (2026-11-20, runtime investigation on Windows; follows the one ab
 | [Android TV and Google TV](android_tv.md) | TV detection, focus management, testing, limitations |
 | [Reelish for Windows](windows.md) | Install, use, build from source, releases |
 | [Releasing](releasing.md) | The release pipeline, secrets, debug symbols, updater |
-| [Streaming security](streaming_security.md) | The trust boundary and accepted risk SEC-01 |
+| [Streaming security](streaming_security.md) | The trust boundary and native media requests (SEC-01) |
 | [Code protection](code_protection.md) | Obfuscation and what remains visible |
 
 Audit records describe the codebase at the time they were written; paths

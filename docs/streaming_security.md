@@ -73,26 +73,71 @@ domains. Media3 follows that policy; libmpv uses its own network stack and
 does not. HTTP media URLs remain eligible on libmpv after public-address
 preflight because some providers require them.
 
-## Accepted risk: native media requests (SEC-01)
+## Native media requests (SEC-01)
 
 `SourcePreparer` checks that a stream's host resolves to public addresses
-before the URL is handed to a native engine. After that, Media3 and libmpv do
-their own networking: they resolve the hostname again and follow HTTP
-redirects and HLS/DASH playlist entries (variant playlists, segments, keys)
-without the Dart destination policy. The torrent engine's peer, tracker and
-DHT traffic is also outside it.
+before the URL is handed to a native engine. Media3 and libmpv then do their
+own networking, including HTTP redirects and HLS/DASH playlist entries
+(variant playlists, segments, keys). A hostile provider or a compromised
+stream host could use those to make the player send requests to a private or
+local address on the viewer's network (a router admin page, a local
+service). Such a request carries no Reelish data beyond the URL and the
+provider's own headers, and the response is fed to a media decoder, not
+returned to the provider: blind request forgery, not data theft.
 
-So a hostile provider, or a compromised stream host, could make the player
-send requests to a private or local address on the viewer's network (a
-router admin page, a local service). Such a request carries no Reelish data
-beyond the URL and the provider's own headers. The response is fed to a
-media decoder, not shown or returned to the provider, so the risk is blind
-request forgery against the local network, not data theft.
+### libmpv: every destination is checked
 
-This is accepted for now. Closing it needs every native media request routed
-through an in-app validating proxy. That adds latency and battery use to
-playback, and risks breaking providers that rely on redirects or unusual
-playlists. Mitigations in place:
+Neither libmpv nor FFmpeg can ask the app about a redirect, but both can use
+an HTTP proxy. `StreamRequestGuard`
+([`stream_request_guard.dart`](../lib/src/services/stream_request_guard.dart))
+is one, on `127.0.0.1`, and `MediaKitVideoPlayer.proxyFor` hands it to
+libmpv's `http-proxy` option before a stream opens. libmpv sends every
+http(s) connection through it: the first request, each redirect, each
+playlist entry.
+
+- The guard resolves the host once, keeps only public addresses and connects
+  to those, so a name cannot resolve elsewhere after the check. Anything
+  else is answered 403 and nothing connects.
+- HTTPS is tunnelled (`CONNECT`): TLS stays between FFmpeg and the stream
+  host, and the guard sees only the host name. Plain HTTP is passed on one
+  request per connection, so the next request is checked again.
+- Random credentials, made at each launch, keep other apps on the device
+  from using the port.
+- It runs on its own isolate, so calls into libmpv that block the main one
+  cannot stall it. Before each stream it is asked for a connection, and
+  replaced if it no longer answers.
+
+What it does not cover: protocols with no HTTP proxy (RTMP, RTSP, SRT, UDP,
+MMS), whose first host alone is checked; the torrent engine's peer, tracker
+and DHT traffic; and a launch where no loopback port could be opened (libmpv
+then connects directly, as before the guard).
+
+### Media3: private addresses are refused
+
+On Android, `https` streams open on Media3 first. Its plugin follows
+redirects itself and offers no hook, but it connects through
+`HttpURLConnection`, which asks Java's default `ProxySelector` before every
+new connection, redirects and playlist entries included.
+`PrivateAddressGuard`
+([`PrivateAddressGuard.kt`](../android/app/src/main/kotlin/com/example/onfeed/PrivateAddressGuard.kt))
+is that selector: it resolves the host and refuses the connection when any
+address is not public, and otherwise leaves the answer to the selector
+Android installed, so the device's proxy settings still apply. It is
+installed again each time Media3 is selected, because Android replaces the
+selector when proxy settings change. Its address rules repeat
+`NetworkDestinationValidator`'s; change both together.
+
+The refusal must be a `ProtocolException`: `HttpURLConnection` retries any
+other exception thrown there without end, and after a dead proxy it tries a
+direct connection.
+
+What remains: the host is resolved once for the check and again for the
+connection. Android caches the answer for about two seconds in between, so a
+name that changes its address in that moment (DNS rebinding) is made
+unlikely, not impossible. Media3 also still needs HTTPS with a certificate
+the device trusts. `media3_request_guard_test` covers this on an emulator.
+
+Other mitigations:
 
 - Every URL a provider returns is checked for scheme and public destination
   before playback, so a provider cannot point the player straight at a

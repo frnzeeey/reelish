@@ -292,6 +292,10 @@ class ReelishActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "isEmulator" -> result.success(isEmulator())
+                "guardRequests" -> {
+                    PrivateAddressGuard.install()
+                    result.success(null)
+                }
                 "enterPip" -> {
                     if (!supportsPip() || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
                         result.success(false)

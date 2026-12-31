@@ -64,7 +64,11 @@ stateDiagram-v2
 
 - **Saves progress** every 15 s of playback position, and immediately on
   pause (the app may be backgrounded and killed): `_saveProgress` writes the
-  history entry and, for an episode, its per-episode progress.
+  history entry and, for an episode, its per-episode progress. Between two
+  saves it notes the position every 5 s in `progress_checkpoint.v1.json`
+  (`StorageService.checkpointProgress`); if the app is killed, the next
+  launch recovers it before the history is read, dated when it was made, so
+  sync still prefers later progress from another device.
 - **Offers the next episode** once the position passes the
   `nextEpisodeThresholdPercent` setting; with auto-play on, an 8 s
   countdown starts (`_offerNextEpisode`).
@@ -102,7 +106,8 @@ click toggles fullscreen).
 - **Sources:** provider subtitle tracks on the `StreamSource`, Stremio
   subtitle addons (`SubtitleAddonService`, OpenSubtitles v3 preinstalled),
   and embedded tracks (libmpv only; Media3 does not expose text tracks
-  through package:video_player).
+  through package:video_player, so its menu offers to switch to libmpv:
+  `_lookInVideo`).
 - **Rendering:** downloaded subtitles (SRT, WebVTT, ASS/SSA) are parsed by
   `SubtitleLoader` and drawn by Reelish itself, timed by
   `ExternalCueClock`, so they look the same on every engine.

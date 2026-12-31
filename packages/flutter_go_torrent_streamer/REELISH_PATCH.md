@@ -64,3 +64,17 @@ Two changes:
    powershell -ExecutionPolicy Bypass -File packages\flutter_go_torrent_streamer\go\build_windows.ps1 `
      -Go <go>\bin\go.exe -LlvmMingw <llvm-mingw-ucrt-x86_64> -Install
    ```
+
+## Not shipped: 32-bit Android (`armeabi-v7a`)
+
+The engine builds for ARMv7 with the Android command above and
+`GOARCH=arm GOARM=7`, the `armv7a-linux-androideabi24` compiler and 16 KB
+pages (Go 1.27.3, NDK 28.2, December 2026; about 15 MB). It has not run on a
+32-bit device, so it is not shipped and `TorrentSupport` stays off there. An
+x86 emulator cannot stand in for one: its ARM translation crashes on any Go
+library, even one that only returns a string.
+
+To ship it: run `torrent_streamer_test` and a long playback on a real 32-bit
+Android TV, then add the library and the NDK's `libc++_shared.so` to
+`jniLibs/armeabi-v7a`, that ABI to `pickFirst` in `android/build.gradle` and
+`go/build_android.ps1`, and `Abi.androidArm` to `TorrentSupport`.

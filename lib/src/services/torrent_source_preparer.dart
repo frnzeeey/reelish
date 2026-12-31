@@ -33,6 +33,19 @@ abstract final class TorrentSupport {
     final abi = Abi.current();
     return abi == Abi.androidArm64 || abi == Abi.androidX64;
   }
+
+  /// Why torrents cannot play here, as a clause that ends its sentence, for
+  /// when [available] is false. An Android device without support always
+  /// runs 32-bit Android; many are TVs whose chip is 64-bit, so it names the
+  /// system rather than the device's age.
+  static String get unavailableReason => switch (defaultTargetPlatform) {
+    TargetPlatform.android =>
+      'torrents need 64-bit Android. This device runs 32-bit Android, as '
+          'many TVs and streaming sticks do.',
+    TargetPlatform.windows =>
+      'torrent playback is not available in this Windows build.',
+    _ => 'this device cannot stream torrents (Android phones and TVs can).',
+  };
 }
 
 /// Turns a torrent source into a playable loopback stream: validates its info

@@ -148,13 +148,13 @@ date.
 series episode resumes from its own entry in `onfeed.history.episodes.v1`;
 Home reloads history when the player closes.
 
-**Potential failure points:** the app was killed between saves (at most
-15 s lost); an episode change after a hand-off (the old player does not
+**Potential failure points:** the app was killed between saves (about
+5 s lost: `checkpointProgress`); an episode change after a hand-off (the old player does not
 save again by design); a series saved before per-episode tracking shows no
 progress (by design: never guessed).
 
 **Related tests:** `continue_watching_test`, `episode_selection_test`,
-`home_view_model_test`.
+`home_view_model_test`, `progress_checkpoint_test`.
 
 ---
 
@@ -164,7 +164,8 @@ progress (by design: never guessed).
 
 **Potential failure points:** no IMDb id for the title (addons need one;
 `SubtitleRequest.create` returns null); an episode without season/episode;
-embedded tracks on Media3 (not exposed); an unsupported file format. Delay
+embedded tracks on Media3 (not exposed; "Look for subtitles in this video"
+in the menu switches to libmpv); an unsupported file format. Delay
 is adjustable in the player settings.
 
 **Related tests:** `subtitles_test`, `external_cue_clock_test`.
@@ -176,7 +177,8 @@ is adjustable in the player settings.
 **Relevant source files:** [`torrent_source_preparer.dart`](../../lib/src/services/torrent_source_preparer.dart) (`TorrentSupport`).
 
 **Potential failure points:** P2P streaming is off; a 32-bit Android
-process (most Chromecast-class TVs); Windows (not supported).
+process (most Chromecast-class TVs); a Windows build without the engine
+DLL. `TorrentSupport.unavailableReason` is what the viewer is told.
 
 **Related tests:** `torrent_source_preparer_test`,
 [`torrent_streamer_test.dart`](../../integration_test/torrent_streamer_test.dart).

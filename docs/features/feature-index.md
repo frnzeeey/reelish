@@ -97,7 +97,7 @@ via `HomeScreen._resumeTitle`); library pages.
 [`storage_service.dart`](../../lib/src/services/storage_service.dart);
 card text from [`resume_summary.dart`](../../lib/src/models/resume_summary.dart).
 **Saving:** every 15 s, on pause, on close
-(`CustomVideoPlayer._saveProgress`).
+(`CustomVideoPlayer._saveProgress`), with a checkpoint every 5 s between.
 **Modify safely:** keep old history JSON readable (see
 [configuration reference](../reference/configuration-reference.md#stored-data)).
 **Tests:** `continue_watching_test`, `home_view_model_test`,
@@ -298,7 +298,8 @@ catalog, ranked with vote-weighted scores.
 
 ## Torrent (P2P) playback
 
-Compatible providers may return torrent sources on 64-bit Android.
+Compatible providers may return torrent sources on 64-bit Android and
+Windows.
 **Logic:** [`torrent_source_preparer.dart`](../../lib/src/services/torrent_source_preparer.dart),
 [`packages/flutter_go_torrent_streamer/`](../../packages/flutter_go_torrent_streamer).
 **Data:** torrent cache folder (5 GiB cap), `onfeed.torrent.clearPending`.

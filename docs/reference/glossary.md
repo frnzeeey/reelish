@@ -20,7 +20,7 @@ Terms used in the code and these docs, A–Z.
 | **My list** | The viewer's favourites (`onfeed.favorites`). |
 | **Nuvio** | A historical name kept in provider preference keys (`onfeed.nuvio.*`). |
 | **Onfeed** | The app's former name; the Dart package and preference keys keep it. |
-| **P2P** | Torrent playback; Android, 64-bit processes only. |
+| **P2P** | Torrent playback; 64-bit Android processes and Windows. |
 | **Pinned (sidebar)** | The Windows sidebar kept open beside the page instead of opening on hover. |
 | **Plugin / provider** | A third-party script, from an installed repository, that returns stream sources. |
 | **Plugin Library** | The community catalog of repositories shown in Plugins → Browse. |
@@ -29,7 +29,7 @@ Terms used in the code and these docs, A–Z.
 | **Resume summary** | `ResumeSummary`: the progress and text of a Continue watching card. |
 | **Runtime slot** | One of the two QuickJS runtimes `ProviderExecutionScheduler` allows at once. |
 | **Script approval** | A changed or newly added provider script waits in `pendingScriptUpdates` until the viewer allows it. |
-| **SEC-01** | The accepted risk that native engines make their own requests; see [`docs/streaming_security.md`](../streaming_security.md). |
+| **SEC-01** | Native engines make their own requests; how their destinations are checked, and what is not: see [`docs/streaming_security.md`](../streaming_security.md). |
 | **Source** | A `StreamSource`: one playable stream a provider returned, with headers, quality and subtitles. |
 | **Spotlight** | The featured titles at the top of Home. |
 | **Top 10** | Recommendations from the best movie and series on page 1, ranked; a fixed-size row. |

@@ -4,10 +4,34 @@ import '../../theme/reelish_icons.dart';
 
 import '../../models/stream_source.dart';
 import '../../models/subtitle_language.dart';
+import '../../services/player_engine.dart' show PlayerEngineId;
 import '../../theme/glass_theme.dart';
 import 'player_sheet.dart';
 
 enum ExternalSubtitleStatus { idle, loading, ready, failed }
+
+/// What the menu can say about subtitles inside the video itself.
+enum InVideoSubtitles {
+  /// Lists the tracks the player found, and nothing when it found none.
+  listed,
+
+  /// The Android player (Media3) plays: it does not tell Reelish about
+  /// them, so the menu offers the player that does.
+  needsOtherPlayer,
+
+  /// The viewer switched player to look; an empty list says so.
+  searched;
+
+  static InVideoSubtitles of(
+    PlayerEngineId engine, {
+    required bool canSwitch,
+    required bool searched,
+  }) => switch (engine) {
+    PlayerEngineId.media3 when canSwitch => needsOtherPlayer,
+    PlayerEngineId.mediaKit when searched => InVideoSubtitles.searched,
+    _ => listed,
+  };
+}
 
 /// Everything the subtitle menu shows. The player publishes a new value as
 /// embedded tracks appear or OpenSubtitles results arrive, and an open menu
@@ -22,6 +46,7 @@ class SubtitleMenu {
     this.message,
     this.selectedKey,
     this.preferredLanguages = const [],
+    this.inVideo = InVideoSubtitles.listed,
   });
 
   final List<SubtitleTrack> embedded;
@@ -38,6 +63,8 @@ class SubtitleMenu {
   /// Preferred languages, in order, for sorting.
   final List<String> preferredLanguages;
 
+  final InVideoSubtitles inVideo;
+
   SubtitleMenu copyWith({
     List<SubtitleTrack>? embedded,
     List<SubtitleTrack>? provider,
@@ -48,6 +75,7 @@ class SubtitleMenu {
     String? selectedKey,
     bool clearSelection = false,
     List<String>? preferredLanguages,
+    InVideoSubtitles? inVideo,
   }) => SubtitleMenu(
     embedded: embedded ?? this.embedded,
     provider: provider ?? this.provider,
@@ -56,6 +84,7 @@ class SubtitleMenu {
     message: clearMessage ? null : (message ?? this.message),
     selectedKey: clearSelection ? null : (selectedKey ?? this.selectedKey),
     preferredLanguages: preferredLanguages ?? this.preferredLanguages,
+    inVideo: inVideo ?? this.inVideo,
   );
 
   /// Language order: preferred languages first (in preference
@@ -123,6 +152,14 @@ class SubtitlePickerSheet extends StatelessWidget {
 
   static const off = SubtitleTrack(url: '', lang: 'Off');
 
+  /// Popped, by identity, to look for subtitles in the video with the other
+  /// player ([InVideoSubtitles.needsOtherPlayer]).
+  static const lookInVideo = SubtitleTrack(
+    url: '',
+    id: 'look-in-video',
+    lang: '',
+  );
+
   static Future<SubtitleTrack?> show(
     BuildContext context, {
     required ValueListenable<SubtitleMenu> menu,
@@ -164,6 +201,25 @@ class SubtitlePickerSheet extends StatelessWidget {
             onTap: () => Navigator.pop(context, off),
           ),
           ...section('IN VIDEO', value.embedded),
+          if (value.embedded.isEmpty)
+            ...switch (value.inVideo) {
+              InVideoSubtitles.listed => const <Widget>[],
+              InVideoSubtitles.needsOtherPlayer => [
+                const _SectionLabel('IN VIDEO'),
+                PlayerSheetOption(
+                  title: 'Look for subtitles in this video',
+                  detail:
+                      'Switches to the compatibility player and continues '
+                      'from here',
+                  selected: false,
+                  onTap: () => Navigator.pop(context, lookInVideo),
+                ),
+              ],
+              InVideoSubtitles.searched => const [
+                _SectionLabel('IN VIDEO'),
+                _Note('No subtitles found in this video'),
+              ],
+            },
           ...section('FROM PROVIDER', value.provider),
           // One section per addon, in the order addons answered.
           for (final addon in {
@@ -202,6 +258,24 @@ class _SectionLabel extends StatelessWidget {
         fontSize: 11,
         fontWeight: FontWeight.w800,
         letterSpacing: .8,
+      ),
+    ),
+  );
+}
+
+class _Note extends StatelessWidget {
+  const _Note(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+    child: Text(
+      text,
+      style: TextStyle(
+        color: GlassTheme.playerSurfaces.textSecondary,
+        fontSize: 13,
       ),
     ),
   );

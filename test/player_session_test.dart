@@ -57,6 +57,30 @@ const _second = StreamSource(
   providerName: 'B',
 );
 
+/// Records what the player saves, without the file writes.
+class _SavesRecorder extends StorageService {
+  _SavesRecorder({super.filesDirectory});
+
+  final saves = <int>[];
+  final checkpoints = <int>[];
+
+  @override
+  Future<void> saveProgress(
+    MediaItem item,
+    int positionMs, {
+    int durationMs = 0,
+  }) async => saves.add(positionMs ~/ 1000);
+
+  @override
+  Future<void> checkpointProgress(
+    MediaItem item,
+    int positionMs, {
+    int durationMs = 0,
+    ({int season, int episode})? episode,
+    ({int season, int episode})? next,
+  }) async => checkpoints.add(positionMs ~/ 1000);
+}
+
 void main() {
   late FakeVideoPlayerPlatform engine;
   late Directory files;
@@ -175,6 +199,36 @@ void main() {
     }
     await advance(tester);
   }
+
+  _testSession('playing saves every 15 s and notes the position every 5 s', (
+    tester,
+  ) async {
+    final recorder = _SavesRecorder(filesDirectory: () async => files);
+    storage = recorder;
+    engine.onCreate = (player) => player.initialize();
+    await openPlayer(tester);
+    await advance(tester);
+    recorder.saves.clear();
+    engine.players.single.position = const Duration(seconds: 28);
+    await playFor(tester); // 33 s
+    recorder.saves.clear();
+    recorder.checkpoints.clear();
+
+    await playFor(tester); // 38 s
+    await playFor(tester); // 43 s
+    expect(recorder.checkpoints, [38, 43]);
+    expect(recorder.saves, isEmpty);
+    await playFor(tester); // 48 s: a full save, so no checkpoint as well
+    expect(recorder.checkpoints, [38, 43]);
+    expect(recorder.saves, [48]);
+
+    // Nothing is written again while the position stands still.
+    await advance(tester, const Duration(seconds: 20));
+    expect(recorder.checkpoints, [38, 43]);
+    expect(recorder.saves, [48]);
+    await closePlayer(tester);
+    expect(recorder.saves.last, 48);
+  });
 
   _testSession('a source the host refuses moves on to the next source', (
     tester,

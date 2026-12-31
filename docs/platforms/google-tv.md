@@ -12,7 +12,8 @@ matter most on Google TV devices:
 
 - **32-bit devices.** Chromecast with Google TV and similar devices run
   32-bit Android on 64-bit chips. `TorrentSupport.available` is false there,
-  so torrent sources are neither requested nor offered.
+  so torrent sources are neither requested nor offered; Playback settings
+  and the source search explain why.
 - **Launcher entry.** The manifest's `LEANBACK_LAUNCHER` intent filter and
   `android:banner` make Reelish appear on the TV home screen
   ([`AndroidManifest.xml`](../../android/app/src/main/AndroidManifest.xml)).

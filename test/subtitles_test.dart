@@ -8,6 +8,7 @@ import 'package:http/testing.dart';
 import 'package:onfeed/src/models/stream_source.dart';
 import 'package:onfeed/src/models/subtitle_language.dart';
 import 'package:onfeed/src/services/network_target_policy.dart';
+import 'package:onfeed/src/services/player_engine.dart';
 import 'package:onfeed/src/models/subtitle_addon.dart';
 import 'package:onfeed/src/services/storage_service.dart';
 import 'package:onfeed/src/services/subtitle_addon_service.dart';
@@ -519,6 +520,79 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Retry'));
       expect(retries, 1);
+    });
+
+    testWidgets('offers the other player for subtitles in the video', (
+      tester,
+    ) async {
+      final menu = ValueNotifier(
+        const SubtitleMenu(inVideo: InVideoSubtitles.needsOtherPlayer),
+      );
+      addTearDown(menu.dispose);
+      SubtitleTrack? popped;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData.dark(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async => popped = await SubtitlePickerSheet.show(
+                  context,
+                  menu: menu,
+                  onRetry: () {},
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text('IN VIDEO'), findsOneWidget);
+      await tester.tap(find.text('Look for subtitles in this video'));
+      await tester.pumpAndSettle();
+      expect(popped, same(SubtitlePickerSheet.lookInVideo));
+
+      // After the switch: nothing found, then the tracks libmpv lists.
+      menu.value = const SubtitleMenu(inVideo: InVideoSubtitles.searched);
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text('No subtitles found in this video'), findsOneWidget);
+      expect(find.text('Look for subtitles in this video'), findsNothing);
+      menu.value = menu.value.copyWith(
+        embedded: const [
+          SubtitleTrack(
+            url: '',
+            id: '3',
+            lang: 'ja',
+            source: SubtitleSource.embedded,
+          ),
+        ],
+      );
+      await tester.pump();
+      expect(find.text('No subtitles found in this video'), findsNothing);
+      expect(find.text('IN VIDEO'), findsOneWidget);
+      expect(find.text('Japanese'), findsOneWidget);
+    });
+
+    test('only Media3 with another player to turn to makes that offer', () {
+      InVideoSubtitles of(
+        PlayerEngineId engine, {
+        bool canSwitch = true,
+        bool searched = false,
+      }) =>
+          InVideoSubtitles.of(engine, canSwitch: canSwitch, searched: searched);
+      expect(of(PlayerEngineId.media3), InVideoSubtitles.needsOtherPlayer);
+      expect(
+        of(PlayerEngineId.media3, canSwitch: false),
+        InVideoSubtitles.listed,
+      );
+      expect(of(PlayerEngineId.mediaKit), InVideoSubtitles.listed);
+      expect(
+        of(PlayerEngineId.mediaKit, searched: true),
+        InVideoSubtitles.searched,
+      );
     });
   });
 

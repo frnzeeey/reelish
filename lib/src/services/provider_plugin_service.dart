@@ -984,17 +984,12 @@ class ProviderPluginService extends ChangeNotifier {
         // Keep the timeout message as the useful result for this lookup.
       } else if (skippedTorrents > 0) {
         // Otherwise this would read as if the providers found nothing.
-        // Pointing to Android helps only off Android: an Android device
-        // without support is an older 32-bit one.
-        final elsewhere = defaultTargetPlatform == TargetPlatform.android
-            ? ''
-            : ' (Android phones and TVs can)';
         message = TorrentSupport.available
             ? 'Only torrent sources were found. Turn on P2P streaming in '
                   'Playback settings to play them.'
-            : 'Only torrent sources were found, and this device cannot '
-                  'stream torrents$elsewhere. Enable a provider with direct '
-                  'streams to watch this here.';
+            : 'Only torrent sources were found, and '
+                  '${TorrentSupport.unavailableReason} Enable a provider with '
+                  'direct streams to watch this here.';
       } else if (pausedForReview > 0 && lookupErrors.isEmpty) {
         message = pausedForReview == 1
             ? 'A provider was added or changed its code and is paused until you review it in Plugins.'

@@ -9,6 +9,7 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
 
 import '../models/playable_source.dart';
 import '../models/stream_type.dart';
+import 'stream_request_guard.dart';
 
 enum PlayerEngineId { media3, mediaKit, flutterPlatform }
 
@@ -34,6 +35,14 @@ class Media3PlayerEngine implements PlayerEngine {
   /// which on Android disposes every native player.
   @override
   void activate() {
+    // Media3 follows redirects and playlist entries itself; from here on the
+    // app's Java HTTP stack refuses private addresses (PrivateAddressGuard).
+    // Sent before the request that creates a player, so handled before it.
+    unawaited(
+      const MethodChannel(
+        'onfeed/player',
+      ).invokeMethod<void>('guardRequests').catchError((Object _) {}),
+    );
     final current = VideoPlayerPlatform.instance;
     if (current is AndroidVideoPlayer) {
       _platform = current;
@@ -67,6 +76,8 @@ class MpvPlayerEngine implements PlayerEngine {
     // the only engine (libmpv comes from media_kit_libs_windows_video).
     // Idempotent.
     VideoPlayerMediaKit.ensureInitialized(android: true, windows: true);
+    // Every address a stream leads libmpv to is checked, not only the first.
+    MediaKitVideoPlayer.proxyFor = StreamRequestGuard.proxyFor;
     VideoPlayerMediaKit.registerWith();
   }
 

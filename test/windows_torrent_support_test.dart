@@ -47,6 +47,14 @@ void main() {
     expect(TorrentSupport.available, isFalse);
   });
 
+  test('says why torrents cannot play on each platform', () {
+    expect(TorrentSupport.unavailableReason, contains('Windows build'));
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(TorrentSupport.unavailableReason, contains('32-bit Android'));
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    expect(TorrentSupport.unavailableReason, contains('Android phones'));
+  });
+
   test(
     'Windows startup cleanup stays in the engine folder',
     () async {

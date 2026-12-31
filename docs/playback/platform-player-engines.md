@@ -70,15 +70,15 @@ is a libmpv build without that call. Details:
 
 ## Torrents
 
-On Android, compatible providers may return torrent (magnet / info hash)
-sources:
+Compatible providers may return torrent (magnet / info hash) sources:
 
 - `TorrentSupport.available`
   ([`torrent_source_preparer.dart`](../../lib/src/services/torrent_source_preparer.dart))
-  is true only in 64-bit Android processes; the streamer's native library
-  is built for `arm64-v8a` and `x86_64`. Many TV devices run 32-bit
-  Android, so they neither request nor offer torrents. On Windows it is
-  false, so torrents are never requested and the P2P setting is hidden.
+  is true on Android only in 64-bit processes; the streamer's native
+  library is shipped for `arm64-v8a` and `x86_64`. Many TV devices run
+  32-bit Android, so they neither request nor offer torrents, and
+  `TorrentSupport.unavailableReason` says why. On Windows it is true when
+  the engine DLL is beside the app and loads.
   (Widget tests that simulate Android on a desktop host get `true`.)
 - `TorrentSourcePreparer` validates the info hash and trackers, starts a
   session in the vendored Go streamer
@@ -93,7 +93,7 @@ sources:
 | | Android phone | Android TV | Windows |
 |---|---|---|---|
 | Engine | Media3 → libmpv | Media3 → libmpv | libmpv |
-| Embedded subtitles | libmpv only | libmpv only | yes |
+| Embedded subtitles | libmpv only; the subtitle menu offers to switch | Same as phone | yes |
 | Input | Touch gestures, double-tap seek, lock | Remote keys, Back shows controls | Mouse (click plays or pauses, double click toggles fullscreen, wheel sets volume, a speaker button with a slider), keyboard (Space, arrows, M, F, F11), controller |
 | Picture in picture | Automatic on leaving the app while playing, or the button (`player_pip.dart`) | The button, where the TV supports it | No |
 | Brightness, rotation | Yes | No | No |

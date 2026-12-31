@@ -54,6 +54,11 @@ Pipeline (see `reelish-architecture/architecture.md` § Play):
 - Do not change engine selection order, the attempt budget, header
   propagation, redirect handling or the cleartext/scheme routing without a
   verified cause.
+- libmpv's http(s) requests go through `StreamRequestGuard` (a checking
+  loopback proxy, SEC-01); never open a libmpv stream around it. Media3's
+  meet `PrivateAddressGuard.kt`.
+- Test builds carry the released app's id: `flutter test -d <phone>`
+  uninstalls the real app and its data. Use an emulator.
 - `Media3PlayerEngine.activate()` must not replace an active
   `AndroidVideoPlayer` (that disposes every native player).
 - The player chrome is shared by all platforms; keep phone touch gestures,
