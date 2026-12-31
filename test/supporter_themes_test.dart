@@ -299,10 +299,10 @@ void main() {
     test('someone without the perk cannot set one', () async {
       final (appearance, _) = await _appearance(['free']);
       await appearance.setTheme('arctic');
-      // A fresh device has the Reelish look, and keeps it.
-      expect(appearance.themeId, 'living_room');
-      expect(GlassTheme.primary, SupporterTheme.livingRoom.primary);
-      expect(GlassTheme.surfaces, SupporterTheme.livingRoom.surfaces);
+      // A fresh device is Classic, and stays so.
+      expect(appearance.themeId, isNull);
+      expect(GlassTheme.primary, GlassTheme.defaultAccent.primary);
+      expect(GlassTheme.surfaces, ThemeSurfaces.classic);
     });
 
     test('a theme saved on the device does nothing without the perk', () async {
@@ -378,8 +378,8 @@ void main() {
       () async {
         final (appearance, _) = await _appearance(['supporter']);
         expect(await appearance.setTheme('sovereign'), isFalse);
-        expect(appearance.themeId, 'living_room');
-        expect(GlassTheme.surfaces, SupporterTheme.livingRoom.surfaces);
+        expect(appearance.themeId, isNull);
+        expect(GlassTheme.surfaces, ThemeSurfaces.classic);
         // Their own themes still work.
         expect(await appearance.setTheme('aurora'), isTrue);
         expect(appearance.theme, SupporterTheme.aurora);
@@ -389,7 +389,7 @@ void main() {
     test('a free account cannot set Sovereign Edition either', () async {
       final (appearance, _) = await _appearance(['free']);
       expect(await appearance.setTheme('sovereign'), isFalse);
-      expect(appearance.theme, SupporterTheme.livingRoom);
+      expect(appearance.theme, isNull);
     });
 
     test(
@@ -440,7 +440,7 @@ void main() {
         final appearance = AccentSettingsController(supporters: supporters);
         await appearance.load();
         expect(await appearance.setTheme('sovereign'), isFalse);
-        expect(appearance.themeId, 'living_room');
+        expect(appearance.themeId, isNull);
       },
     );
 
@@ -482,7 +482,17 @@ void main() {
   });
 
   group('Living Room, the Reelish look', () {
-    test('is the look of a device that never chose a theme', () async {
+    test('a device that never chose a theme is Classic', () async {
+      final (appearance, _) = await _appearance(['free']);
+      expect(appearance.theme, isNull);
+      expect(GlassTheme.primary, GlassTheme.defaultAccent.primary);
+      expect(GlassTheme.surfaces, ThemeSurfaces.classic);
+    });
+
+    test('chosen before, it stays', () async {
+      SharedPreferences.setMockInitialValues({
+        'onfeed.appearance.theme': 'living_room',
+      });
       final (appearance, _) = await _appearance(['free']);
       expect(appearance.theme, SupporterTheme.livingRoom);
       expect(appearance.usesThemeAccent, isTrue);
@@ -500,9 +510,26 @@ void main() {
       expect(GlassTheme.surfaces, ThemeSurfaces.classic);
     });
 
-    test('an accent picked before it existed is kept on its pages', () async {
+    test('an accent picked while it was the default is kept on '
+        'Classic', () async {
       SharedPreferences.setMockInitialValues({
         'onfeed.appearance.accent': GlassTheme.blue.id,
+        'onfeed.appearance.theme_accent': '0',
+      });
+      final (appearance, _) = await _appearance(['free']);
+      expect(appearance.theme, isNull);
+      expect(GlassTheme.primary, GlassTheme.blue.primary);
+      expect(GlassTheme.surfaces, ThemeSurfaces.classic);
+      // Living Room chosen after that brings its own accent.
+      await appearance.setTheme('living_room');
+      expect(GlassTheme.primary, SupporterTheme.livingRoom.primary);
+    });
+
+    test('an accent picked on it is kept until its own is chosen', () async {
+      SharedPreferences.setMockInitialValues({
+        'onfeed.appearance.accent': GlassTheme.blue.id,
+        'onfeed.appearance.theme': 'living_room',
+        'onfeed.appearance.theme_accent': '0',
       });
       final (appearance, _) = await _appearance(['free']);
       expect(appearance.theme, SupporterTheme.livingRoom);
@@ -576,7 +603,7 @@ void main() {
       await tester.pumpAndSettle();
       // Nothing changes until the preview is confirmed.
       expect(find.byType(ThemePreview), findsOneWidget);
-      expect(appearance.theme, SupporterTheme.livingRoom);
+      expect(appearance.theme, isNull);
       // The preview is drawn in the theme's own Material theme.
       final preview = Theme.of(tester.element(find.byType(ThemePreview)));
       expect(
@@ -598,7 +625,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
-      expect(appearance.theme, SupporterTheme.livingRoom);
+      expect(appearance.theme, isNull);
     });
 
     testWidgets('under a theme, the accent can go back to the theme\'s', (
@@ -629,14 +656,18 @@ void main() {
         find.bySemanticsLabel(RegExp('Aurora theme.*for Reelish Supporters')),
         findsOneWidget,
       );
-      // Living Room is theirs, and in use; Classic is theirs too.
+      // Classic is theirs, in use and first; Living Room is theirs too.
       expect(
-        find.bySemanticsLabel(RegExp('Living Room theme.*selected')),
+        find.bySemanticsLabel(RegExp('Classic theme.*selected')),
         findsOneWidget,
       );
       expect(
-        find.bySemanticsLabel(RegExp('Classic theme.*selected')),
+        find.bySemanticsLabel(RegExp('Living Room theme.*selected')),
         findsNothing,
+      );
+      expect(
+        tester.getTopLeft(find.text('Classic')).dx,
+        lessThan(tester.getTopLeft(find.text('Living Room')).dx),
       );
       await tester.tap(find.text('Aurora'));
       await tester.pumpAndSettle();
@@ -647,7 +678,7 @@ void main() {
       expect(find.text('Become a Supporter'), findsOneWidget);
       await tester.tap(find.text('Not now'));
       await tester.pumpAndSettle();
-      expect(appearance.themeId, 'living_room');
+      expect(appearance.themeId, isNull);
       // The accents stay free.
       await tester.scrollUntilVisible(
         find.text(GlassTheme.teal.label),

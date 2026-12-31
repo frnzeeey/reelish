@@ -4,8 +4,8 @@ A theme is a whole look: the colours of every page (background, surfaces,
 text, borders, glass), the accent, and the profile card's lights, avatar ring
 and ornament. Settings > Appearance offers three collections:
 
-- **REELISH**, free to everyone: Living Room, the Reelish look and the
-  default, and Classic, Reelish black with any accent: green until one is
+- **REELISH**, free to everyone: Classic, the default, which is Reelish black
+  with any accent, and Living Room. Classic is green until an accent is
   picked (`GlassTheme.defaultAccent`; coral before it. A coral saved then
   turns green once, marked by `onfeed.appearance.coral_retired`; coral picked
   since stays).
@@ -13,7 +13,7 @@ and ornament. Settings > Appearance offers three collections:
   the Founder).
 - **FOUNDER COLLECTION**, the Founder's own (below).
 
-## Living Room, the Reelish look
+## Classic and Living Room
 
 Living Room is built from the emblem's three colours
 (`assets/icons/reelish_app_emblem.png`): terracotta `#BA725A` is the accent
@@ -23,13 +23,12 @@ cards, `#29221D` raised) rather than cinema black. Captions are `#B4AA9C`
 (8:1). It is a `SupporterTheme` with `collection: ThemeCollection.reelish`,
 listed in `SupporterTheme.reelishCollection`; `mayUse` is always true.
 
-It is the default: `AccentSettingsController.load` uses
-`SupporterTheme.standard` when `onfeed.appearance.theme` has never been
-written, on phone and TV. On Windows (`DeviceCapabilities.isDesktopPlatform`)
-the default is Classic with the green accent instead; Living Room picked there
-is saved and stays. Choosing Classic saves an empty value, which stays Classic, so a choice
-is never overridden. Someone who picked an accent before Living Room existed
-keeps that accent on Living Room's pages until they choose the theme's own.
+Classic is the default on every platform: `AccentSettingsController.load`
+finds no theme when `onfeed.appearance.theme` has never been written, or when
+it holds the empty value that choosing Classic saves. Living Room was the
+default on phone and TV before; since that default was never written, those
+devices open on Classic, with the accent they had picked if any. Living Room
+chosen in the picker is saved and stays.
 A lapsed supporter whose saved theme no longer applies gets Classic and their
 accent, as before.
 

@@ -121,31 +121,31 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final fresh = AccentSettingsController();
     await fresh.load();
-    // The picked accent is the default, green; a fresh device shows Living
-    // Room's own.
     expect(fresh.accent, same(GlassTheme.green));
-    expect(fresh.theme, SupporterTheme.livingRoom);
-    expect(fresh.value.primary, SupporterTheme.livingRoom.primary);
-  });
-
-  test('on Windows, a fresh device is Classic with the green accent; a '
-      'theme picked there stays', () async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
-
-    SharedPreferences.setMockInitialValues({});
-    final fresh = AccentSettingsController();
-    await fresh.load();
     expect(fresh.theme, isNull);
     expect(fresh.value, same(GlassTheme.green));
-    expect(GlassTheme.primary, GlassTheme.green.primary);
-
-    SharedPreferences.setMockInitialValues({
-      'onfeed.appearance.theme': SupporterTheme.livingRoom.id,
-    });
-    final chosen = AccentSettingsController();
-    await chosen.load();
-    expect(chosen.theme, SupporterTheme.livingRoom);
-    expect(chosen.value.primary, SupporterTheme.livingRoom.primary);
   });
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.windows]) {
+    test('on ${platform.name}, a fresh device is Classic with the green '
+        'accent; a theme picked there stays', () async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+      SharedPreferences.setMockInitialValues({});
+      final fresh = AccentSettingsController();
+      await fresh.load();
+      expect(fresh.theme, isNull);
+      expect(fresh.value, same(GlassTheme.green));
+      expect(GlassTheme.primary, GlassTheme.green.primary);
+
+      SharedPreferences.setMockInitialValues({
+        'onfeed.appearance.theme': SupporterTheme.livingRoom.id,
+      });
+      final chosen = AccentSettingsController();
+      await chosen.load();
+      expect(chosen.theme, SupporterTheme.livingRoom);
+      expect(chosen.value.primary, SupporterTheme.livingRoom.primary);
+    });
+  }
 }

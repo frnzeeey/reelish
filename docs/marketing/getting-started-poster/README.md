@@ -60,7 +60,7 @@ before step 5.
 All screens are real Reelish renders, not mock-ups.
 `integration_test/onboarding_shots_test.dart` draws them with the app's own
 widgets in the real Flutter engine on Windows, with the app's fonts, the
-phone layout and the default Living Room theme. Only the network is faked:
+phone layout and the Living Room theme. Only the network is faked:
 a signed-in test account (`alex`) on the Reelish API, and TMDB answering with
 Blender open movies. Their artwork is served from `source/artwork/` in place
 of image.tmdb.org. The player plays a real Big Buck Bunny clip through

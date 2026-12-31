@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:onfeed/src/platform/splash_art.dart';
 import 'package:onfeed/src/screens/splash_screen.dart';
+import 'package:onfeed/src/theme/theme_tokens.dart';
 
 Finder get _logo => find.byWidgetPredicate(
   (widget) =>
@@ -29,6 +31,21 @@ Widget _app(Widget child, {bool reduceMotion = false}) => MaterialApp(
 );
 
 void main() {
+  test('the launch colour is Classic\'s page colour, in Flutter and on '
+      'Android', () {
+    expect(SplashSpec.background, ThemeSurfaces.classic.background);
+    final colors = File(
+      'android/app/src/main/res/values/colors.xml',
+    ).readAsStringSync();
+    final native = RegExp(
+      '"splash_background">#([0-9A-Fa-f]{6})<',
+    ).firstMatch(colors)!.group(1)!;
+    expect(
+      Color(0xFF000000 | int.parse(native, radix: 16)),
+      SplashSpec.background,
+    );
+  });
+
   Finder art(String asset) => find.byWidgetPredicate(
     (widget) =>
         widget is Image &&

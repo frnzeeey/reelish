@@ -1,6 +1,6 @@
-// The app's look on this device: the accent colour and an app theme (the free
-// Living Room look by default, the supporter themes for accounts with the
-// perk). A theme sets the colours of every screen
+// The app's look on this device: the accent colour and an app theme (Classic,
+// no theme, by default; the free Living Room look; the supporter themes for
+// accounts with the perk). A theme sets the colours of every screen
 // (GlassTheme's page tokens and accent) and dresses the profile card; an
 // accent picked under a theme replaces only the theme's accent. Like the
 // accent it is a device setting, and it applies only while the signed-in
@@ -9,7 +9,6 @@
 import 'package:flutter/foundation.dart';
 
 import '../account/supporter_controller.dart';
-import '../platform/device_capabilities.dart';
 import '../theme/glass_theme.dart';
 import '../theme/supporter_themes.dart';
 import '../theme/theme_tokens.dart';
@@ -95,22 +94,11 @@ class AccentSettingsController extends ChangeNotifier {
       await _storage.saveSetting(_coralRetiredKey, '1');
     }
     // Retired theme ids open as the theme that replaced them. No value at
-    // all means no theme was ever chosen: the Reelish look on phone and TV,
-    // Classic (Reelish black with the green accent) on Windows. Classic
-    // chosen in the picker is saved as '' and stays Classic; a theme picked
-    // on Windows is saved, so it stays too.
-    final theme = await _storage.readSetting(_themeKey);
-    _themeId = theme == null
-        ? (DeviceCapabilities.isDesktopPlatform
-              ? null
-              : SupporterTheme.standard.id)
-        : SupporterTheme.byId(theme)?.id;
-    final themeAccent = await _storage.readSetting(_themeAccentKey);
-    // Someone who picked an accent before the Reelish look existed keeps
-    // it on the new pages, until they choose the theme's own.
-    _themeAccent = themeAccent == null
-        ? theme != null || id == null
-        : themeAccent != '0';
+    // all means no theme was ever chosen, which is Classic (Reelish black
+    // with the picked accent, or green), as is the '' saved when Classic is
+    // chosen in the picker.
+    _themeId = SupporterTheme.byId(await _storage.readSetting(_themeKey))?.id;
+    _themeAccent = await _storage.readSetting(_themeAccentKey) != '0';
     _apply();
   }
 

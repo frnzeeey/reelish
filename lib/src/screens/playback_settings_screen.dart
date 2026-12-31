@@ -238,8 +238,8 @@ class AppearanceSettingsScreen extends StatelessWidget {
           );
         },
       ),
-      // Reelish's own looks, free to everyone: Living Room, the default,
-      // and Classic, the look before it.
+      // Reelish's own looks, free to everyone: Classic, the default, and
+      // Living Room.
       AnimatedBuilder(
         animation: controller,
         builder: (context, _) => SettingsSection(
@@ -254,7 +254,6 @@ class AppearanceSettingsScreen extends StatelessWidget {
                 savedId: controller.theme?.id,
                 classicAccent: controller.accent,
                 themes: SupporterTheme.reelishCollection,
-                classicLast: true,
                 onSelect: (id) => unawaited(
                   controller.setTheme(
                     id == SupporterTheme.classicId ? null : id,

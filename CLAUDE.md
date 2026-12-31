@@ -61,9 +61,9 @@ the interface once per launch:
   Library, Together, Settings; on the phone Plugins opens from Settings.
   Together (`together_screen.dart`) is the Friends page with a Watch Party
   section, on all three interfaces.
-- The default look is the free Living Room theme (the emblem's terracotta,
-  sand and cream; `SupporterTheme.standard`) for anyone who never chose a
-  theme on phone and TV; on Windows it is Classic. Classic is Reelish black with an accent, green (`GlassTheme.defaultAccent`) until one is picked. See
+- The default look on every platform is Classic: Reelish black with an
+  accent, green (`GlassTheme.defaultAccent`) until one is picked. Living Room
+  (the emblem's terracotta, sand and cream) is a free theme to choose. See
   `docs/REELISH_UX_REDESIGN_PLAN.md` for the redesign in progress.
 
 ## How the app fits together

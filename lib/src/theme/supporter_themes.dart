@@ -92,8 +92,8 @@ class SupporterTheme {
 
   /// The Reelish look, from the emblem's three colours: terracotta for the
   /// accent, sand for the answering light, cream for text, on warm charcoal
-  /// rather than cinema black. Free, and the look for anyone who has not
-  /// chosen a theme (AccentSettingsController.load).
+  /// rather than cinema black. Free to everyone; the default is Classic, no
+  /// theme (AccentSettingsController.load).
   static const livingRoom = SupporterTheme(
     id: 'living_room',
     name: 'Living Room',
@@ -335,17 +335,14 @@ class SupporterTheme {
   /// donation unlocks. Shown only to the Founder.
   static const founderCollection = [sovereign];
 
-  /// Reelish's own looks, free to everyone; the first is the default.
+  /// Reelish's own themes, free to everyone, offered beside Classic.
   static const reelishCollection = [livingRoom];
-
-  /// The theme for anyone who has not chosen one, on phone and TV; Windows
-  /// starts on Classic (AccentSettingsController.load).
-  static const standard = livingRoom;
 
   /// Every theme, in any collection.
   static const offered = [...reelishCollection, ...all, ...founderCollection];
 
-  /// The picker's choice for no theme: the accent the user picked.
+  /// The picker's choice for no theme, the default: the accent the user
+  /// picked on Reelish black.
   static const classicId = 'classic';
 
   /// The theme saved as [id], in either collection, including the ids of

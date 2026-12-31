@@ -11,9 +11,9 @@ import '../widgets/brand_logo.dart';
 /// `android/app/src/main/res`; change them together so the hand-off from
 /// the system splash to Flutter has no jump.
 abstract final class SplashSpec {
-  // Fixed, not the theme: the native launch screen cannot follow it. Living
-  // Room's warm charcoal, the default look.
-  static const background = Color(0xFF14110E);
+  // Fixed, not the theme: the native launch screen cannot follow it. The
+  // page colour of Classic, the default look (ThemeSurfaces.classic).
+  static const background = Color(0xFF0B0B0F);
 
   /// Matches the 160dp logo in `launch_background.xml` and `splash_icon.xml`.
   /// The primary logo sits inside transparent margins, so its artwork is

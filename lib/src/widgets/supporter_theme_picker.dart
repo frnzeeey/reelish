@@ -27,7 +27,6 @@ class SupporterThemePicker extends StatelessWidget {
     this.classicAccent,
     this.themes = SupporterTheme.all,
     this.includeClassic = true,
-    this.classicLast = false,
   });
 
   /// The themes to offer: Reelish's own, the supporter collection, or the
@@ -36,9 +35,6 @@ class SupporterThemePicker extends StatelessWidget {
 
   /// Whether Classic, the look without a theme, leads the cards.
   final bool includeClassic;
-
-  /// Whether Classic follows [themes] rather than leading them.
-  final bool classicLast;
 
   /// The accent Classic returns to, for its card; the current accent when
   /// null. Under a theme the current accent is the theme's, so the
@@ -91,7 +87,7 @@ class SupporterThemePicker extends StatelessWidget {
           spacing: spacing,
           runSpacing: spacing,
           children: [
-            if (includeClassic && !classicLast) classic,
+            if (includeClassic) classic,
             for (final theme in themes)
               _ThemeCard(
                 width: width,
@@ -104,7 +100,6 @@ class SupporterThemePicker extends StatelessWidget {
                 locked: locked,
                 onSelect: () => _preview(context, theme, current),
               ),
-            if (includeClassic && classicLast) classic,
           ],
         );
       },

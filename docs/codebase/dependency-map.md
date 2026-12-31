@@ -180,7 +180,7 @@ graph LR
   services["services"] -->|6| analytics["analytics"]
   services["services"] -->|1| discovery["discovery"]
   services["services"] -->|46| models["models"]
-  services["services"] -->|4| platform["platform"]
+  services["services"] -->|3| platform["platform"]
   services["services"] -->|3| theme["theme"]
   social["social"] -->|12| account["account"]
   social["social"] -->|3| models["models"]
@@ -293,7 +293,7 @@ graph LR
 | `screens/tv` | `collections` (3), `connect` (2), `discovery` (1), `models` (6), `navigation` (2), `screens/social` (1), `screens/watch_party` (1), `services` (5), `theme` (11), `viewmodels` (5), `watch_party` (1), `widgets` (7), `widgets/collections` (2), `widgets/settings` (1), `widgets/tv` (7) |
 | `screens/watch_party` | `account` (3), `connect` (2), `desktop` (2), `models` (1), `navigation` (2), `platform` (3), `theme` (16), `watch_party` (9), `widgets` (8), `widgets/settings` (3), `widgets/tv` (1), `widgets/watch_party` (1) |
 | `search` | `analytics` (2), `discovery` (2), `models` (4), `services` (2) |
-| `services` | `account` (3), `analytics` (6), `discovery` (1), `models` (46), `platform` (4), `theme` (3) |
+| `services` | `account` (3), `analytics` (6), `discovery` (1), `models` (46), `platform` (3), `theme` (3) |
 | `social` | `account` (12), `models` (3) |
 | `spotlight` | `account` (1), `services` (1), `theme` (1) |
 | `support` | `account` (3), `platform` (1), `services` (1) |
@@ -320,7 +320,7 @@ The files imported by the most other `lib/` files. A change to one of these reac
 | [`lib/src/theme/glass_theme.dart`](../../lib/src/theme/glass_theme.dart) | 133 | 59 |
 | [`lib/src/theme/reelish_icons.dart`](../../lib/src/theme/reelish_icons.dart) | 115 | 13 |
 | [`lib/src/theme/design_tokens.dart`](../../lib/src/theme/design_tokens.dart) | 86 | 2 |
-| [`lib/src/platform/device_capabilities.dart`](../../lib/src/platform/device_capabilities.dart) | 67 | 37 |
+| [`lib/src/platform/device_capabilities.dart`](../../lib/src/platform/device_capabilities.dart) | 66 | 37 |
 | [`lib/src/models/media_item.dart`](../../lib/src/models/media_item.dart) | 61 | 64 |
 | [`lib/src/widgets/settings/settings_components.dart`](../../lib/src/widgets/settings/settings_components.dart) | 33 | 3 |
 | [`lib/src/account/account_controller.dart`](../../lib/src/account/account_controller.dart) | 31 | 38 |

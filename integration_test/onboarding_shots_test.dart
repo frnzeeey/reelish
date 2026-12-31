@@ -1,5 +1,5 @@
 // Draws the screens of a new viewer's first session, on the phone layout in
-// the real engine with the app's own fonts and the default Living Room
+// the real engine with the app's own fonts and the Living Room
 // theme, and saves each as a picture for the Getting Started guide
 // (docs/marketing/getting-started-poster):
 //
@@ -390,11 +390,14 @@ void main() {
   setUp(() async {
     root = await Directory.systemTemp.createTemp('reelish-shots-');
     PathProviderPlatform.instance = _TempPaths(root.path);
-    SharedPreferences.setMockInitialValues({});
+    // The guide's pictures are in Living Room; the default is Classic.
+    SharedPreferences.setMockInitialValues({
+      'onfeed.appearance.theme': 'living_room',
+    });
     StorageService.debugResetWrites();
     ArtworkCache.downloader = _LocalArtwork();
     ArtworkCache.debugManager = null;
-    // The phone interface, as a new viewer sees it: the Living Room theme.
+    // The phone interface.
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     DeviceCapabilities.debugOverride = const DeviceCapabilities(
       isTelevision: false,

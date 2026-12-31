@@ -233,7 +233,7 @@ The established concept describes an abstract sofa built from two capital E form
 |---|---|---|
 | Original identity | Coral pink (#FF4169 on the website; Coral #FF4D6D in the app) | Being retired [Established]; still on the live website [Observed] |
 | Forest Haven (strategy, November 2026) | Deep Evergreen #263A30, Sage Green #879B83, Warm Cream #E8E0D5, Forest Haven #34483D | Proposed [Established]; not in the app [Observed] |
-| Living Room (shipped in v1.39.0) | Terracotta #BA725A, Gold #CAA76C, Cream #F4F0E5 on #14110E | The default theme today [Observed] |
+| Living Room (shipped in v1.39.0) | Terracotta #BA725A, Gold #CAA76C, Cream #F4F0E5 on #14110E | A free theme; the app's default is Classic [Observed] |
 | Brief palette | Terracotta #D17B5B, Dark Espresso #39302B, Warm Apricot #E8B98A, Soft Cream #F4E9D8, Muted Sage #829078 | Proposed [Exploratory] |
 
 ### Colour assessment
@@ -468,7 +468,7 @@ Discovery leads with the Spotlight and Top 10 Picks and becomes personal with ro
 
 | Element | Free | Supporter | Founder (Sovereign) | Observed |
 |---|---|---|---|---|
-| App themes | Living Room, Classic (any accent) | + Velvet Cinema, Aurora, Obsidian Gold, Ember, Arctic, Rosé Noir, Ivory Studio | + Sovereign Edition | Yes |
+| App themes | Classic (the default, any accent), Living Room | + Velvet Cinema, Aurora, Obsidian Gold, Ember, Arctic, Rosé Noir, Ivory Studio | + Sovereign Edition | Yes |
 | App icons | Default, Coral, Slate | + seven Signature and nine colour icons | + Sovereign Crest | Yes |
 | Avatar frames | — | Elegant (Aurora, Celestial, Royal, Rose Gold), Cinematic (Eclipse, Nebula, Prism, Obsidian), Special (Supporter, Premiere 2026) | + Sovereign | Yes |
 | Profile card | Standard styles | Cinematic backgrounds, gentle effects, any colour | Sovereign card | Yes |

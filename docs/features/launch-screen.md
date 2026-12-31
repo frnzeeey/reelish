@@ -12,9 +12,11 @@ and the Founder's Sovereign Crest version of it.
 | Windows | Nothing: the window stays hidden until Flutter's first frame (`flutter_window.cpp`) | none |
 | All | Flutter's `SplashView` inside `SplashGate` ([`splash_screen.dart`](../../lib/src/screens/splash_screen.dart)), while `_StartupScreen._initialize` restores local state | `SplashSpec.logoAsset`, at `SplashSpec.logoSize` (160 dp) |
 
-The background is `SplashSpec.background` (`#14110E`, Living Room's warm
-charcoal) everywhere, fixed
-rather than the theme's, because the system splash cannot follow a theme.
+The background is `SplashSpec.background` (`#0B0B0F`, the page colour
+of Classic, the default theme) everywhere, fixed rather than the theme's,
+because the system splash cannot follow a theme. Android's copy is
+`splash_background` in `values/colors.xml`; `splash_screen_test` keeps the
+two the same.
 On Android, Flutter's first frame continues the system splash exactly: it
 waits (at most 400 ms) for the artwork to decode, draws it at full opacity
 in the same place, and only a soft glow blooms behind it. Elsewhere the

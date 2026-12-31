@@ -366,13 +366,15 @@ listed as unverified unless run on devices.
 - **D3 — Default look: yes.** The brand theme is the default for everyone
   who has never chosen a theme (no saved `onfeed.appearance.theme`). Choosing
   Classic, a supporter theme or Sovereign Edition is kept.
+  **Reversed in January 2027:** the default is Classic on every platform, and
+  Living Room is a free theme to choose.
 
 ## 10. Progress
 
 | Step | State | Notes |
 |---|---|---|
-| Living Room theme (brand palette) and default rule | Done | `lib/src/theme/supporter_themes.dart`, `lib/src/services/accent_settings_controller.dart`; [App themes](features/supporter-themes.md) |
-| Appearance: REELISH section (Living Room, Classic) above SUPPORTER THEMES | Done | `lib/src/screens/playback_settings_screen.dart`, `lib/src/widgets/supporter_theme_picker.dart` |
+| Living Room theme (brand palette) and default rule (Classic since January 2027) | Done | `lib/src/theme/supporter_themes.dart`, `lib/src/services/accent_settings_controller.dart`; [App themes](features/supporter-themes.md) |
+| Appearance: REELISH section (Classic, Living Room) above SUPPORTER THEMES | Done | `lib/src/screens/playback_settings_screen.dart`, `lib/src/widgets/supporter_theme_picker.dart` |
 | Together destination (phone dock, TV rail, Windows sidebar) with badge | Done | `lib/src/screens/social/together_screen.dart`; Friends page with a Watch Party section. TV rail items 48 → 44 dp so nine fit 540 dp; Windows sidebar's fixed part 540 → 592 px (scrolls below that) |
 | Plugins into phone Settings | Done | Opened over Home from Settings and from a Play with no source |
 | Phone header Join-party pill | Kept for now | Covered by layout tests; revisit in Phase 4 |
